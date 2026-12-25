@@ -130,6 +130,7 @@ Sie sagen nicht, wie oft die Antwort stimmt. Gezählt wurde nur, ob genau die ei
 
 ## Grenzen
 
+- Die Sammlung ist eine Auswahl von Shamela. Manche Verfasser und Richtungen fehlen. Eine Mehrheit unter den Treffern ist keine Mehrheit unter den Gelehrten.
 - Ein Sprachmodell kann auch mit guten Stellen falsch folgern. In einem Test ohne Zitatprüfung standen 2 von 5 Zitaten nicht so in der Quelle. Mit Prüfung waren es in einem Test 6 von 6 richtig. Das sind einzelne Versuche, kein Beweis.
 - Die Prüfung bestätigt nur den Wortlaut, nicht die Übersetzung und nicht die Deutung.
 - Anmerkungen moderner Herausgeber können im Haupttext stehen.

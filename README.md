@@ -36,6 +36,8 @@ Complete library, question translated into Arabic by a local language model, plu
 
 Other good passages count as misses. If the correct category is known, Arabic questions reach 69 % in the top 10. All numbers and what we learned: [METHODS.md](METHODS.md).
 
+**Keep in mind:** The collection is Shamela's selection. Some authors and schools of thought are missing. A majority among the search results is not a majority among scholars.
+
 ## Use it
 
 [`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. It can also look up a verse in five tafsirs, limit the search to single books, and show chains of narrators with parallel hadiths for ten editions. So far tested on one Linux computer only.

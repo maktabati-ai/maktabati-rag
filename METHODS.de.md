@@ -109,6 +109,7 @@ Auch ein kleiner Bonus für die gewählten Gruppen statt eines harten Filters br
 
 ## Grenzen
 
+- Die Sammlung ist eine Auswahl von Shamela. Manche Verfasser und Richtungen fehlen. Eine Mehrheit unter den Treffern ist keine Mehrheit unter den Gelehrten.
 - Die Tests, mit denen Modell, Länge und Hadith-Regel entschieden wurden, liefen mit kleinen Teilen der Bibliothek. Was man erwarten kann, zeigen nur die Ergebnisse mit der ganzen Datenbank.
 - Die Fragen stammen von einem Sprachmodell und sind oft nah am Text. Echte Fragen können schwerer sein.
 - Auch eine andere Stelle kann eine Frage richtig beantworten, zählt hier aber als Fehler.

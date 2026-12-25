@@ -36,6 +36,8 @@ Ganze Bibliothek, Frage von einem lokalen Sprachmodell ins Arabische übersetzt,
 
 Andere gute Stellen zählen als Fehler. Ist die richtige Rubrik bekannt, sind es bei arabischen Fragen 69 % unter den ersten zehn. Alle Zahlen und was wir gelernt haben: [METHODS.de.md](METHODS.de.md).
 
+**Wichtig:** Die Sammlung ist eine Auswahl von Shamela. Manche Verfasser und Richtungen fehlen. Eine Mehrheit unter den Treffern ist keine Mehrheit unter den Gelehrten.
+
 ## Benutzen
 
 [`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet. Es kann auch einen Vers in fünf Tafsiren nachschlagen, nur in einzelnen Werken suchen und für zehn Hadith-Ausgaben Überlieferketten und Parallelstellen zeigen.

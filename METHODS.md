@@ -109,6 +109,7 @@ Giving the chosen groups only a small bonus instead of a hard filter brought no 
 
 ## Limits
 
+- The collection is Shamela's selection. Some authors and schools of thought are missing. A majority among the search results is not a majority among scholars.
 - The tests that decided the model, the passage length and the hadith rule used small parts of the library. Only the results on the complete database show what to expect.
 - The questions come from a language model and are often close to the source text. Real questions can be harder.
 - A different passage may also answer a question correctly, but it counts as a miss.
