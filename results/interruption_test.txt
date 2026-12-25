@@ -1,0 +1,9 @@
+01:50:42 abgeschossen nach 4s: Text 1 von 20, Vektoren 0 von 20, halbe Dateien 0
+01:50:48 abgeschossen nach 5s: Text 10 von 20, Vektoren 0 von 20, halbe Dateien 0
+01:50:56 abgeschossen nach 6s: Text 20 von 20, Vektoren 0 von 20, halbe Dateien 0
+01:51:19 abgeschossen nach 22s: Text 20 von 20, Vektoren 4 von 20, halbe Dateien 0
+01:51:52 abgeschossen nach 31s: Text 20 von 20, Vektoren 7 von 20, halbe Dateien 0
+01:52:21 abgeschossen nach 27s: Text 20 von 20, Vektoren 11 von 20, halbe Dateien 0
+ALLES GEPRUEFT 26029 Eintraege, Text und Vektoren passen zusammen
+gleiche Dateiliste True 40
+Texte gleich; Vektoren verglichen 26029 bitgleich 26029 kleinste Aehnlichkeit 0.99950963

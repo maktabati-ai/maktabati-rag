@@ -1,0 +1,5 @@
+348 tuerkische Fragen | Platz1 Top5 Top10 MRR
+direkt              12.4  17.2  21.6 0.145
+ins Arab. uebers.   44.5  67.8  75.3 0.547
+Original arabisch   55.5  77.6  81.9 0.648
+beides kombiniert   17.0  44.5  58.0 0.284

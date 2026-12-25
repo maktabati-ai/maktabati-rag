@@ -1,0 +1,10 @@
+__pycache__/
+*.parquet
+*.npy
+*.npz
+*.zip
+*.log
+*.tmp
+.env
+*token*
+*key*

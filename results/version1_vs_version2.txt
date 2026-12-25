@@ -1,0 +1,53 @@
+348 Fragen | V1 107123 V2 74845 | Zielstelle vorhanden: V1 330 V2 342
+                                          | streng: Platz1 Top5 Top10 MRR | Seite
+ar V1 Bedeutung                           |  32.2  43.7  45.1 0.368 |  33.3  45.7  46.8 0.381
+ar V1 Bedeutung+Stichwort                 |  45.7  65.5  77.9 0.544 |  46.3  67.0  80.2 0.554
+ar V2 ohne Kopfzeile, voll                |  59.8  77.9  83.9 0.680 |  65.8  83.6  87.9 0.733
+ar V2 ohne Kopfzeile, 1024 int8           |  56.6  77.0  82.5 0.656 |  62.6  81.9  86.8 0.710
+ar V2 ohne Kopf, 1024 int8+Stichwort      |  62.9  82.5  88.8 0.717 |  69.8  86.5  92.2 0.772
+ar V2 mit Kopfzeile, voll                 |  55.5  77.6  81.9 0.648 |  60.1  82.8  85.9 0.696
+ar V2 mit Kopfzeile, 1024 int8            |  54.9  75.3  81.6 0.639 |  59.8  80.2  84.8 0.686
+ar V2 mit Kopf, 1024 int8+Stichwort       |  62.4  81.3  89.1 0.709 |  68.4  85.3  92.8 0.761
+ar V2 mit Kopfzeile, bge-m3               |  41.4  62.1  67.0 0.502 |  47.1  66.1  73.3 0.555
+ar V2 mit Kopf, bge-m3+Stichwort          |  53.2  77.0  84.5 0.634 |  58.6  82.2  89.4 0.686
+de V1 Bedeutung                           |   2.9   7.8   9.8 0.051 |   2.9   8.3  10.9 0.053
+de V2 ohne Kopfzeile, voll                |  48.3  69.5  77.6 0.580 |  53.4  76.4  82.5 0.634
+de V2 ohne Kopfzeile, 1024 int8           |  46.3  67.5  73.9 0.558 |  51.1  74.4  78.4 0.608
+de V2 mit Kopfzeile, voll                 |  48.6  69.8  76.1 0.574 |  53.7  75.0  80.2 0.625
+de V2 mit Kopfzeile, 1024 int8            |  49.1  66.7  74.4 0.565 |  53.7  72.4  77.6 0.614
+de V2 mit Kopfzeile, bge-m3               |  19.5  33.0  42.5 0.259 |  20.4  35.1  44.8 0.273
+en V1 Bedeutung                           |   2.3   3.7   6.3 0.032 |   2.3   4.6   7.2 0.036
+en V2 ohne Kopfzeile, voll                |  48.6  68.1  76.1 0.572 |  53.2  74.7  80.5 0.623
+en V2 ohne Kopfzeile, 1024 int8           |  47.4  66.4  71.6 0.553 |  51.1  72.7  76.4 0.597
+en V2 mit Kopfzeile, voll                 |  48.3  67.2  73.0 0.564 |  51.7  72.7  77.6 0.606
+en V2 mit Kopfzeile, 1024 int8            |  44.0  63.5  72.4 0.531 |  48.0  69.0  77.0 0.574
+en V2 mit Kopfzeile, bge-m3               |  19.0  32.8  40.2 0.254 |  20.7  36.2  44.3 0.279
+tr V1 Bedeutung                           |   2.0   5.5   6.9 0.032 |   2.3   5.7   7.2 0.035
+tr V2 ohne Kopfzeile, voll                |  11.8  18.7  23.6 0.147 |  13.5  21.6  26.1 0.167
+tr V2 ohne Kopfzeile, 1024 int8           |   8.9  14.9  19.3 0.117 |  10.3  17.0  22.7 0.135
+tr V2 mit Kopfzeile, voll                 |  12.4  17.2  21.6 0.145 |  14.4  19.8  24.7 0.168
+tr V2 mit Kopfzeile, 1024 int8            |   7.5  15.2  19.3 0.108 |   9.2  17.8  21.6 0.128
+tr V2 mit Kopfzeile, bge-m3               |  21.0  32.5  38.2 0.256 |  22.4  35.9  41.4 0.278
+fa V1 Bedeutung                           |  16.4  25.3  27.9 0.201 |  17.2  26.1  29.0 0.209
+fa V2 ohne Kopfzeile, voll                |  48.0  69.8  76.7 0.577 |  53.7  77.0  82.5 0.637
+fa V2 ohne Kopfzeile, 1024 int8           |  48.0  66.1  73.3 0.559 |  53.7  72.4  78.7 0.616
+fa V2 mit Kopfzeile, voll                 |  47.1  67.2  73.9 0.559 |  51.4  74.1  80.2 0.610
+fa V2 mit Kopfzeile, 1024 int8            |  46.0  65.5  71.3 0.543 |  49.7  71.6  77.6 0.590
+fa V2 mit Kopfzeile, bge-m3               |  30.5  51.1  58.0 0.388 |  34.8  54.9  61.5 0.430
+
+Gewinn V2 gegen V1 (Platz 1, Prozentpunkte, 95%-Bereich)
+  ar V2 ohne Kopfzeile, 1024 int8     +24.4 [+18.4; +30.5]
+  ar V2 mit Kopfzeile, 1024 int8      +22.7 [+17.0; +28.7]
+  ar V2 mit Kopfzeile, bge-m3         +9.2 [+3.4; +14.9]
+  de V2 ohne Kopfzeile, 1024 int8     +43.4 [+37.9; +48.9]
+  de V2 mit Kopfzeile, 1024 int8      +46.3 [+41.1; +51.7]
+  de V2 mit Kopfzeile, bge-m3         +16.7 [+12.4; +21.3]
+  en V2 ohne Kopfzeile, 1024 int8     +45.1 [+39.9; +50.6]
+  en V2 mit Kopfzeile, 1024 int8      +41.7 [+36.5; +46.8]
+  en V2 mit Kopfzeile, bge-m3         +16.7 [+12.4; +21.0]
+  tr V2 ohne Kopfzeile, 1024 int8     +6.9 [+3.7; +10.3]
+  tr V2 mit Kopfzeile, 1024 int8      +5.5 [+2.3; +8.6]
+  tr V2 mit Kopfzeile, bge-m3         +19.0 [+14.7; +23.3]
+  fa V2 ohne Kopfzeile, 1024 int8     +31.6 [+26.1; +37.1]
+  fa V2 mit Kopfzeile, 1024 int8      +29.6 [+23.9; +35.3]
+  fa V2 mit Kopfzeile, bge-m3         +14.1 [+8.9; +19.5]

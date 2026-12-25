@@ -1,0 +1,62 @@
+348 Fragen, 38479 Abschnitte; statistische Unschaerfe ca. +-5 Punkte
+Stichwort (BM25) arabisch        Platz1  71.6%  Top5  86.8%  Top10  90.2%  MRR10 0.783
+arctic-l-v2 ohne Vokale, de      Platz1  45.7%  Top5  67.5%  Top10  75.9%  MRR10 0.551
+arctic-l-v2 ohne Vokale, ar      Platz1  72.1%  Top5  90.8%  Top10  94.3%  MRR10 0.804
+arctic-l-v2 ohne + BM25, ar      Platz1  78.4%  Top5  94.8%  Top10  97.1%  MRR10 0.858
+arctic-l-v2 ohne Vokale, en      Platz1  43.7%  Top5  67.2%  Top10  73.6%  MRR10 0.534
+arctic-l-v2 ohne Vokale, tr      Platz1  41.1%  Top5  62.1%  Top10  71.0%  MRR10 0.499
+arctic-l-v2 ohne Vokale, fa      Platz1  62.4%  Top5  85.6%  Top10  88.8%  MRR10 0.718
+bge-m3 mit Vokale, de            Platz1  28.2%  Top5  46.6%  Top10  52.3%  MRR10 0.358
+bge-m3 mit Vokale, ar            Platz1  45.4%  Top5  60.3%  Top10  64.7%  MRR10 0.522
+bge-m3 mit + BM25, ar            Platz1  55.7%  Top5  75.6%  Top10  84.8%  MRR10 0.644
+bge-m3 mit Vokale, en            Platz1  25.3%  Top5  44.0%  Top10  47.7%  MRR10 0.329
+bge-m3 mit Vokale, tr            Platz1  24.7%  Top5  42.0%  Top10  48.0%  MRR10 0.321
+bge-m3 mit Vokale, fa            Platz1  40.2%  Top5  56.6%  Top10  60.1%  MRR10 0.466
+bge-m3 ohne Vokale, de           Platz1  43.4%  Top5  65.2%  Top10  71.0%  MRR10 0.525
+bge-m3 ohne Vokale, ar           Platz1  73.9%  Top5  92.5%  Top10  94.5%  MRR10 0.815
+bge-m3 ohne + BM25, ar           Platz1  78.7%  Top5  94.5%  Top10  97.1%  MRR10 0.859
+bge-m3 ohne Vokale, en           Platz1  38.5%  Top5  58.6%  Top10  68.1%  MRR10 0.472
+bge-m3 ohne Vokale, tr           Platz1  37.9%  Top5  58.6%  Top10  67.0%  MRR10 0.465
+bge-m3 ohne Vokale, fa           Platz1  61.2%  Top5  81.6%  Top10  85.9%  MRR10 0.698
+e5-base mit Vokale, de           Platz1   6.0%  Top5  11.8%  Top10  14.7%  MRR10 0.088
+e5-base mit Vokale, ar           Platz1  37.6%  Top5  49.7%  Top10  52.3%  MRR10 0.429
+e5-base mit + BM25, ar           Platz1  48.9%  Top5  67.5%  Top10  82.5%  MRR10 0.578
+e5-base mit Vokale, en           Platz1   4.0%  Top5   8.9%  Top10  10.3%  MRR10 0.058
+e5-base mit Vokale, tr           Platz1   3.7%  Top5   9.2%  Top10  10.6%  MRR10 0.060
+e5-base mit Vokale, fa           Platz1  20.7%  Top5  31.6%  Top10  34.5%  MRR10 0.251
+e5-base ohne Vokale, de          Platz1  20.7%  Top5  34.8%  Top10  43.1%  MRR10 0.273
+e5-base ohne Vokale, ar          Platz1  65.2%  Top5  82.8%  Top10  87.1%  MRR10 0.729
+e5-base ohne + BM25, ar          Platz1  73.9%  Top5  91.7%  Top10  95.4%  MRR10 0.817
+e5-base ohne Vokale, en          Platz1  14.4%  Top5  28.4%  Top10  37.6%  MRR10 0.211
+e5-base ohne Vokale, tr          Platz1  16.7%  Top5  32.2%  Top10  39.9%  MRR10 0.232
+e5-base ohne Vokale, fa          Platz1  37.9%  Top5  62.1%  Top10  69.5%  MRR10 0.482
+e5-large ohne Vokale, de         Platz1  37.4%  Top5  58.3%  Top10  69.0%  MRR10 0.469
+e5-large ohne Vokale, ar         Platz1  73.6%  Top5  90.8%  Top10  93.1%  MRR10 0.811
+e5-large ohne + BM25, ar         Platz1  81.0%  Top5  95.1%  Top10  96.8%  MRR10 0.871
+e5-large ohne Vokale, en         Platz1  27.0%  Top5  43.1%  Top10  52.0%  MRR10 0.341
+e5-large ohne Vokale, tr         Platz1  37.1%  Top5  56.3%  Top10  63.8%  MRR10 0.454
+e5-large ohne Vokale, fa         Platz1  54.3%  Top5  73.3%  Top10  79.9%  MRR10 0.627
+gemma-2 ohne Vokale, de          Platz1  44.3%  Top5  67.0%  Top10  72.4%  MRR10 0.541
+gemma-2 ohne Vokale, ar          Platz1  60.1%  Top5  80.2%  Top10  86.8%  MRR10 0.687
+gemma-2 ohne + BM25, ar          Platz1  71.0%  Top5  92.0%  Top10  95.4%  MRR10 0.799
+gemma-2 ohne Vokale, en          Platz1  42.8%  Top5  67.5%  Top10  75.9%  MRR10 0.532
+gemma-2 ohne Vokale, tr          Platz1  38.8%  Top5  61.2%  Top10  69.8%  MRR10 0.481
+gemma-2 ohne Vokale, fa          Platz1  49.4%  Top5  70.4%  Top10  77.6%  MRR10 0.586
+granite-311m ohne Vokale, de     Platz1  23.0%  Top5  40.5%  Top10  52.9%  MRR10 0.314
+granite-311m ohne Vokale, ar     Platz1  62.4%  Top5  81.3%  Top10  84.2%  MRR10 0.705
+granite-311m ohne + BM25, ar     Platz1  73.6%  Top5  90.8%  Top10  94.3%  MRR10 0.809
+granite-311m ohne Vokale, en     Platz1  22.1%  Top5  43.4%  Top10  51.1%  MRR10 0.313
+granite-311m ohne Vokale, tr     Platz1  13.5%  Top5  28.2%  Top10  34.8%  MRR10 0.197
+granite-311m ohne Vokale, fa     Platz1  40.8%  Top5  62.6%  Top10  69.8%  MRR10 0.502
+nemotron-1b ohne Vokale, de      Platz1  73.3%  Top5  89.1%  Top10  93.1%  MRR10 0.804
+nemotron-1b ohne Vokale, ar      Platz1  81.6%  Top5  94.8%  Top10  96.6%  MRR10 0.872
+nemotron-1b ohne + BM25, ar      Platz1  82.8%  Top5  95.7%  Top10  97.4%  MRR10 0.881
+nemotron-1b ohne Vokale, en      Platz1  71.3%  Top5  87.9%  Top10  93.4%  MRR10 0.784
+nemotron-1b ohne Vokale, tr      Platz1  19.0%  Top5  31.0%  Top10  35.1%  MRR10 0.241
+nemotron-1b ohne Vokale, fa      Platz1  72.4%  Top5  88.5%  Top10  92.8%  MRR10 0.796
+qwen3-0.6b ohne Vokale, de       Platz1  32.5%  Top5  54.0%  Top10  60.9%  MRR10 0.416
+qwen3-0.6b ohne Vokale, ar       Platz1  63.8%  Top5  84.2%  Top10  87.9%  MRR10 0.722
+qwen3-0.6b ohne + BM25, ar       Platz1  76.4%  Top5  92.0%  Top10  95.7%  MRR10 0.834
+qwen3-0.6b ohne Vokale, en       Platz1  35.3%  Top5  55.2%  Top10  63.8%  MRR10 0.439
+qwen3-0.6b ohne Vokale, tr       Platz1  18.4%  Top5  35.6%  Top10  42.5%  MRR10 0.255
+qwen3-0.6b ohne Vokale, fa       Platz1  42.8%  Top5  62.1%  Top10  67.8%  MRR10 0.512
