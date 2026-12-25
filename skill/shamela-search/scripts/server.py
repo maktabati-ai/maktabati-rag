@@ -7,8 +7,8 @@ ERLAUBT={f'{h}:{PORT}' for h in ('127.0.0.1','localhost',*HOST,*os.environ.get('
 def modell():
     p=C.model_path() or sys.exit('Embedding model not found. Run check.py'); g=os.environ.get('DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
     return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16 if g!='cpu' else torch.float32,'attn_implementation':'sdpa'},local_files_only=True)
-from tafsir import Tafsir
-S=Suche(kerne=int(os.environ.get('THREADS') or min(8,os.cpu_count() or 4))); M=modell(); SP=threading.Lock(); TF=Tafsir(S); threading.Thread(target=TF.load,daemon=True).start()
+from tafsir import Tafsir; from isnad import Isnad
+S=Suche(kerne=int(os.environ.get('THREADS') or min(8,os.cpu_count() or 4))); M=modell(); SP=threading.Lock(); TF=Tafsir(S); IS=Isnad(S); threading.Thread(target=TF.load,daemon=True).start()
 arabisch=lambda x:sum('\u0600'<=c<='\u06ff' for c in x)>len(x)*.4 and not any(c in 'پچژگی' for c in x)
 def vektor(T):
     with SP: return list(M.encode(['query: '+(suchtext(x) if arabisch(x) else x) for x in T],normalize_embeddings=True).astype('float32'))
@@ -18,7 +18,7 @@ def rubriken(d):
     r={int(x) for x in d.get('rubriken') or []}
     for g in d.get('gruppen') or []: r|=set(G[g])
     return sorted(r) or None
-def aufbereiten(r): return {**{k:r.get(k) for k in FELD},'fussnoten':S.gegenstuecke(r) if r['kind']!='ayah' else []}
+def aufbereiten(r): return {**{k:r.get(k) for k in FELD},'fussnoten':S.gegenstuecke(r) if r['kind']!='ayah' else [],'kette':IS.has(r)}
 def teil(f,ar,rub,d,k,weg=()):
     T=ANFRAGEN(f,ar); st=ar[:1] if ar else [f] if arabisch(f) else []
     R,t=S.suche(f,vektor(T),rub,d.get('epochen') or None,[int(x) for x in d.get('buecher') or []] or None,bool(d.get('koran',True)),d.get('bonus') if d.get('bonus') in BONUS else 'aus',bool(st),st,min(k+len(weg),60))
@@ -93,8 +93,10 @@ def tafsir(d):
     k=(int(d['surah']),int(d['ayah']))
     if k not in TF.V: return {'fehler':'no such verse','treffer':[]}
     r=S.lies(TF.V[k][0]); return {'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':[aufbereiten(S.lies(n)) for n in TF.look(k,vektor([str(d.get('frage') or 'تفسير '+r['text_search'])[:500]])[0])]}
-def start(d): return {'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N,'buecher':len(S.B)}
-WEGE={'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
+def isnad(d): return IS.look(int(d['n'])) if IS.ok and 0<=int(d['n'])<S.N else {'ketten':[],'gleiche':[]}
+def person(d): return IS.person(d.get('id'),str(d.get('name') or '')[:200]) if IS.ok else {}
+def start(d): return {'isnad':IS.ok,'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N,'buecher':len(S.B)}
+WEGE={'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass                       # questions are never written to a log
     def aus(s,c,b,t='application/json; charset=utf-8'):

@@ -20,6 +20,8 @@
 
 **Other limits**
 - The tafsir block shows two passages per work, chosen automatically. A long commentary contains more. An author's own conclusion is recognised by typical phrases and can be missed.
+- **Chains and parallels exist for ten editions only** (Bukhari, Muslim, Abu Dawud, al-Tirmidhi's Sunan and Ilal, al-Nasai, Muwatta, al-Tayalisi, Ibn al-Jarud twice), about 3 % of the numbered hadiths. Ibn Majah and Musnad Ahmad are missing. The data comes from the metadata of `AuthenticIlm/Shamela4_Full_DB`. We assigned 92 to 98 % of the chains to a passage by the names in the text (all ten chains of the short Ilal). Check: in 74 to 100 % of samples, depending on the book, the passage shares rare wording with its parallels, the neighbouring passage in 9 to 46 %. So single chains can stand at the wrong hadith.
+- Critics' statements are shown as the metadata has them, with source and page. In samples 96 % stood on the page named in one edition of Tahdhib al-Tahdhib (Risala), 52 % in Tahdhib al-Kamal. Page numbers differ between editions. The name in front of a statement is sometimes the one quoted, not the one judging. No rank of a narrator decides on its own whether a hadith is authentic.
 - `list_occurrences` finds words, not ideas. A passage that treats the topic in other words is missed.
 - `check_quotes` confirms the wording only, not the translation or the interpretation.
 - Remarks of modern editors can stand in the main text. Authors often quote opinions in order to refute them.
