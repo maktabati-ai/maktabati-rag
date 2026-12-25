@@ -38,6 +38,28 @@ Andere gute Stellen zählen als Fehler. Ist die richtige Rubrik bekannt, sind es
 
 **Wichtig:** Die Sammlung ist eine Auswahl von Shamela. Manche Verfasser und Richtungen fehlen. Eine Mehrheit unter den Treffern ist keine Mehrheit unter den Gelehrten.
 
+## Was enthalten ist und was fehlt
+
+Shamela ist eine Auswahl, und diese Auswahl prägt, was eine Suche findet. Ausgezählt sind die 8.587 Bücher:
+
+| | Bücher |
+|---|---|
+| Hadith-Sammlungen | 1.241 |
+| Glaubenslehre (*Aqida*) | 807 |
+| Fiqh: hanbalitisch / schafiitisch / malikitisch / hanafitisch | 153 / 90 / 89 / 87 |
+| Verfasser mit den meisten Titeln: al-Muallimi / as-Suyuti / Ibn Uthaimin / Ibn Taimiya | 131 / 108 / 108 / 100 |
+
+Außerdem haben wir etwa 120 bekannte Verfasser gesucht. **Kein eigenes Buch** fanden wir zum Beispiel von:
+
+- Zwölfer-Schia: al-Kulaini, asch-Schaich al-Mufid, al-Madschlisi
+- Ibaditen: Atfayyisch, Nur ad-Din as-Salimi
+- Sufis: Ibn Arabi, asch-Scharani, Ibn Ata Allah
+- Moderne: Sayyid Qutb, Hasan al-Banna, al-Qaradawi, Taqi ad-Din an-Nabhani
+
+Manche kommen nur in Büchern über sie oder gegen sie vor. Die Namen haben wir selbst ausgesucht, und andere Schreibweisen können übersehen worden sein. Das ist eine Zählung und kein Urteil über einen Verfasser oder eine Richtung.
+
+**Eine zweite Datenbank mit Texten aus [OpenITI](https://openiti.org) ist geplant und wird später hochgeladen**, getrennt von dieser. Ihr Verzeichnis nennt 9.539 Dateien, viele davon ebenfalls aus Shamela. Es enthält schiitische, zaiditische und ibaditische Sammlungen, Ibn Arabi, asch-Scharani und Sayyid Qutbs *Fi Zilal al-Quran*. Auch dort bleiben Lücken: al-Banna, al-Qaradawi und Taqi ad-Din an-Nabhani haben wir darin nicht gefunden.
+
 ## Benutzen
 
 [`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet. Es kann auch einen Vers in fünf Tafsiren nachschlagen, nur in einzelnen Werken suchen und für zehn Hadith-Ausgaben Überlieferketten und Parallelstellen zeigen.

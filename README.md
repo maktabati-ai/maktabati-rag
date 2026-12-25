@@ -38,6 +38,28 @@ Other good passages count as misses. If the correct category is known, Arabic qu
 
 **Keep in mind:** The collection is Shamela's selection. Some authors and schools of thought are missing. A majority among the search results is not a majority among scholars.
 
+## What the collection covers, and what is missing
+
+Shamela is a selection, and the selection shapes what a search finds. We counted the 8,587 books:
+
+| | Books |
+|---|---|
+| Hadith collections | 1,241 |
+| Creed (*aqida*) | 807 |
+| Fiqh: Hanbali / Shafi'i / Maliki / Hanafi | 153 / 90 / 89 / 87 |
+| Authors with the most titles: al-Mu'allimi / al-Suyuti / Ibn Uthaymin / Ibn Taymiyya | 131 / 108 / 108 / 100 |
+
+We also looked for about 120 well-known authors. We found **no book of their own** by, for example:
+
+- Twelver Shia: al-Kulayni, al-Shaykh al-Mufid, al-Majlisi
+- Ibadi: Atfayyish, Nur al-Din al-Salimi
+- Sufi: Ibn Arabi, al-Sha'rani, Ibn Ata Allah
+- Modern: Sayyid Qutb, Hasan al-Banna, al-Qaradawi, Taqi al-Din al-Nabhani
+
+Some of them appear only in books about them or against them. The list of names is our own choice, and different spellings may have been missed. This is a count, not a judgement of any author or school.
+
+**A second database with texts from [OpenITI](https://openiti.org) is planned and will be uploaded later**, separately from this one. Its catalogue lists 9,539 files, many of them also from Shamela. It includes Shia, Zaydi and Ibadi collections, Ibn Arabi, al-Sha'rani and Sayyid Qutb's *Fi Zilal al-Quran*. Gaps will remain there too: we did not find al-Banna, al-Qaradawi or Taqi al-Din al-Nabhani in it.
+
 ## Use it
 
 [`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. It can also look up a verse in five tafsirs, limit the search to single books, and show chains of narrators with parallel hadiths for ten editions. So far tested on one Linux computer only.
