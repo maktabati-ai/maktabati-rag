@@ -106,4 +106,6 @@ Dieses Projekt ist eine *Sadaqa dschariya*: Jeder soll frei davon Nutzen haben.
 
 Formal: [CC BY-NC-SA 4.0](LICENSE). Sie gilt für unsere eigene Arbeit. Rechte an den Texten und Ausgaben bleiben bei deren Inhabern.
 
+**Rechteinhaber:** Die Texte stammen aus al-Maktaba al-Shamela. Die Rechte an den Büchern bleiben bei ihren Inhabern. Wer Rechte an einem Buch hat und es hier nicht möchte, kann sich im [Diskussionsbereich](https://huggingface.co/datasets/Maktabati/shamela-v2/discussions) auf Hugging Face melden, dann entfernen wir es.
+
 **Eine Bitte:** Verändert niemals den Wortlaut des Korans.

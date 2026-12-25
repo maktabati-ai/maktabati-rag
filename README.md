@@ -107,4 +107,6 @@ This project is *sadaqah jariyah*: free for everyone to benefit from.
 
 Formally: [CC BY-NC-SA 4.0](LICENSE). It covers our own work. Rights in the underlying texts and editions remain with their owners.
 
+**Rights holders:** The texts come from al-Maktaba al-Shamela. Rights in the books remain with their owners. If you hold rights in a book and do not want it here, please tell us in the [Community tab](https://huggingface.co/datasets/Maktabati/shamela-v2/discussions) of the data set on Hugging Face and we will remove it.
+
 **A request:** please never alter the wording of the Quran.
