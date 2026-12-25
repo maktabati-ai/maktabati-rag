@@ -104,7 +104,7 @@ class H(BaseHTTPRequestHandler):
     def ok(s): return s.headers.get('Host','').lower() in ERLAUBT or s.aus(403,b'{"fehler":"Host nicht erlaubt"}')
     def do_GET(s):
         if s.ok() is not True: return
-        if s.path in('/','/index.html'): s.aus(200,open(os.path.join(C.HERE,'page.html'),'rb').read(),'text/html; charset=utf-8')
+        if s.path.split('?')[0] in('/','/index.html'): s.aus(200,open(os.path.join(C.HERE,'page.html'),'rb').read(),'text/html; charset=utf-8')
         else: s.aus(404,b'{}')
     def do_POST(s):
         if s.ok() is not True: return
