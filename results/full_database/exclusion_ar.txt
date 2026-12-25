@@ -1,0 +1,5 @@
+ar Fragen 174 von 174 | Zielgruppe zuerst genannt 63 % unter den gewaehlten 78 % Gruppen im Mittel 1.9 | als allgemein markiert 16
+ar 3 alles                            Platz1  25.3  Top5  48.3  Top10  53.4
+ar 21 ohne Sprache-Gedichte           Platz1  25.3  Top5  48.9  Top10  54.0
+ar 22 ohne Sprache, Geschichte, Allgemeines Platz1  21.8  Top5  45.4  Top10  50.0
+ar fertig 761 s

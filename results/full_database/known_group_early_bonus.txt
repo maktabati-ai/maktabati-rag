@@ -1,0 +1,27 @@
+Eintraege nachgelesen 203640
+
+A: 348 Fragen | genaue Stelle: Platz1 Top5 Top10 | gleicher Wortlaut in irgendeiner Ausgabe: Platz1 Top5 Top10
+ar     Gruppe+St+stark              |  27.9  48.0  57.2 |  29.9  50.0  59.8
+ar     Gruppe+St+leicht             |  27.9  49.4  58.6 |  30.2  51.4  61.5
+de     Gruppe+St+stark              |  12.6  28.4  38.2 |  15.2  33.0  43.4
+de     Gruppe+St+leicht             |  14.7  31.3  39.1 |  17.0  36.5  44.5
+en     Gruppe+St+stark              |  12.9  26.4  35.6 |  15.5  30.2  40.5
+en     Gruppe+St+leicht             |  14.9  29.6  38.5 |  17.5  33.9  42.5
+fa     Gruppe+St+stark              |  12.1  29.9  40.8 |  14.4  33.0  45.4
+fa     Gruppe+St+leicht             |  16.1  32.8  41.1 |  18.7  36.2  45.1
+tr     Gruppe+St+stark              |   2.3   5.2   7.8 |   2.6   5.5   8.0
+tr     Gruppe+St+leicht             |   2.3   6.6   7.8 |   2.6   6.9   8.6
+tr>ar  Gruppe+St+stark              |  18.1  32.8  37.4 |  19.5  35.9  40.5
+tr>ar  Gruppe+St+leicht             |  18.4  33.3  38.2 |  19.8  35.6  41.1
+
+B: 714 Fragen aus zufaelligen Stellen | Beleg in den ersten 500 1000 2000 4000 Token
+ar     Gruppe+St+stark              |  29.3  39.5  50.7  59.1
+ar     Gruppe+St+leicht             |  30.8  39.2  51.8  59.4
+de     Gruppe+St+stark              |  16.0  22.7  31.4  40.3
+de     Gruppe+St+leicht             |  17.6  25.4  32.4  40.9
+
+C: 485 Fragen aus Hadithbuechern | Beleg in den ersten 500 1000 2000 4000 Token
+ar     Gruppe+St+stark              |  26.8  36.5  48.2  60.6
+ar     Gruppe+St+leicht             |  24.1  33.2  44.9  58.8
+de     Gruppe+St+stark              |  18.8  24.1  32.8  43.7
+de     Gruppe+St+leicht             |  16.5  22.7  30.9  42.3

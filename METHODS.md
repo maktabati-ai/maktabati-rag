@@ -10,7 +10,9 @@ A local language model (Glimmer 1.5 30B) read passages from the books and wrote 
 
 "First hit" means the correct passage was ranked first. "Found within 2,000 tokens" means the evidence appears in the first 2,000 tokens of the results.
 
-## Results
+## Results of the small tests
+
+These tests decided how the database was built.
 
 **Embedding model.** 348 questions, 38,479 passages, uncertainty about ±5 points, first hit:
 
@@ -41,9 +43,73 @@ For Arabic combined with keyword search, the gap is small: Nemotron 82.8 %, e5-l
 
 **Turkish.** Asked directly, 12.4 % first hits. Translated into Arabic first, 44.5 %.
 
+## Results on the complete database
+
+Measured on 25 December 2026 with all 11,773,526 entries. **These are the numbers that matter.** They are much lower than in the small tests above, because the whole library contains many similar passages.
+
+**How we counted.** For each question one passage is known in advance. "First" and "top 10" say how often this wording was found there, in whichever edition. Another good passage on the same topic counts as a miss. So 51 % does **not** mean that only 51 % of the answers are right. With 348 questions, differences of a few points can be chance.
+
+**Search in the whole library** (348 questions, fast index, first / top 10):
+
+| Question in | Large version (2048) | Small version (1024) |
+|---|---|---|
+| Arabic | 23 / 49 % | 23 / 48 % |
+| Arabic, plus keyword search | 27 / 51 % | 28 / 52 % |
+| German | 16 / 36 % | 15 / 33 % |
+| English | 16 / 34 % | 15 / 31 % |
+| Persian | 17 / 35 % | 18 / 31 % |
+| Turkish | 2 / 4 % | 1 / 3 % |
+| Turkish, translated into Arabic | 16 / 35 % | 16 / 35 % |
+
+The small version is enough if questions are asked in Arabic or translated into it.
+
+**Compression costs almost nothing.** Exact search, Arabic: 24 / 49 % with the 16-bit original, 24 / 49 % with 2048 int8, 24 / 48 % with 1024 int8. The fast index (HNSW) finds 97.4 % of the top 10 of the exact 1024 search.
+
+**Searching in the right place helps most.** Here we told the program the correct area, so this is the best case (large vectors, exact search, first / top 10):
+
+| Question in | Whole library | Correct subject group (8 groups) | Correct category (40 categories) |
+|---|---|---|---|
+| Arabic, plus keyword search | 27 / 52 % | 30 / 61 % | 35 / 69 % |
+| German | 17 / 37 % | 21 / 45 % | 25 / 50 % |
+| English | 17 / 36 % | 21 / 43 % | 24 / 50 % |
+| Persian | 18 / 37 % | 22 / 46 % | 25 / 53 % |
+
+**But guessing the area does harm.** A local language model (Glimmer 1.5 30B) translated the question and chose the subject groups by itself. The right group was missing in 20 to 24 % of the questions. 174 questions, large vectors, first / top 10:
+
+| Way of searching | Arabic | German | Turkish |
+|---|---|---|---|
+| Question as asked | 22 / 49 % | 17 / 40 % | 2 / 5 % |
+| Translated into Arabic | 22 / 50 % | 17 / 43 % | 17 / 38 % |
+| **Translated, plus keyword search** | **25 / 53 %** | **19 / 45 %** | **15 / 40 %** |
+| ... only in the groups chosen by the model | 20 / 46 % | 15 / 37 % | 12 / 33 % |
+| ... plus two or three extra queries | 12 / 38 % | 10 / 30 % | 8 / 26 % |
+
+**Leaving out areas that do not fit.** 174 questions each: leaving out only language, literature and poetry, unless the model names them, changed nothing measurable (Arabic 25 / 54 %, German 19 / 45 %). Leaving out history and general works as well made it worse (22 / 50 % and 16 / 40 %).
+
+Giving the chosen groups only a small bonus instead of a hard filter brought no gain either. A bonus for early works also brought no clear gain. It is a matter of taste and can be switched off.
+
+**A named scholar: search in his own books.** One example, not a statistic: in three books by al-Ghazali (d. 505 AH), 31 passages contain the technical term for *al-masalih al-mursala*. Six searches in the whole library showed none of them, the same six limited to these books found 18, and a plain list of all occurrences found all 31.
+
+**Keyword search.** We leave out words that occur in more than 5 % of all entries. This costs about one point (27 / 52 instead of 28 / 53 %) but takes 2 to 3 instead of 15 to 17 seconds with 20 searches at once.
+
+**Length and hadith tests repeated.** Evidence within the first 2,000 tokens, Arabic with keyword search: 44 % for the 714 questions from random passages, 38 % for the 485 hadith questions. With the correct category: 58 % and 48 %.
+
+**Quotations by the language model.** In one of our trials 2 of 5 Arabic quotations did not stand like that in the source. We therefore added a tool that compares every quotation with the text. In the next trial all 6 were literal. These are single trials, and only the wording is checked.
+
+## What we would tell someone who starts now
+
+1. Do not trust tests on a small part of the library. First hits in Arabic fell from 60 % to 23 % on the complete one.
+2. Let the language model translate the question into Arabic, and combine meaning with keywords.
+3. Limit the search only by what is known for certain: a named scholar, book, school or period. Never let the model guess the area.
+4. For "everything scholar X says about Y", list all occurrences in his books in addition to the search.
+5. Split questions that ask several things and search for each part.
+6. If a question is very general, ask back first.
+7. Check every quotation against the text by program.
+8. Compress after computing: int8 with 1024 dimensions needs a quarter of the space of 2048 in 16 bit and loses little, above all in Arabic.
+
 ## Limits
 
-- All tests used small parts of the library. In the full database there are many more similar passages, so the numbers will probably be lower. **We will measure again on the finished database and publish those numbers.**
+- The tests that decided the model, the passage length and the hadith rule used small parts of the library. Only the results on the complete database show what to expect.
 - The questions come from a language model and are often close to the source text. Real questions can be harder.
 - A different passage may also answer a question correctly, but it counts as a miss.
 - The rules for hadith books were chosen and tested on Shamela only.
@@ -53,7 +119,7 @@ For Arabic combined with keyword search, the gap is small: Nemotron 82.8 %, e5-l
 - **Wrong page order.** In 1,664 books the source file mixes up its pages. We noticed this only after several tests. The model comparison used version 1 passages. The version 1 against version 2 test, the length tests and the first 512/320 comparison ran before the fix. The hadith test was repeated after it.
 - **Unfair first length test.** Its questions came from the old passages, so we repeated the comparison with new questions.
 - **Random chapter label.** When two chapters had equally long text in one passage, the label was chosen at random. Now the first one is used.
-- **Wrong language labels.** Some Arabic passages are marked as Persian or Ottoman. To be corrected after the run.
+- **Wrong language labels.** Some Arabic passages are marked as Persian or Ottoman. Corrected after the run: 99 labels were changed after looking at each case. Short Persian footnotes may still be labelled as Arabic.
 
 ## Checks built into the program
 

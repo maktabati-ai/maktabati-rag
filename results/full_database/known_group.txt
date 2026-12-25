@@ -1,0 +1,27 @@
+Eintraege nachgelesen 216773
+
+A: 348 Fragen | genaue Stelle: Platz1 Top5 Top10 | gleicher Wortlaut in irgendeiner Ausgabe: Platz1 Top5 Top10
+ar     Gruppe                       |  25.3  40.5  51.1 |  28.4  45.1  55.5
+ar     Gruppe+St                    |  27.3  49.7  58.0 |  29.6  51.7  60.9
+de     Gruppe                       |  18.7  31.9  40.5 |  20.7  35.9  45.4
+de     Gruppe+St                    |  18.7  31.9  40.5 |  20.7  35.9  45.4
+en     Gruppe                       |  18.4  31.6  38.8 |  20.7  35.1  43.1
+en     Gruppe+St                    |  18.4  31.6  38.8 |  20.7  35.1  43.1
+fa     Gruppe                       |  19.8  32.5  41.7 |  21.8  35.6  46.0
+fa     Gruppe+St                    |  19.8  32.5  41.7 |  21.8  35.6  46.0
+tr     Gruppe                       |   3.2   6.3   8.0 |   3.4   6.6   8.9
+tr     Gruppe+St                    |   3.2   6.3   8.0 |   3.4   6.6   8.9
+tr>ar  Gruppe                       |  19.8  32.2  38.8 |  22.1  35.6  43.4
+tr>ar  Gruppe+St                    |  18.7  33.3  39.1 |  19.8  35.3  41.4
+
+B: 714 Fragen aus zufaelligen Stellen | Beleg in den ersten 500 1000 2000 4000 Token
+ar     Gruppe                       |  28.6  36.6  45.1  52.8
+ar     Gruppe+St                    |  31.8  39.5  51.4  59.4
+de     Gruppe                       |  19.5  26.2  33.6  41.3
+de     Gruppe+St                    |  19.5  26.2  33.6  41.3
+
+C: 485 Fragen aus Hadithbuechern | Beleg in den ersten 500 1000 2000 4000 Token
+ar     Gruppe                       |  18.6  26.4  39.2  52.0
+ar     Gruppe+St                    |  21.6  32.0  42.5  53.2
+de     Gruppe                       |  13.0  21.4  30.3  40.2
+de     Gruppe+St                    |  13.0  21.4  30.3  40.2

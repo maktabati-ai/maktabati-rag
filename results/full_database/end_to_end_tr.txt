@@ -1,0 +1,13 @@
+tr Fragen 174 von 174 | Zielgruppe zuerst genannt 64 % unter den gewaehlten 76 % Gruppen im Mittel 1.9 | als allgemein markiert 15
+
+tr 1 Frage direkt, alles              Platz1   2.3  Top5   4.0  Top10   4.6
+tr 2 arabisch, alles                  Platz1  16.7  Top5  32.2  Top10  37.9
+tr 3 arabisch + Stichwort, alles      Platz1  14.9  Top5  31.0  Top10  39.7
+tr 4 arabisch, Gruppen                Platz1  14.9  Top5  26.4  Top10  31.0
+tr 5 arabisch + Stichwort, Gruppen    Platz1  12.1  Top5  26.4  Top10  32.8
+tr 6 = 5 + Originalfrage              Platz1  13.8  Top5  25.9  Top10  30.5
+tr 7 = 5 + Zusatzanfragen             Platz1   8.0  Top5  21.3  Top10  25.9
+tr 8 = 5 + Bonus leicht               Platz1  10.3  Top5  25.3  Top10  33.9
+tr 9 = 5 + Bonus stark                Platz1   9.8  Top5  23.6  Top10  30.5
+tr 10 = 6 + Bonus leicht              Platz1  12.6  Top5  23.0  Top10  29.9
+tr fertig 491 s

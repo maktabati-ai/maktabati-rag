@@ -1,0 +1,13 @@
+# shamela-search (draft)
+
+A skill that lets an AI assistant search 8,587 Arabic Islamic books and the Quran on your own computer and answer with references. Non-commercial, صدقة جارية.
+
+The assistant reads `SKILL.md` and helps with installing, searching and answering. The books are not in this folder. They have to be downloaded once (small version about 42 GB in total, see `references/setup.md`).
+
+- `SKILL.md`: instructions for the assistant
+- `references/`: setup, connecting chat programs, answer rules, honest limits
+- `scripts/`: search program with web page, command line, MCP connection, preparation, check
+
+Not a source of fatwas. License of code and data: CC BY-NC-SA 4.0.
+
+**Before publishing:** the data set must be public; test on a second computer, on Windows, and with Claude, ChatGPT and Codex.

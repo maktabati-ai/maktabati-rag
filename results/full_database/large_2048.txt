@@ -1,0 +1,63 @@
+Eintraege nachgelesen 327488
+
+A: 348 Fragen | genaue Stelle: Platz1 Top5 Top10 | gleicher Wortlaut in irgendeiner Ausgabe: Platz1 Top5 Top10
+ar     int8_2048                    |  20.4  36.5  44.8 |  23.6  39.7  49.4
+ar     int8_2048 + St. 0.02         |  24.4  43.4  50.0 |  27.0  46.6  52.9
+ar     int8_2048 + St. 0.05         |  25.0  44.8  49.4 |  27.3  47.4  52.3
+ar     int8_2048 + St. 0.1          |  26.1  45.1  49.4 |  28.4  47.4  52.0
+ar     Index + 2048 gross           |  19.8  35.9  44.3 |  23.0  39.1  48.9
+ar     Index + 2048 gross + St. 0.02 |  24.1  42.2  48.6 |  26.7  45.4  51.4
+ar     Index + 2048 gross + St. 0.05 |  24.7  43.4  48.6 |  27.0  46.0  51.4
+ar     Index + 2048 gross + St. 0.1 |  25.9  43.7  48.3 |  28.2  46.0  50.9
+ar     nur Stichwort 0.02           |  21.8  35.6  39.7 |  24.4  36.5  40.5
+ar     nur Stichwort 0.05           |  23.3  36.2  42.2 |  25.9  37.9  43.4
+ar     nur Stichwort 0.1            |  24.7  36.8  44.5 |  27.3  38.8  46.3
+de     int8_2048                    |  14.4  25.6  33.9 |  16.7  28.7  37.4
+de     Index + 2048 gross           |  13.5  24.7  33.0 |  15.8  27.6  36.2
+en     int8_2048                    |  14.4  25.0  31.0 |  16.7  27.9  35.9
+en     Index + 2048 gross           |  13.2  23.9  29.9 |  15.5  26.7  34.5
+fa     int8_2048                    |  16.4  26.7  33.9 |  18.4  30.2  36.8
+fa     Index + 2048 gross           |  15.2  25.3  31.9 |  17.2  28.7  34.8
+tr     int8_2048                    |   2.6   4.6   5.7 |   2.9   4.6   5.7
+tr     Index + 2048 gross           |   2.0   3.2   3.7 |   2.0   3.2   3.7
+tr>ar  int8_2048                    |  14.9  26.1  32.8 |  16.7  30.5  36.8
+tr>ar  int8_2048 + St. 0.02         |  13.8  27.3  33.6 |  15.2  30.2  37.1
+tr>ar  int8_2048 + St. 0.05         |  14.7  28.4  34.2 |  15.5  31.0  37.9
+tr>ar  int8_2048 + St. 0.1          |  17.2  29.0  35.9 |  18.4  32.5  39.4
+tr>ar  Index + 2048 gross           |  13.8  24.7  30.7 |  15.5  29.0  34.8
+tr>ar  Index + 2048 gross + St. 0.02 |  12.6  25.6  32.5 |  14.1  28.4  35.9
+tr>ar  Index + 2048 gross + St. 0.05 |  14.1  27.0  33.6 |  14.9  29.9  37.4
+tr>ar  Index + 2048 gross + St. 0.1 |  16.4  27.6  35.6 |  17.5  31.0  39.1
+tr>ar  nur Stichwort 0.02           |   7.5  13.2  17.5 |   7.5  14.1  18.7
+tr>ar  nur Stichwort 0.05           |   6.9  15.2  19.3 |   7.2  16.1  20.4
+tr>ar  nur Stichwort 0.1            |   8.6  17.0  20.7 |   8.9  17.8  23.0
+
+B: 714 Fragen aus zufaelligen Stellen | Beleg in den ersten 500 1000 2000 4000 Token
+ar     int8_2048                    |  24.4  30.4  38.0  44.7
+ar     int8_2048 + St. 0.02         |  27.0  33.8  42.6  50.4
+ar     int8_2048 + St. 0.05         |  28.2  34.5  44.1  52.7
+ar     int8_2048 + St. 0.1          |  28.3  35.4  45.0  52.7
+ar     Index + 2048 gross           |  24.1  30.0  37.1  44.0
+ar     Index + 2048 gross + St. 0.02 |  26.5  33.2  42.3  50.0
+ar     Index + 2048 gross + St. 0.05 |  27.6  34.3  43.7  52.1
+ar     Index + 2048 gross + St. 0.1 |  27.6  35.2  44.4  52.4
+ar     nur Stichwort 0.02           |  21.1  28.0  33.6  38.7
+ar     nur Stichwort 0.05           |  23.4  30.4  37.3  43.8
+ar     nur Stichwort 0.1            |  23.8  30.7  38.8  45.2
+de     int8_2048                    |  15.4  19.9  27.3  33.9
+de     Index + 2048 gross           |  14.6  19.0  26.5  32.9
+
+C: 485 Fragen aus Hadithbuechern | Beleg in den ersten 500 1000 2000 4000 Token
+ar     int8_2048                    |  16.3  22.9  30.7  43.9
+ar     int8_2048 + St. 0.02         |  17.3  24.1  36.3  46.2
+ar     int8_2048 + St. 0.05         |  17.3  25.8  37.7  47.8
+ar     int8_2048 + St. 0.1          |  16.7  25.6  38.4  48.2
+ar     Index + 2048 gross           |  16.1  22.5  30.1  43.3
+ar     Index + 2048 gross + St. 0.02 |  17.1  23.3  36.1  45.8
+ar     Index + 2048 gross + St. 0.05 |  17.1  24.9  36.7  47.2
+ar     Index + 2048 gross + St. 0.1 |  16.5  24.9  37.5  47.6
+ar     nur Stichwort 0.02           |   9.5  15.9  22.7  30.3
+ar     nur Stichwort 0.05           |  12.0  17.9  26.0  35.1
+ar     nur Stichwort 0.1            |  13.6  20.4  28.2  35.9
+de     int8_2048                    |   9.7  16.1  24.5  34.6
+de     Index + 2048 gross           |   9.5  15.7  24.1  34.2

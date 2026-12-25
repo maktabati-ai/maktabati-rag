@@ -6,7 +6,7 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 
 **Ziel:** Eine offene, nicht kommerzielle Bibliothek islamischer Texte, die jeder offline auf dem eigenen Rechner durchsuchen kann. صدقة جارية
 
-**Stand 25.12.2026:** Shamela wird gerade gerechnet (11.773.526 Einträge). OpenITI folgt danach. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
+**Stand 25.12.2026:** Shamela ist fertig und geprüft (11.773.526 Einträge, gerechnet in 13,5 Stunden auf zwei AMD R9700). Suchprogramm und KI-Skill gibt es als Entwurf. OpenITI folgt danach. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
 
 ## Die wichtigsten Entscheidungen
 
@@ -24,6 +24,22 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 
 Die Regeln für Hadithe und Abschnitte sind bisher nur für Shamela festgelegt. OpenITI wird gesondert entschieden.
 
+## Was man erwarten kann
+
+Ganze Bibliothek, Frage von einem lokalen Sprachmodell ins Arabische übersetzt, mit Stichwortsuche. So oft wurde eine bestimmte, vorher bekannte Stelle gefunden:
+
+| Frage auf | Platz 1 | Top 10 |
+|---|---|---|
+| Arabisch | 25 % | 53 % |
+| Deutsch | 19 % | 45 % |
+| Türkisch | 15 % | 40 % |
+
+Andere gute Stellen zählen als Fehler. Ist die richtige Rubrik bekannt, sind es bei arabischen Fragen 69 % unter den ersten zehn. Alle Zahlen und was wir gelernt haben: [METHODS.de.md](METHODS.de.md).
+
+## Benutzen
+
+[`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet.
+
 ## Bekannte Fallen
 
 - **Seitenreihenfolge:** `pages.jsonl` immer nach `shamela_page_id` sortieren. In der Reihenfolge der Datei sind 1.664 Bücher durcheinander.
@@ -31,7 +47,6 @@ Die Regeln für Hadithe und Abschnitte sind bisher nur für Shamela festgelegt. 
 - **Suchindex (HNSW)** erst ganz am Ende bauen.
 - **Türkische Fragen** zuerst vom Sprachmodell ins Arabische übersetzen lassen.
 - **Leere Bücher:** 6156 und 269 haben schon in der Quelle keinen Text.
-- **Sprachkennzeichen:** Einzelne arabische Abschnitte tragen in `passage_language` noch fälschlich `fa` oder `ota`. Wird nach dem Lauf berichtigt.
 
 ## Ablauf
 
@@ -44,6 +59,8 @@ bash programm/lauf.sh ZIELORDNER 60     # Probe mit 60 Büchern
 2. `lauf_rechnen.py`: Vektoren rechnen, ein Prozess je Grafikkarte, 8 Einträge auf einmal
 3. `lauf_pruefen.py`: jede Datei nachprüfen
 
+Danach in dieser Reihenfolge: `int8_packen.py` und `int8_umpacken.py` (kleine Vektoren), `stichwort_bauen.py` (Stichwortindex), `hnsw_bauen.py` (schneller Index).
+
 Nach einer Unterbrechung denselben Befehl noch einmal starten, fertige Teile bleiben erhalten.
 
 Die Programme erwarten feste Ordner: sich selbst in `~/rag/v2`, die Python-Umgebung in `~/rag/venv`, die Quellen in `~/rag/shamela_quelle` und `~/rag/koran_medina`. Für andere Rechner müssen die Pfade angepasst werden.
@@ -53,7 +70,8 @@ Die Programme erwarten feste Ordner: sich selbst in `~/rag/v2`, die Python-Umgeb
 - `programm/`: alles, was für den Bau nötig ist. `text.py` enthält die Regeln zum Zerlegen.
 - `tests/`: die Versuche, mit denen entschieden wurde. Sie sind Arbeitsstände und nicht aufgeräumt.
 - `questions/`: die Testfragen
-- `results/`: Rohergebnisse
+- `results/`: Rohergebnisse. In `results/full_database/` liegen die der ganzen Bibliothek
+- `skill/`: Suchprogramm, Anschluss und Anleitung für KI-Assistenten
 
 Texte und Vektoren liegen nicht hier, dafür sind sie zu groß.
 

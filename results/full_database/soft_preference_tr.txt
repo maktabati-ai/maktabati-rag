@@ -1,0 +1,11 @@
+tr Fragen 174 von 174 | Zielgruppe zuerst genannt 64 % unter den gewaehlten 76 % Gruppen im Mittel 1.9 | als allgemein markiert 15
+
+tr 3 arabisch + Stichwort, alles      Platz1  14.9  Top5  31.0  Top10  39.7
+tr 11 = 3 + Originalfrage             Platz1  13.2  Top5  29.9  Top10  35.1
+tr 12 = 3 + Gruppenlisten             Platz1  12.6  Top5  27.0  Top10  35.1
+tr 13 = 3 + Gruppe weich 0.05         Platz1  15.5  Top5  29.9  Top10  39.1
+tr 14 = 3 + Gruppe weich 0.15         Platz1  13.8  Top5  31.6  Top10  39.1
+tr 15 = 11 + Gruppe weich 0.05        Platz1  13.8  Top5  29.3  Top10  36.2
+tr 16 = 11 + Bonus leicht             Platz1  12.6  Top5  27.6  Top10  32.2
+tr 17 = 3 + Bonus leicht              Platz1  13.2  Top5  29.9  Top10  39.1
+tr fertig 403 s

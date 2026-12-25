@@ -6,7 +6,7 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 
 **Goal:** an open, non-commercial library of Islamic texts that anyone can search offline on their own computer. صدقة جارية
 
-**Status, 25 December 2026:** Shamela is being computed (11,773,526 entries). OpenITI comes next. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
+**Status, 25 December 2026:** Shamela is finished and checked (11,773,526 entries, computed in 13.5 hours on two AMD R9700 cards). Search program and AI skill exist as a draft. OpenITI comes next. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
 
 ## Main decisions
 
@@ -24,6 +24,22 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 
 The rules for hadiths and passages are only settled for Shamela so far. OpenITI will be decided separately.
 
+## What to expect
+
+Complete library, question translated into Arabic by a local language model, plus keyword search. How often one particular passage, known in advance, was found:
+
+| Question in | First | Top 10 |
+|---|---|---|
+| Arabic | 25 % | 53 % |
+| German | 19 % | 45 % |
+| Turkish | 15 % | 40 % |
+
+Other good passages count as misses. If the correct category is known, Arabic questions reach 69 % in the top 10. All numbers and what we learned: [METHODS.md](METHODS.md).
+
+## Use it
+
+[`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. So far tested on one Linux computer only.
+
 ## Known pitfalls
 
 - **Page order:** always sort `pages.jsonl` by `shamela_page_id`. In file order, 1,664 books are scrambled.
@@ -31,7 +47,6 @@ The rules for hadiths and passages are only settled for Shamela so far. OpenITI 
 - **Search index (HNSW):** build it at the very end.
 - **Questions in Turkish:** have a language model translate them into Arabic first.
 - **Empty books:** 6156 and 269 have no text in the source.
-- **Language labels:** a few Arabic passages are still wrongly labelled `fa` or `ota` in `passage_language`. This will be corrected after the run.
 
 ## How to run
 
@@ -44,6 +59,8 @@ bash programm/lauf.sh TARGET_FOLDER 60     # trial with 60 books
 2. `lauf_rechnen.py` computes the vectors, one process per GPU, 8 entries at a time
 3. `lauf_pruefen.py` verifies every file
 
+Afterwards, in this order: `int8_packen.py` and `int8_umpacken.py` (small vectors), `stichwort_bauen.py` (keyword index), `hnsw_bauen.py` (fast index).
+
 After an interruption, run the same command again. Finished parts are kept.
 
 The scripts expect fixed folders: themselves in `~/rag/v2`, the Python environment in `~/rag/venv`, and the sources in `~/rag/shamela_quelle` and `~/rag/koran_medina`. Adjust the paths for other machines.
@@ -53,7 +70,8 @@ The scripts expect fixed folders: themselves in `~/rag/v2`, the Python environme
 - `programm/`: everything needed for the build. The splitting rules are in `text.py`.
 - `tests/`: the experiments behind the decisions. These are working files and not tidied up.
 - `questions/`: the test questions
-- `results/`: raw results
+- `results/`: raw results. `results/full_database/` holds those for the complete library
+- `skill/`: search program, chat connection and instructions for AI assistants
 
 File names, code comments and raw results are still partly in German. Texts and vectors are not stored here because they are too large.
 

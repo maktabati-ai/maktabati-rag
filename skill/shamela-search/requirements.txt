@@ -1,0 +1,5 @@
+numpy
+pyarrow
+usearch
+torch
+sentence-transformers

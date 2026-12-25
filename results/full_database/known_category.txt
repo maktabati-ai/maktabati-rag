@@ -1,0 +1,35 @@
+Eintraege nachgelesen 378627
+
+A: 348 Fragen | genaue Stelle: Platz1 Top5 Top10 | gleicher Wortlaut in irgendeiner Ausgabe: Platz1 Top5 Top10
+ar     nur_Rubrik                   |  29.6  50.3  58.6 |  33.0  53.4  62.4
+ar     int8_2048                    |  20.4  36.5  44.8 |  23.6  39.7  49.4
+ar     int8_2048 + St. 0.05         |  25.0  44.8  49.4 |  27.3  47.4  52.3
+ar     nur Stichwort 0.05           |  23.3  36.2  42.2 |  25.9  37.9  43.4
+de     nur_Rubrik                   |  22.7  39.9  46.6 |  25.0  44.3  50.3
+de     int8_2048                    |  14.4  25.6  33.9 |  16.7  28.7  37.4
+en     nur_Rubrik                   |  21.3  39.4  46.0 |  24.1  42.5  49.7
+en     int8_2048                    |  14.4  25.0  31.0 |  16.7  27.9  35.9
+fa     nur_Rubrik                   |  23.0  41.4  49.1 |  25.3  44.8  52.9
+fa     int8_2048                    |  16.4  26.7  33.9 |  18.4  30.2  36.8
+tr     nur_Rubrik                   |   4.9   9.5  10.6 |   5.2  10.1  11.8
+tr     int8_2048                    |   2.6   4.6   5.7 |   2.9   4.6   5.7
+tr>ar  nur_Rubrik                   |  23.9  41.1  50.3 |  25.9  43.4  54.0
+tr>ar  int8_2048                    |  14.9  26.1  32.8 |  16.7  30.5  36.8
+tr>ar  int8_2048 + St. 0.05         |  14.7  28.4  34.2 |  15.5  31.0  37.9
+tr>ar  nur Stichwort 0.05           |   6.9  15.2  19.3 |   7.2  16.1  20.4
+
+B: 714 Fragen aus zufaelligen Stellen | Beleg in den ersten 500 1000 2000 4000 Token
+ar     nur_Rubrik                   |  33.5  42.6  52.0  61.3
+ar     int8_2048                    |  24.4  30.4  38.0  44.7
+ar     int8_2048 + St. 0.05         |  28.2  34.5  44.1  52.7
+ar     nur Stichwort 0.05           |  23.4  30.4  37.3  43.8
+de     nur_Rubrik                   |  24.1  31.8  40.1  48.0
+de     int8_2048                    |  15.4  19.9  27.3  33.9
+
+C: 485 Fragen aus Hadithbuechern | Beleg in den ersten 500 1000 2000 4000 Token
+ar     nur_Rubrik                   |  23.9  33.8  45.2  57.7
+ar     int8_2048                    |  16.3  22.9  30.7  43.9
+ar     int8_2048 + St. 0.05         |  17.3  25.8  37.7  47.8
+ar     nur Stichwort 0.05           |  12.0  17.9  26.0  35.1
+de     nur_Rubrik                   |  15.7  23.9  34.0  45.4
+de     int8_2048                    |   9.7  16.1  24.5  34.6

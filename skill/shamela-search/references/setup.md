@@ -1,0 +1,58 @@
+# Setup
+
+> DRAFT. The data set `Maktabati/shamela-v2` is still private. The download commands work for others only after it has been published.
+
+## What is needed
+
+| Part | Size |
+|---|---|
+| Texts | 9.4 GB |
+| Small vectors (1024) | 12 GB |
+| Files built from them on your computer: vectors 12 GB, keyword index about 6 GB | 18 GB |
+| Embedding model | 2.2 GB |
+| **Small version in total** | **about 42 GB** |
+| Optional: large vectors (2048) | 23 GB, plus 24 GB built from them |
+| Optional: fast index for the whole library | 15 GB |
+
+Python 3.10 or newer. A graphics card is not required. Tested only on one Linux computer with 32 threads and 122 GB of memory: there, a search took 2 to 6 seconds without a graphics card. Weaker computers, Windows and macOS have **not been tested**.
+
+The small version is enough for Arabic queries: in our test it found as much as the large one.
+
+## Steps
+
+Ask the user before each download. Choose a folder with enough space and use it in every step (default: `~/shamela-data`). On Windows set the variable with `set SHAMELA_DATA=D:\shamela-data`.
+
+1. Own Python environment and packages:
+   ```
+   python -m venv shamela-env
+   source shamela-env/bin/activate
+   pip install -r requirements.txt
+   ```
+2. Data and embedding model:
+   ```
+   export SHAMELA_DATA=~/shamela-data
+   hf download Maktabati/shamela-v2 --repo-type dataset --include "text/*" "vectors_1024_int8/*" --local-dir "$SHAMELA_DATA"
+   hf download nvidia/Nemotron-3-Embed-1B-BF16
+   ```
+3. Prepare once. On our computer the keyword index took 20 minutes:
+   ```
+   python scripts/prepare.py
+   ```
+   Add `--hnsw` for the fast index (33 more minutes with 30 threads) and `--large` if you downloaded the large vectors too.
+4. Start, then open http://127.0.0.1:8600 :
+   ```
+   python scripts/server.py
+   ```
+5. Check with `python scripts/check.py`.
+
+## Settings (environment variables)
+
+| Name | Meaning | Default |
+|---|---|---|
+| `SHAMELA_DATA` | data folder | `~/shamela-data` |
+| `PORT`, `HOST` | address of the search program | `8600`, `127.0.0.1` (only this computer). For the home network add its address: `127.0.0.1,192.168.1.20` |
+| `DEVICE` | `cpu`, `cuda`, `cuda:1` | chosen automatically |
+| `THREADS` | processor threads per search | up to 8 |
+| `LLM_URL`, `LLM_MODEL`, `LLM_KEY` | language model for the web page (OpenAI-compatible). Only the page needs it, not this skill | `http://127.0.0.1:8090/v1` |
+
+There is no password. Do not open the program to the internet.
