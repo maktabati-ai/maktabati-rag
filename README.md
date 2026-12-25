@@ -38,7 +38,21 @@ Other good passages count as misses. If the correct category is known, Arabic qu
 
 ## Use it
 
-[`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. So far tested on one Linux computer only.
+[`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. It can also look up a verse in five tafsirs, limit the search to single books, and show chains of narrators with parallel hadiths for ten editions. So far tested on one Linux computer only.
+
+The data (texts, vectors, indexes) is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2). A guide in German: [docs/ANLEITUNG.de.md](docs/ANLEITUNG.de.md).
+
+## Hardware
+
+One home computer, no cloud: 2 × AMD Radeon AI PRO R9700 (32 GB each), AMD Ryzen 9 9950X, 128 GB memory, Ubuntu 26.04, PyTorch 2.14 with ROCm 7.2.
+
+| Step | Time |
+|---|---|
+| 11,773,526 vectors, both cards | 13.5 hours |
+| Fast index (HNSW), 30 threads | 33 minutes |
+| Keyword index | 20 minutes |
+
+Searching needs no graphics card: 2 to 6 seconds per search on this computer. Weaker computers have not been tested.
 
 ## Known pitfalls
 
@@ -71,6 +85,7 @@ The scripts expect fixed folders: themselves in `~/rag/v2`, the Python environme
 - `tests/`: the experiments behind the decisions. These are working files and not tidied up.
 - `questions/`: the test questions
 - `results/`: raw results. `results/full_database/` holds those for the complete library
+- `docs/`: guide for users in German
 - `skill/`: search program, chat connection and instructions for AI assistants
 
 File names, code comments and raw results are still partly in German. Texts and vectors are not stored here because they are too large.

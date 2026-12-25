@@ -36,7 +36,7 @@ Ask the user before each download. Choose a folder with enough space and use it 
    hf download nvidia/Nemotron-3-Embed-1B-BF16
    ```
    This includes the ready-made keyword index and the fast index. To save 14.6 GB, add `--exclude "index/hnsw*"`.
-   Optional, for chains of narrators (57 MB): download the `_meta/*.parquet` files of `AuthenticIlm/Shamela4_Full_DB` and run `python scripts/isnad.py FOLDER_WITH_THE_FILES`. Without this file everything else works.
+   Optional, for chains of narrators (57 MB): add `"extra/*"` to the `--include` list. To build it yourself: download the `_meta/*.parquet` files of `AuthenticIlm/Shamela4_Full_DB` and run `python scripts/isnad.py FOLDER_WITH_THE_FILES`. Without this file everything else works.
 3. Prepare once. It checks the files and joins the vectors into one file, usually a matter of minutes:
    ```
    python scripts/prepare.py

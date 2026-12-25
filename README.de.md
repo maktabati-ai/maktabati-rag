@@ -38,7 +38,21 @@ Andere gute Stellen zählen als Fehler. Ist die richtige Rubrik bekannt, sind es
 
 ## Benutzen
 
-[`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet.
+[`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet. Es kann auch einen Vers in fünf Tafsiren nachschlagen, nur in einzelnen Werken suchen und für zehn Hadith-Ausgaben Überlieferketten und Parallelstellen zeigen.
+
+Die Daten (Texte, Vektoren, Indexe) liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2). Anleitung für Nutzer: [docs/ANLEITUNG.de.md](docs/ANLEITUNG.de.md).
+
+## Hardware
+
+Ein Rechner zu Hause, keine Cloud: 2 × AMD Radeon AI PRO R9700 (je 32 GB), AMD Ryzen 9 9950X, 128 GB Arbeitsspeicher, Ubuntu 26.04, PyTorch 2.14 mit ROCm 7.2.
+
+| Schritt | Dauer |
+|---|---|
+| 11.773.526 Vektoren, beide Karten | 13,5 Stunden |
+| Suchindex (HNSW), 30 Threads | 33 Minuten |
+| Stichwortindex | 20 Minuten |
+
+Zum Suchen ist keine Grafikkarte nötig: 2 bis 6 Sekunden je Suche auf diesem Rechner. Schwächere Rechner sind nicht getestet.
 
 ## Bekannte Fallen
 
