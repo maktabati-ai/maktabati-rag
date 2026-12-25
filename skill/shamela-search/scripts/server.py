@@ -3,7 +3,7 @@ import os,sys,re,json,time,threading,traceback; import config as C; from http.se
 from kern import Suche,BONUS,suchtext,stichwort; from gruppen import G,VON; import verstehen,antworten
 import torch; from sentence_transformers import SentenceTransformer
 HOST=[h.strip() for h in os.environ.get('HOST','127.0.0.1').split(',') if h.strip()]; PORT=int(os.environ.get('PORT','8600'))
-ERLAUBT={f'{h}:{PORT}' for h in ('127.0.0.1','localhost',*HOST,*os.environ.get('EXTRA_HOSTS','').split(',')) if h}
+ERLAUBT={f'{h}:{PORT}' for h in ('127.0.0.1','localhost',*HOST,*os.environ.get('EXTRA_HOSTS','').split(',')) if h}|{h.strip() for h in os.environ.get('EXTRA_HOSTS','').split(',') if h.strip()}
 def modell():
     p=C.model_path() or sys.exit('Embedding model not found. Run check.py'); g=os.environ.get('DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
     return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16 if g!='cpu' else torch.float32,'attn_implementation':'sdpa'},local_files_only=True)
@@ -31,7 +31,7 @@ def suche(d):
         b=buecherliste({'author':name},40)
         if 0<b['anzahl']<=40: A,t,T=teil(str(v['arabic'])[:500],[str(v['arabic'])[:500]],wahl,{**d,'koran':False,'buecher':[x['book_id'] for x in b['buecher']]},max(6,k//2)); weg|={x['n'] for x in A}; z+=t; L.append({'eigen':name,'zahl':b['anzahl'],'treffer':A,'anfragen':T})
     if not d.get('buecher') and not wahl and not d.get('epochen'):                                                    # a verse: the fixed tafsirs first
-        for key in TF.verses([x for x in v.get('verses') or [] if isinstance(x,dict)]):
+        for key in TF.verses([x for x in v.get('verses') or [] if isinstance(x,dict)]) or [k for k in ((int(a),int(b)) for a,b in re.findall(r'(?<!\d)(\d{1,3}):(\d{1,3})(?!\d)',f)[:2]) if k in TF.V]:
             t0=time.time(); A=[aufbereiten(S.lies(n)) for n in TF.look(key,vektor([str(v.get('arabic') or f)[:500]])[0]) if n not in weg]; weg|={x['n'] for x in A}; z+=time.time()-t0
             if A: r=S.lies(TF.V[key][0]); L.append({'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':A,'anfragen':[]})
     P=[p for p in v.get('parts') or [] if isinstance(p,dict) and str(p.get('arabic','')).strip()][:4]
@@ -95,7 +95,7 @@ def tafsir(d):
     r=S.lies(TF.V[k][0]); return {'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':[aufbereiten(S.lies(n)) for n in TF.look(k,vektor([str(d.get('frage') or 'تفسير '+r['text_search'])[:500]])[0])]}
 def isnad(d): return IS.look(int(d['n'])) if IS.ok and 0<=int(d['n'])<S.N else {'ketten':[],'gleiche':[]}
 def person(d): return IS.person(d.get('id'),str(d.get('name') or '')[:200]) if IS.ok else {}
-def start(d): return {'isnad':IS.ok,'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N,'buecher':len(S.B)}
+def start(d): return {'llm':verstehen.da(),'auswahl':len(S.B) if os.path.exists(C.OWN) else 0,'isnad':IS.ok,'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N,'buecher':len(S.B)}
 WEGE={'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass                       # questions are never written to a log

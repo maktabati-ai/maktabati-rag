@@ -12,7 +12,7 @@ The library is a set of files on the user's computer. A small search program fin
 If the tools `search_shamela`, `find_books`, `list_occurrences`, `tafsir`, `hadith_chain`, `narrator`, `read_context` and `check_quotes` are available, go to step 2.
 
 Otherwise run `python scripts/check.py`. It changes nothing and shows what is missing.
-- Something is missing: follow [references/setup.md](references/setup.md). The download is large. Tell the user the size and ask **before** every download or installation.
+- Something is missing: the easiest way is `python3 start.py --yes` in this folder, after the user has agreed to the download (about 62 GB of space, or `--trial` for a small trial). Details: [references/setup.md](references/setup.md). The download is large. Tell the user the size and ask **before** every download or installation.
 - The embedding model must be exactly `nvidia/Nemotron-3-Embed-1B-BF16`. Never replace it with another one: there would be no error, only meaningless results.
 - Only the search program is not running: start `python scripts/server.py` in the background. The first start takes up to a minute.
 - You cannot run commands on the user's computer (for example in a chat in the browser): say so. This skill alone contains no books. Never answer from memory as if you had searched.

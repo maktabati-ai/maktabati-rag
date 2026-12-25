@@ -76,15 +76,29 @@ Eine Grafikkarte ist nicht nötig. Ohne sie dauerte eine Suche auf unserem Rechn
 
 Gerechnet wurde die Datenbank auf zwei AMD Radeon AI PRO R9700 (je 32 GB) in 13,5 Stunden. Das muss niemand wiederholen.
 
-## Schritt 1: Suchprogramm einrichten und starten
+## Schritt 1: Mit einem Befehl einrichten und starten
 
-Alle Schritte mit Befehlen stehen in [setup.md](../skill/shamela-search/references/setup.md) (Englisch). Kurz gesagt: Daten **und das Suchmodell** herunterladen (`hf download nvidia/Nemotron-3-Embed-1B-BF16`), `prepare.py` einmal ausführen, dann im Ordner `skill/shamela-search/scripts`:
+Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10, etwa 62 GB freien Platz und Zeit für den Download.
 
-```bash
-python server.py
-```
+1. Auf der [GitHub-Seite](https://github.com/maktabati-ai/maktabati-rag) **Code > Download ZIP** wählen und entpacken.
+2. Den Ordner `skill/shamela-search` öffnen.
+3. Starten:
 
-Danach die Seite http://127.0.0.1:8600 öffnen. Beenden mit Strg+C.
+| System | So geht es |
+|---|---|
+| Windows | Doppelklick auf `start-windows.bat` |
+| Mac | Doppelklick auf `start-mac.command` |
+| Linux | `bash start-linux.sh` |
+
+Das Programm zeigt, wie viel Platz es braucht, und fragt einmal nach. Danach installiert es alles, **auch das Suchmodell**, lädt die Bibliothek, bereitet sie vor und öffnet die Suchseite. Bricht der Download ab, einfach noch einmal starten, dann geht es weiter. Beim nächsten Mal öffnet derselbe Klick die Bibliothek ohne neuen Download.
+
+- **Nur ausprobieren?** `python3 start.py --trial` nimmt den Koran und 59 bekannte Werke (0,5 GB Bibliotheksdaten).
+- **Weniger Platz?** `python3 start.py --no-fast` spart 14,6 GB, dafür dauert die Suche in der ganzen Bibliothek länger.
+- **Andere Festplatte?** Vorher die Variable `SHAMELA_DATA` auf einen Ordner dort setzen.
+
+Alles liegt in einem Ordner (`shamela-data` in deinem Benutzerordner). Zum Entfernen diesen Ordner löschen. Jeden Schritt von Hand beschreibt [setup.md](../skill/shamela-search/references/setup.md) (Englisch).
+
+*Bisher getestet: das Startprogramm mit der kleinen Probe auf einem Linux-Rechner, auf dem die Programmpakete schon vorhanden waren. Eine ganz frische Installation, Windows und Mac sind noch nicht ausprobiert. Wenn etwas nicht klappt, sag uns bitte Bescheid.*
 
 ## Schritt 2: Mit deinem KI-Assistenten verbinden
 
@@ -189,6 +203,30 @@ Die wichtigsten Regeln darin:
 - jedes arabische Zitat vor der Antwort am Original prüfen
 - „nicht gefunden“ ehrlich sagen
 
+## Was du damit machen kannst, mit Beispielen
+
+| Du möchtest … | Auf der Browserseite | Frag deinen Assistenten zum Beispiel |
+|---|---|---|
+| Stellen zu einem Thema finden | Frage eintippen | „Was sagen die Bücher darüber, wie ein Schüler mit seinem Lehrer umgehen soll?“ |
+| einen Vers verstehen | nach dem Vers oder einem Wort daraus fragen | „Was bedeutet والعصر in 103:1? Zeig die Tafsire“ |
+| die **Überlieferkette (Isnad)** eines Hadith sehen | Knopf „Kette und Parallelstellen“ unter dem Hadith | „Zeig die Kette des Hadith über die Absichten in Sahih Muslim“ |
+| etwas über einen **Überlieferer** lesen | Namen in der Kette antippen | „Was sagten die Kritiker über Yahya ibn Said al-Ansari?“ |
+| **denselben Hadith woanders** finden | steht unter der Kette | „Wo steht dieser Hadith noch?“ |
+| nur einen Gelehrten befragen | „Einzelne Werke auswählen“ und den Namen eintippen | „Was sagt al-Ghazali zu …? Such nur in seinen Büchern“ |
+| jede Fundstelle eines Fachworts | geht dort noch nicht | „Liste alle Stellen auf, an denen الاستصلاح in al-Mustasfa steht“ |
+| ein Zitat prüfen | geht dort noch nicht | „Steht dieser Satz genau so im Buch?“ |
+| weiterlesen | Knopf „Davor und danach lesen“ | „Zeig, was davor und danach steht“ |
+
+### Überlieferketten, Schritt für Schritt
+
+1. Den Hadith suchen, am besten auf Arabisch und mit dem Gebiet „Hadith“, zum Beispiel: `إنما الأعمال بالنيات`.
+2. Ist eine Kette bekannt, steht unter der Stelle der Knopf **„Kette und Parallelstellen“**.
+3. Die Kette läuft vom Gefährten bis zum Verfasser des Buches. Neben jedem Namen steht die Einstufung von Ibn Hadschar.
+4. Einen Namen antippen: Dann erscheinen die Urteile der Hadithkritiker, jedes mit Buch und Seite.
+5. Unter der Kette stehen andere Stellen mit demselben Hadith. Antippen zum Lesen.
+
+**Gut zu wissen:** Den Knopf gibt es nur bei zehn Ausgaben: al-Buchari, Muslim, Abu Dawud, at-Tirmidhi (Sunan und Ilal), an-Nasai, Muwatta Malik, at-Tayalisi und zwei Ausgaben von Ibn al-Dscharud. Fehlt der Knopf, such den Hadith in einem dieser Bücher. Für Ibn Madscha und Musnad Ahmad hat die Quelle keine Ketten. Die Ketten wurden automatisch zugeordnet und können Fehler enthalten. Eine Kette ist keine Einstufung des Hadith. Die Datei mit den Ketten (57 MB) kommt bei der Einrichtung mit.
+
 ## Empfohlene Einstellungen
 
 | Einstellung | Empfehlung | Grund |
@@ -223,7 +261,6 @@ Sie sagen nicht, wie oft die Antwort stimmt. Gezählt wurde nur, ob genau die ei
 
 - **Gelehrten oder Buch nennen.** Beispiel al-Ghazali und Masalih al-Mursala: Sechs Suchen in der ganzen Bibliothek fanden keine der 31 Stellen, an denen das Fachwort in drei seiner Bücher steht. Nur in seinen Büchern gesucht: 18. Mit der Fundstellenliste: alle 31. (Ein einzelnes Beispiel.)
 - **Nach einem Vers oder Koranwort fragen:** Das Programm schlägt den Vers zusätzlich in fünf festen Tafsiren nach (at-Tabari, al-Baghawi, ar-Razi, al-Qurtubi, Ibn Kathir) und sucht dort auch das eigene Ergebnis des Verfassers. Die Liste steht in `scripts/tafsirs.json` und lässt sich ändern. Der Block erscheint nicht, wenn du ein Gebiet, eine Epoche oder einzelne Werke gewählt hast.
-- **Kette und Parallelstellen:** Bei Hadithen aus zehn Ausgaben (al-Buchari, Muslim, Abu Dawud, at-Tirmidhi, an-Nasaʾi, Muwatta, at-Tayalisi, Ibn al-Dscharud) gibt es diesen Knopf. Er zeigt die Überlieferer und andere Stellen mit demselben Hadith. Ein Name lässt sich antippen, dann erscheinen die Urteile der Kritiker mit Quelle. Die Zuordnung ist automatisch und kann Fehler enthalten. Ibn Madscha und Musnad Ahmad fehlen.
 - **Einzelne Werke auswählen:** Auf der Seite unter „Einzelne Werke auswählen“ nach Titel oder Verfasser suchen, auch ungefähr in lateinischer Schrift (Tabari, Buchari), oder eine Rubrik durchblättern. Dann wird nur in diesen Werken gesucht.
 - **Rechtsschule, Zeit oder Lage nennen**, wenn sie wichtig ist.
 - Bei sehr allgemeinen Fragen fragt das Sprachmodell zurück.

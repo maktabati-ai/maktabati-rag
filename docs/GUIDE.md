@@ -70,15 +70,29 @@ You do not have to train a model or load the database into it.
 
 The program also builds a search file on your computer, so plan about 42 GB for the small version or 57 GB with the fast index. A graphics card is not required: without one a search took 2 to 6 seconds on our computer (AMD Ryzen 9 9950X, 128 GB memory). The search program used about 14 GB of memory. Weaker computers have not been tested.
 
-## Step 1: Set up and start the search program
+## Step 1: Install and start with one command
 
-All commands are in [setup.md](../skill/shamela-search/references/setup.md). In short: download the data **and the embedding model** (`hf download nvidia/Nemotron-3-Embed-1B-BF16`), run `prepare.py` once, then in the folder `skill/shamela-search/scripts`:
+You need [Python](https://www.python.org/downloads/) 3.10 or newer, about 62 GB of free space and time for the download.
 
-```bash
-python server.py
-```
+1. On the [GitHub page](https://github.com/maktabati-ai/maktabati-rag) choose **Code > Download ZIP** and unpack it.
+2. Open the folder `skill/shamela-search`.
+3. Start it:
 
-Open http://127.0.0.1:8600. Stop with Ctrl+C.
+| System | How |
+|---|---|
+| Windows | double-click `start-windows.bat` |
+| Mac | double-click `start-mac.command` |
+| Linux | `bash start-linux.sh` |
+
+The program shows how much space it needs and asks once. Then it installs everything, **including the embedding model**, downloads the library, prepares it and opens the search page. If the download stops, start it again and it continues. Next time the same click opens the library, without a new download.
+
+- **Just want to try it?** `python3 start.py --trial` uses the Quran and 59 well-known works (0.5 GB of library data).
+- **Less space?** `python3 start.py --no-fast` saves 14.6 GB, but searching the whole library takes longer.
+- **Another drive?** Set the variable `SHAMELA_DATA` to a folder there first.
+
+Everything is in one folder (`shamela-data` in your home folder). To remove it, delete that folder. Every single step by hand: [setup.md](../skill/shamela-search/references/setup.md).
+
+*Tested so far: the start program with the trial library on one Linux computer where the program packages were already installed. A completely fresh installation, Windows and Mac have not been tried yet. If something fails, please tell us.*
 
 ## Step 2: Connect your AI assistant
 
@@ -184,6 +198,30 @@ The most important rules in it:
 - show different views side by side, with no ruling of its own
 - check every Arabic quotation against the original before answering
 - say honestly when nothing was found
+
+## What you can do with it, with examples
+
+| You want to … | On the web page | Ask your assistant, for example |
+|---|---|---|
+| find passages on a topic | type your question | “What do the books say about how a student should treat a teacher?” |
+| understand a verse | ask about the verse or a word in it | “What does والعصر in 103:1 mean? Show the tafsirs” |
+| see the **chain of narrators (isnad)** of a hadith | button “Chain and parallels” under the hadith | “Show the chain of the hadith on intentions in Sahih Muslim” |
+| read about a **narrator** | tap the name in the chain | “What did the critics say about Yahya ibn Said al-Ansari?” |
+| find the **same hadith elsewhere** | listed below the chain | “Where else does this hadith stand?” |
+| ask one scholar only | “Choose single works”, then type the name | “What does al-Ghazali say about …? Search only his books” |
+| find every mention of a term | not available there yet | “List all places where الاستصلاح stands in al-Mustasfa” |
+| check a quotation | not available there yet | “Does this sentence stand like this in the book?” |
+| read on | button “Read before and after” | “Show what comes before and after” |
+
+### Chains of narrators, step by step
+
+1. Search for the hadith, preferably in Arabic and with the subject “Hadith”, for example: `إنما الأعمال بالنيات`.
+2. If a chain is known, the button **“Chain and parallels”** stands under the passage.
+3. The chain runs from the companion to the author of the book. Next to each name stands the rank given by Ibn Hajar.
+4. Tap a name to read what the hadith critics said, each with book and page.
+5. Below the chain are other places with the same hadith. Tap one to read it.
+
+**Good to know:** The button exists only for ten editions: al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi (Sunan and Ilal), al-Nasai, Muwatta Malik, al-Tayalisi and two editions of Ibn al-Jarud. If you see no button, search for the hadith in one of them. Ibn Majah and Musnad Ahmad have no chains in the source. The chains were assigned automatically and can contain mistakes. A chain is not a grading of the hadith. The file with the chains (57 MB) comes with the installation.
 
 ## Recommended settings
 

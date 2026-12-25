@@ -20,6 +20,12 @@ Return JSON:
 - "topics": if broad, 3 to 6 narrower questions in the language of the question that the user could mean; otherwise empty."""
 t=lambda **k:dict(type='string',**k); l=lambda i,a,b:{'type':'array','items':i,'minItems':a,'maxItems':b}
 SCHEMA={'type':'object','properties':{'meaning':t(),'arabic':t(),'queries':l(t(),2,3),'parts':l({'type':'object','properties':{'question':t(),'arabic':t(),'groups':l(t(enum=list(G)),1,2)},'required':['question','arabic','groups'],'additionalProperties':False},0,4),'groups':l(t(enum=list(G)),1,3),'schools':l(t(enum=['hanafi','maliki','shafii','hanbali']),0,4),'authors':l(t(),0,2),'verses':l({'type':'object','properties':{'surah':{'type':'integer'},'ayah':{'type':'integer'},'words':t()},'required':['surah','ayah','words'],'additionalProperties':False},0,2),'broad':{'type':'boolean'},'topics':l(t(),0,6)},'required':['meaning','arabic','queries','parts','groups','schools','authors','verses','broad','topics'],'additionalProperties':False}
+def da():
+    """Is a language model running? Without one the page searches directly."""
+    if URL.lower() in ('','none'): return False
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL+'/models',headers={'Authorization':'Bearer '+os.environ['LLM_KEY']} if os.environ.get('LLM_KEY') else {}),timeout=1.5): return True
+    except Exception: return False
 def verstehe(frage,frist=60):
     d={'model':MODELL,'temperature':0,'max_tokens':3000,'messages':[{'role':'system','content':ANWEISUNG},{'role':'user','content':frage}],'response_format':{'type':'json_schema','json_schema':{'name':'search','strict':True,'schema':SCHEMA}}}; k={'Content-Type':'application/json'}
     if os.environ.get('LLM_KEY'): k['Authorization']='Bearer '+os.environ['LLM_KEY']

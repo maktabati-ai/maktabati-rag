@@ -12,7 +12,7 @@ def int8(v): return np.rint(v*(127/np.abs(v).max())).astype(np.int8)
 class Suche:
     def __init__(s,kerne=8):
         s.kerne=kerne; s.D=json.load(open(C.FILES))['files']; s.dstart=np.array([d['start'] for d in s.D]); s.N=sum(d['zeilen'] for d in s.D)
-        s.B=[dict(b,ende=min(b['ende'],s.N)) for b in json.load(open(os.path.join(C.HERE,'books.json'),encoding='utf-8')) if b['start']<s.N]; s.bstart=np.array([b['start'] for b in s.B])
+        s.B=[dict(b,ende=min(b['ende'],s.N)) for b in json.load(open(C.BOOKS,encoding='utf-8')) if b['start']<s.N]; s.bstart=np.array([b['start'] for b in s.B])
         s.M1=np.load(C.FLAT1,mmap_mode='r'); s.M2=np.load(C.FLAT2,mmap_mode='r') if os.path.exists(C.FLAT2) else None      # the small version works without the second file
         s.ix=None
         if os.path.exists(C.HNSW): s.ix=Index(ndim=1024,metric='cos',dtype='i8',connectivity=24,enable_key_lookups=False,path=C.HNSW,view=True); s.ix.expansion_search=800; assert len(s.ix)==s.N,'HNSW index does not fit the texts'

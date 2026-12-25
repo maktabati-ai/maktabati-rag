@@ -35,6 +35,8 @@ Plain text is still better for reading a whole book from beginning to end. For t
 
 ## Get started
 
+**Install:** unpack the ZIP, open `skill/shamela-search` and double-click `start-windows.bat` or `start-mac.command` (Linux: `bash start-linux.sh`). It asks once and does the rest.
+
 **[Step-by-step guide](docs/GUIDE.md)**: install, search well, and connect a local or cloud AI assistant (web page, MCP, skill).
 
 Everything runs offline at home, without a cloud service. The web page comes in English, Arabic, Turkish and German.

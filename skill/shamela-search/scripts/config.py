@@ -5,7 +5,10 @@ INDEX=os.path.join(DATA,'index'); MODEL='nvidia/Nemotron-3-Embed-1B-BF16'
 idx=lambda n:os.path.join(INDEX,n)
 FILES,FLAT1,FLAT2,HNSW,KEYWORDS=idx('files.json'),idx('vectors_1024.npy'),idx('vectors_2048.npy'),idx('hnsw_1024.usearch'),idx('keywords.db')
 def text_file(n): return os.path.join(DATA,'text',n+'.parquet')
-def names(limit=None): return ['quran']+[f'part-{i:05d}' for i in range(486 if limit is None else limit)]
+OWN=os.path.join(DATA,'books.json'); BOOKS=OWN if os.path.exists(OWN) else os.path.join(HERE,'books.json')      # the small selection brings its own list of books
+def names(limit=None):
+    if os.path.exists(OWN): return ['quran']+sorted(f[:-8] for f in os.listdir(os.path.join(DATA,'text')) if f.startswith('part-') and f.endswith('.parquet'))
+    return ['quran']+[f'part-{i:05d}' for i in range(486 if limit is None else limit)]
 HUB=os.environ.get('HF_HUB_CACHE') or os.path.join(os.path.expanduser(os.environ.get('HF_HOME','~/.cache/huggingface')),'hub')
 def model_path():
     """Local copy of the embedding model, or None. If several versions are cached, the one that has weights."""

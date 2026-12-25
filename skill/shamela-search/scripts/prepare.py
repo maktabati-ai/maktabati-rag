@@ -43,7 +43,7 @@ if __name__=='__main__':
     if miss: sys.exit(f'{len(miss)} files are missing in {C.DATA}, for example {miss[:3]}')
     os.makedirs(C.INDEX,exist_ok=True); F=[]; s=0
     for n in L: z=pq.read_metadata(C.text_file(n)).num_rows; F.append({'datei':n,'start':s,'zeilen':z}); s+=z
-    if a.parts is None and s!=TOTAL: sys.exit(f'{s:,} entries found, {TOTAL:,} expected. Was the download complete?')
+    if a.parts is None and s!=(json.load(open(C.OWN,encoding='utf-8'))[-1]['ende'] if os.path.exists(C.OWN) else TOTAL): sys.exit(f'{s:,} entries found, another number expected. Was the download complete?')
     if os.path.exists(C.FILES) and json.load(open(C.FILES))['files']!=F: sys.exit(f'{C.INDEX} was built from other files. Use another folder or remove it yourself.')
     json.dump({'files':F},open(C.FILES,'w')); flat(F,s,1024,C.FLAT1)
     if a.large: flat(F,s,2048,C.FLAT2)

@@ -35,6 +35,8 @@ Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. D
 
 ## Loslegen
 
+**Einrichten:** ZIP entpacken, `skill/shamela-search` öffnen und `start-windows.bat` oder `start-mac.command` doppelklicken (Linux: `bash start-linux.sh`). Es fragt einmal nach und macht den Rest.
+
 **[Schritt-für-Schritt-Anleitung](docs/ANLEITUNG.de.md)**: einrichten, gut suchen und einen lokalen oder Cloud-Assistenten verbinden (Browserseite, MCP, Skill).
 
 Alles läuft offline zu Hause, ohne Cloud-Dienst. Die Browserseite gibt es auf Deutsch, Englisch, Arabisch und Türkisch.

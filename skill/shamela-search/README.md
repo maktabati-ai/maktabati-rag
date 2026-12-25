@@ -6,6 +6,8 @@ The assistant reads `SKILL.md` and helps with installing, searching and answerin
 
 **Required: the embedding model [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) (2.2 GB, separate download).** With any other embedding model the results are meaningless.
 
+**Start:** double-click `start-windows.bat` or `start-mac.command`, on Linux run `bash start-linux.sh`. It asks once, installs everything and opens the search page.
+
 - `SKILL.md`: instructions for the assistant
 - `references/`: setup, connecting chat programs, answer rules, honest limits
 - `scripts/`: search program with web page, command line, MCP connection, preparation, check

@@ -27,7 +27,13 @@ Python 3.10 or newer. A graphics card is not required. Tested only on one Linux 
 
 The small version is enough for Arabic queries: in our test it found as much as the large one.
 
-## Steps
+## The easy way: one command
+
+`python3 start.py` in the folder `shamela-search` (or double-click `start-windows.bat`, `start-mac.command`, on Linux `bash start-linux.sh`) does all steps below: it shows the space needed, asks once, installs, downloads, prepares, starts and opens the page. Run it again after an interruption and for every later start. `--trial` uses a small selection of 59 well-known works, `--no-fast` saves 14.6 GB, `--yes` does not ask (for assistants: only after the user has agreed to the download). It includes the chains of narrators.
+
+It keeps the embedding model in `shamela-data/model`. If you start `server.py` or `check.py` by hand afterwards, set `HF_HUB_CACHE` to that folder and use the Python in `shamela-data/python`.
+
+## Steps by hand
 
 Ask the user before each download. Choose a folder with enough space and use it in every step (default: `~/shamela-data`). On Windows set the variable with `set SHAMELA_DATA=D:\shamela-data`.
 
@@ -40,11 +46,11 @@ Ask the user before each download. Choose a folder with enough space and use it 
 2. Data and embedding model:
    ```
    export SHAMELA_DATA=~/shamela-data
-   hf download Maktabati/shamela-v2 --repo-type dataset --include "text/*" "vectors_1024_int8/*" "index/*" --local-dir "$SHAMELA_DATA"
+   hf download Maktabati/shamela-v2 --repo-type dataset --include "text/*" "vectors_1024_int8/*" "index/*" "extra/*" --local-dir "$SHAMELA_DATA"
    hf download nvidia/Nemotron-3-Embed-1B-BF16
    ```
    This includes the ready-made keyword index and the fast index. To save 14.6 GB, add `--exclude "index/hnsw*"`.
-   Optional, for chains of narrators (57 MB): add `"extra/*"` to the `--include` list. To build it yourself: download the `_meta/*.parquet` files of `AuthenticIlm/Shamela4_Full_DB` and run `python scripts/isnad.py FOLDER_WITH_THE_FILES`. Without this file everything else works.
+   `extra/*` holds the chains of narrators (57 MB). To build that file yourself: download the `_meta/*.parquet` files of `AuthenticIlm/Shamela4_Full_DB` and run `python scripts/isnad.py FOLDER_WITH_THE_FILES`. Without this file everything else works.
 3. Prepare once. It checks the files and joins the vectors into one file, usually a matter of minutes:
    ```
    python scripts/prepare.py
