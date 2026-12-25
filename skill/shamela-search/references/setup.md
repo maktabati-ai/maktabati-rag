@@ -1,6 +1,6 @@
 # Setup
 
-> DRAFT. The data set `Maktabati/shamela-v2` is still private. The download commands work for others only after it has been published.
+> First version, tested on one Linux computer only. The data set is [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
 
 > ## ⚠️ You need exactly this embedding model
 >

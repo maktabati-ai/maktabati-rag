@@ -6,7 +6,7 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 
 **Goal:** an open, non-commercial library of Islamic texts that anyone can search offline on their own computer. صدقة جارية
 
-**Status, 25 December 2026:** Shamela is finished and checked (11,773,526 entries, computed in 13.5 hours on two AMD R9700 cards). Search program and AI skill exist as a draft. OpenITI comes next. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
+**Status, 25 December 2026:** Shamela is finished and checked (11,773,526 entries, computed in 13.5 hours on two AMD R9700 cards). Search program and AI skill are a first version, tested on one Linux computer only. OpenITI comes next. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
 
 > ## ⚠️ You need exactly this embedding model
 >

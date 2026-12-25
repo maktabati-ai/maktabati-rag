@@ -10,7 +10,7 @@
 >
 > Do not confuse it with the *language model* that writes answers. That one is optional and you can choose it freely.
 
-As of 25 December 2026, draft. Tested on one Linux computer only, with a local model.
+As of 25 December 2026, first version. Tested on one Linux computer only, with a local model.
 
 The data is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
 

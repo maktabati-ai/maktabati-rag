@@ -10,7 +10,7 @@
 >
 > Nicht verwechseln mit dem *Sprachmodell*, das Antworten schreibt. Das ist freiwillig und frei wählbar.
 
-Stand: 25.12.2026, Entwurf. Getestet nur auf einem Linux-Rechner mit dem lokalen Modell Glimmer.
+Stand: 25.12.2026, erste Fassung. Getestet nur auf einem Linux-Rechner mit dem lokalen Modell Glimmer.
 
 Die Daten liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
 
