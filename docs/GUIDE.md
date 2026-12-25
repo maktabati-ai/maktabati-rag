@@ -1,0 +1,205 @@
+# Using Shamela with your AI assistant
+
+[Deutsche Fassung](ANLEITUNG.de.md)
+
+> ## ⚠️ You need exactly this embedding model
+>
+> # [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16)
+>
+> **Without it, search by meaning does not work.** All books were converted into numbers (vectors) with this model, and your question must be converted with the same one. With any other embedding model you get no error message, only **meaningless results**. It is a separate download of 2.2 GB and is not part of this data set. Put `query: ` in front of every question.
+>
+> Do not confuse it with the *language model* that writes answers. That one is optional and you can choose it freely.
+
+As of 25 December 2026, draft. Tested on one Linux computer only, with a local model.
+
+The data is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
+
+## What it is and what it gives you
+
+### Think of itas a librarian
+
+You ask a question, and the librarian walks to the shelves and comes back with the pages that fit, each with book, author, volume and page. You do the reading and judging yourself. It is **not an all-knowing machine and does not issue fatwas**. It is a tool for research and for looking things up.
+
+### What is the advantage over having all the books as plain text?
+
+| Books as plain text | This library |
+|---|---|
+| You find only the exact word you type | It searches by **meaning** and also finds passages in different wording, combined with keyword search |
+| You must know the Arabic term | You can ask in your own language, and a language model turns the question into Arabic |
+| You open book after book | 8,587 books at once, in seconds |
+| You must work out where a passage comes from | Every result has author, year of death, volume and page, where the source gives them |
+| Hard to narrow down | Filter by subject, school of law, period, author or single book |
+| Too large for an AI assistant to read | The assistant receives only the fitting passages and can answer with references instead of from memory |
+
+Plain text is still better for reading a whole book from beginning to end. For that, open the book itself.
+
+### At home, without the cloud
+
+After downloading, everything runs **offline on your own computer**: no subscription, no fees per question, no account, and your questions stay with you. A graphics card is not required. Only if you choose to connect a cloud model (such as Claude or ChatGPT) are your question and the passages found sent to its provider.
+
+### How to search well
+
+**The more precisely you narrow the search, the more likely you are to find what you want.** In the whole library, one particular passage was among the first ten results in only about half of our test questions.
+
+1. **Name the scholar or the book.** Example: al-Ghazali on *al-masalih al-mursala*. Searching the whole library found none of 31 known passages, searching only his books found 18, and the list of occurrences found all 31. This is a single example.
+2. **Choose the subject if you are sure of it.** With the correct category, Arabic questions reached 69 % instead of 53 % in the first ten. A wrong category hides the right passage.
+3. **Choose the period.** For a classical tafsir, select the category Tafsir and authors who died up to 600 AH: 47 books, including al-Tabari (d. 310).
+4. **The early generations.** The period 1–300 AH contains works from the time of the Tabi'un and those after them, for example the tafsirs of Mujahid (d. 104), Muqatil (d. 150) and Sufyan al-Thawri (d. 161). Many of their sayings are preserved only in later collections such as al-Tabari's, so select 301–600 as well.
+5. **Prefer early works.** This setting moves older authors up instead of hiding later ones. It helps if you want early sources first. In our test it did not clearly increase the number of correct results, and earlier does not mean more correct.
+6. **Ask one thing at a time, preferably in Arabic**, or let a language model translate. For Turkish, translation is essential.
+7. **Nothing found?** Rephrase and search again. "Not found" never means "does not exist".
+
+## How the parts fit together
+
+1. **Database:** texts, vectors and search indexes. Nothing to adjust here.
+2. **Embedding model (Nemotron):** turns your question into numbers that match the books. Required.
+3. **Search program:** searches the database, with filters and keyword search.
+4. **Connection:** gives your assistant eight tools: search, find books of a scholar, list all occurrences of a term, look up a verse in fixed tafsirs, show chains of narrators, show statements about a narrator, read on, check quotations.
+5. **Language model:** reads the passages and writes the answer. Optional and freely chosen.
+
+You do not have to train a model or load the database into it.
+
+| Part | Size |
+|---|---|
+| Texts | 9.4 GB |
+| Vectors, large (2048) or small (1024) | 23 GB or 12 GB |
+| Fast search index (optional) | 14.6 GB |
+| Keyword index | 6.1 GB |
+| **Embedding model `nvidia/Nemotron-3-Embed-1B-BF16` (required, separate download)** | **2.2 GB** |
+| Chains and narrators (optional) | 57 MB |
+
+The program also builds a search file on your computer, so plan about 42 GB for the small version or 57 GB with the fast index. A graphics card is not required: without one a search took 2 to 6 seconds on our computer (AMD Ryzen 9 9950X, 128 GB memory). The search program used about 14 GB of memory. Weaker computers have not been tested.
+
+## Step 1: Set up and start the search program
+
+All commands are in [setup.md](../skill/shamela-search/references/setup.md). In short: download the data **and the embedding model** (`hf download nvidia/Nemotron-3-Embed-1B-BF16`), run `prepare.py` once, then in the folder `skill/shamela-search/scripts`:
+
+```bash
+python server.py
+```
+
+Open http://127.0.0.1:8600. Stop with Ctrl+C.
+
+## Step 2: Connect your AI assistant
+
+Choose **one** way. The search program from step 1 must be running on the same computer. Replace `/PATH/TO` with the full path of your folder.
+
+| You have … | Way |
+|---|---|
+| no AI program at all | **web page** (way 1) |
+| a local model, for example in LM Studio | **MCP** (way 2) |
+| Claude Desktop, Claude Code, Codex or the ChatGPT desktop app | **MCP** (way 2) or **skill** (way 3) |
+| ChatGPT or Claude in the browser only | **copy and paste** (way 4) |
+| your own program | **interface** (way 5) |
+
+### Way 1: Only the web page
+
+Open http://127.0.0.1:8600, ask, read. The page comes in English, Arabic, Turkish and German. You can narrow the search by subject, school and period, or choose “Choose single works” to search only in certain books. It is an example: feel free to change it (`skill/shamela-search/scripts/page.html`).
+
+It also works without a language model, preferably with questions in Arabic. With a local language model (setting `LLM_URL`, see [setup.md](../skill/shamela-search/references/setup.md)) the page understands questions in other languages better and can write an answer with references. It cannot handle follow-up questions yet. Use way 2 or 3 for that.
+
+### Way 2: MCP, the socket for tools
+
+Through MCP your assistant receives eight tools and searches by itself.
+
+**LM Studio (local, no cloud):** open the “Program” tab on the right, choose `Install > Edit mcp.json` and enter:
+
+```json
+{
+  "mcpServers": {
+    "shamela": {
+      "command": "python3",
+      "args": ["/PATH/TO/maktabati-rag/skill/shamela-search/scripts/mcp_server.py"]
+    }
+  }
+}
+```
+
+The model must be able to use tools. Set a large context length, because every search returns several thousand tokens of text.
+
+**Claude Desktop:** enter the same block in the file `claude_desktop_config.json` and restart the program. On a Mac it is in `~/Library/Application Support/Claude/`, on Windows in `%APPDATA%\Claude\`.
+
+**Claude Code:**
+```bash
+claude mcp add shamela -- python3 /PATH/TO/maktabati-rag/skill/shamela-search/scripts/mcp_server.py
+```
+
+**Codex and the ChatGPT desktop app** (according to OpenAI they share the same settings):
+```bash
+codex mcp add shamela -- python3 /PATH/TO/maktabati-rag/skill/shamela-search/scripts/mcp_server.py
+```
+
+On Windows the program is often called `python` instead of `python3`. Write paths in JSON with double backslashes there: `C:\\folder\\…`.
+
+**Check:** ask “Search Shamela for شروط العمل بالمصلحة المرسلة and give the references”. The assistant must visibly use the tool `search_shamela`. If it does not, it is answering from memory.
+
+### Way 3: Skill, the assistant reads the instructions itself
+
+A skill is a folder with instructions for the assistant. It suits assistants that may run commands on your computer. Copy the whole folder `skill/shamela-search` to:
+
+| Program | Folder |
+|---|---|
+| Claude Code | `~/.claude/skills/shamela-search` |
+| Codex | `~/.agents/skills/shamela-search` |
+
+Then write, for example: “Set up the Shamela search” or “What does al-Ghazali say about …? Search Shamela”. The assistant checks what is missing and is told to ask before every download. This is the most convenient way if you are not used to commands.
+
+Uploading the skill in the browser is not enough: it contains no books, and an assistant in the browser cannot reach your computer.
+
+### Way 4: Copy and paste, works with any model
+
+Search on the web page, copy the fitting passages with their references and paste them into your language model together with the prompt from step 3. This also works with ChatGPT or Claude in the browser.
+
+### Way 5: Your own program
+
+Your program sends the search to `http://127.0.0.1:8600/api/suche` and passes the results to any language model, local or in the cloud:
+
+```json
+{"frage": "شروط العمل بالمصلحة المرسلة", "anzahl": 8, "epochen": ["h0001_0300", "h0301_0600"]}
+```
+
+(`frage` = question, `anzahl` = number of results, `epochen` = periods)
+
+### Local or cloud?
+
+| | Local model | Cloud model |
+|---|---|---|
+| Your question and the passages found | stay with you | go to the provider |
+| Cost | none per question | usually a subscription or a price per use |
+| Internet | not needed | needed |
+| Computer | should be powerful | only has to manage the search |
+
+The database itself stays on your computer in both cases. The search address has no password, so do not open it to the internet.
+
+**What we have tested so far:** the web page, and the connection with our own test program and a local model. LM Studio, Claude, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
+
+## Step 3: Add the ready-made prompt
+
+It is in [answer_rules.txt](../skill/shamela-search/references/answer_rules.txt). Copy the whole text into the field “system prompt” or “instructions”. Some programs take it over through MCP by themselves, but do not rely on it. With the skill (way 3) this step is not needed.
+
+The most important rules in it:
+- answer only from passages found, never from memory
+- split questions with several parts and search each one in Arabic
+- give work, author and reference for every statement
+- show different views side by side, with no ruling of its own
+- check every Arabic quotation against the original before answering
+- say honestly when nothing was found
+
+## Recommended settings
+
+| Setting | Recommendation | Reason |
+|---|---|---|
+| Results per search | 8 | more text tends to confuse small models (experience, not measured) |
+| Subject | leave open unless you are sure | automatic choice was wrong for 1 in 5 questions |
+| Keyword search | on | helps with Arabic queries |
+| Language of the search | Arabic | the language model translates the question |
+| Prefer early works | off, choose a period if needed | no clear gain in correct results |
+| Temperature | 0 or low | less free invention |
+
+## Limits
+
+- One particular passage was among the first ten results for 53 % of Arabic, 45 % of German and 40 % of Turkish questions, translated into Arabic by a language model. Turkish without translation: 5 %. Other good passages count as misses. All numbers: [METHODS.md](../METHODS.md).
+- The collection is Shamela's selection. Some authors and schools of thought are missing. A majority among the results is not a majority among scholars.
+- A language model can draw wrong conclusions even from good passages. The check confirms only the wording of a quotation, not its translation or interpretation.
+- Notes by modern editors can stand in the main text.
+- The program gives no fatwa. Read every important passage in the original and take personal questions to a scholar.

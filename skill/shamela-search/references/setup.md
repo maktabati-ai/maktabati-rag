@@ -2,6 +2,14 @@
 
 > DRAFT. The data set `Maktabati/shamela-v2` is still private. The download commands work for others only after it has been published.
 
+> ## ⚠️ You need exactly this embedding model
+>
+> # [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16)
+>
+> **Without it, search by meaning does not work.** All books were converted into numbers (vectors) with this model, and your question must be converted with the same one. With any other embedding model you get no error message, only **meaningless results**. It is a separate download of 2.2 GB and is not part of this data set. Put `query: ` in front of every question.
+>
+> Do not confuse it with the *language model* that writes answers. That one is optional and you can choose it freely.
+
 ## What is needed
 
 | Part | Size |
@@ -10,7 +18,7 @@
 | Small vectors (1024) | 12 GB |
 | Keyword index | 6.1 GB |
 | Search file built from the vectors on your computer | 12 GB |
-| Embedding model | 2.2 GB |
+| **Embedding model `nvidia/Nemotron-3-Embed-1B-BF16` (required)** | **2.2 GB** |
 | **Small version in total** | **about 42 GB** |
 | Optional: large vectors (2048) | 23 GB, plus 24 GB built from them |
 | Optional: fast index for the whole library (recommended if there is space) | 14.6 GB |

@@ -8,6 +8,37 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 
 **Status, 25 December 2026:** Shamela is finished and checked (11,773,526 entries, computed in 13.5 hours on two AMD R9700 cards). Search program and AI skill exist as a draft. OpenITI comes next. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
 
+> ## ⚠️ You need exactly this embedding model
+>
+> # [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16)
+>
+> **Without it, search by meaning does not work.** All books were converted into numbers (vectors) with this model, and your question must be converted with the same one. With any other embedding model you get no error message, only **meaningless results**. It is a separate download of 2.2 GB and is not part of this data set. Put `query: ` in front of every question.
+>
+> Do not confuse it with the *language model* that writes answers. That one is optional and you can choose it freely.
+
+## Think of itas a librarian
+
+You ask a question, and the librarian walks to the shelves and comes back with the pages that fit, each with book, author, volume and page. You do the reading and judging yourself. It is **not an all-knowing machine and does not issue fatwas**. It is a tool for research and for looking things up.
+
+### What is the advantage over having all the books as plain text?
+
+| Books as plain text | This library |
+|---|---|
+| You find only the exact word you type | It searches by **meaning** and also finds passages in different wording, combined with keyword search |
+| You must know the Arabic term | You can ask in your own language, and a language model turns the question into Arabic |
+| You open book after book | 8,587 books at once, in seconds |
+| You must work out where a passage comes from | Every result has author, year of death, volume and page, where the source gives them |
+| Hard to narrow down | Filter by subject, school of law, period, author or single book |
+| Too large for an AI assistant to read | The assistant receives only the fitting passages and can answer with references instead of from memory |
+
+Plain text is still better for reading a whole book from beginning to end. For that, open the book itself.
+
+## Get started
+
+**[Step-by-step guide](docs/GUIDE.md)**: install, search well, and connect a local or cloud AI assistant (web page, MCP, skill).
+
+Everything runs offline at home, without a cloud service. The web page comes in English, Arabic, Turkish and German.
+
 ## Main decisions
 
 | Topic | Decision | Reason |
@@ -64,7 +95,7 @@ Some of them appear only in books about them or against them. The list of names 
 
 [`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. It can also look up a verse in five tafsirs, limit the search to single books, and show chains of narrators with parallel hadiths for ten editions. So far tested on one Linux computer only.
 
-The data (texts, vectors, indexes) is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2). A guide in German: [docs/ANLEITUNG.de.md](docs/ANLEITUNG.de.md).
+The data (texts, vectors, indexes) is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2). Guide for users: [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Hardware
 
@@ -109,7 +140,7 @@ The scripts expect fixed folders: themselves in `~/rag/v2`, the Python environme
 - `tests/`: the experiments behind the decisions. These are working files and not tidied up.
 - `questions/`: the test questions
 - `results/`: raw results. `results/full_database/` holds those for the complete library
-- `docs/`: guide for users in German
+- `docs/`: guide for users in English and German
 - `skill/`: search program, chat connection and instructions for AI assistants
 
 File names, code comments and raw results are still partly in German. Texts and vectors are not stored here because they are too large.

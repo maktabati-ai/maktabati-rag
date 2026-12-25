@@ -8,6 +8,37 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 
 **Stand 25.12.2026:** Shamela ist fertig und geprüft (11.773.526 Einträge, gerechnet in 13,5 Stunden auf zwei AMD R9700). Suchprogramm und KI-Skill gibt es als Entwurf. OpenITI folgt danach. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
 
+> ## ⚠️ Du brauchst genau dieses Suchmodell (Embedding-Modell)
+>
+> # [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16)
+>
+> **Ohne dieses Modell funktioniert die Suche nach Bedeutung nicht.** Alle Bücher wurden damit in Zahlen (Vektoren) umgewandelt, und deine Frage muss mit demselben Modell umgewandelt werden. Mit einem anderen Embedding-Modell kommt keine Fehlermeldung, sondern **nur unsinnige Treffer**. Es ist ein eigener Download (2,2 GB) und nicht in diesem Datensatz enthalten. Vor jede Frage gehört `query: `.
+>
+> Nicht verwechseln mit dem *Sprachmodell*, das Antworten schreibt. Das ist freiwillig und frei wählbar.
+
+## Stell es dirwie einen Bibliothekar vor
+
+Du stellst eine Frage, der Bibliothekar geht an die Regale und bringt dir die passenden Seiten, jede mit Buch, Verfasser, Band und Seite. Lesen und beurteilen musst du selbst. Es ist **keine allwissende Maschine und gibt keine Fatwas**. Es ist ein Werkzeug zum Recherchieren und Nachschlagen.
+
+### Welchen Vorteil hat das gegenüber allen Büchern als reinem Text?
+
+| Bücher als reiner Text | Diese Bibliothek |
+|---|---|
+| Du findest nur genau das Wort, das du eintippst | Sie sucht nach **Bedeutung** und findet auch anders formulierte Stellen, zusammen mit der Stichwortsuche |
+| Du musst den arabischen Fachbegriff kennen | Du kannst in deiner Sprache fragen, ein Sprachmodell überträgt die Frage ins Arabische |
+| Du öffnest ein Buch nach dem anderen | 8.587 Bücher auf einmal, in Sekunden |
+| Du musst selbst herausfinden, woher eine Stelle stammt | Jeder Treffer nennt Verfasser, Todesjahr, Band und Seite, soweit die Quelle sie angibt |
+| Eingrenzen ist mühsam | Eingrenzen nach Gebiet, Rechtsschule, Epoche, Verfasser oder einzelnem Buch |
+| Zu groß, als dass ein KI-Assistent alles lesen könnte | Der Assistent bekommt nur die passenden Stellen und kann mit Fundstellen antworten statt aus dem Gedächtnis |
+
+Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. Dafür das Buch selbst öffnen.
+
+## Loslegen
+
+**[Schritt-für-Schritt-Anleitung](docs/ANLEITUNG.de.md)**: einrichten, gut suchen und einen lokalen oder Cloud-Assistenten verbinden (Browserseite, MCP, Skill).
+
+Alles läuft offline zu Hause, ohne Cloud-Dienst. Die Browserseite gibt es auf Deutsch, Englisch, Arabisch und Türkisch.
+
 ## Die wichtigsten Entscheidungen
 
 | Thema | Entscheidung | Grund |

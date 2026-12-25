@@ -2,7 +2,7 @@
 
 The search program (`scripts/server.py`) must be running on the same computer. Replace the path with the full path of this folder. `mcp_server.py` needs only Python, no extra packages.
 
-Programs with a JSON configuration, for example Claude Desktop:
+Programs with a JSON configuration, for example LM Studio (`Install > Edit mcp.json`) or Claude Desktop (`claude_desktop_config.json`):
 ```json
 {"mcpServers": {"shamela": {"command": "python3", "args": ["/FULL/PATH/shamela-search/scripts/mcp_server.py"]}}}
 ```
@@ -16,6 +16,8 @@ Codex and the ChatGPT desktop app share `~/.codex/config.toml`:
 ```
 codex mcp add shamela -- python3 /FULL/PATH/shamela-search/scripts/mcp_server.py
 ```
+
+As a skill, without MCP: copy the whole folder `shamela-search` to `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
 
 If the program does not take over the rules by itself, copy `answer_rules.txt` into its field for the system prompt.
 

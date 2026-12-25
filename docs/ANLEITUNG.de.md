@@ -1,8 +1,53 @@
-# Shamela mit deinem Sprachmodell benutzen
+# Shamela mit deinem KI-Assistenten benutzen
+
+[English version](GUIDE.md)
+
+> ## ⚠️ Du brauchst genau dieses Suchmodell (Embedding-Modell)
+>
+> # [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16)
+>
+> **Ohne dieses Modell funktioniert die Suche nach Bedeutung nicht.** Alle Bücher wurden damit in Zahlen (Vektoren) umgewandelt, und deine Frage muss mit demselben Modell umgewandelt werden. Mit einem anderen Embedding-Modell kommt keine Fehlermeldung, sondern **nur unsinnige Treffer**. Es ist ein eigener Download (2,2 GB) und nicht in diesem Datensatz enthalten. Vor jede Frage gehört `query: `.
+>
+> Nicht verwechseln mit dem *Sprachmodell*, das Antworten schreibt. Das ist freiwillig und frei wählbar.
 
 Stand: 25.12.2026, Entwurf. Getestet nur auf einem Linux-Rechner mit dem lokalen Modell Glimmer.
 
 Die Daten liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
+
+## Was es ist und was es bringt
+
+### Stell es dirwie einen Bibliothekar vor
+
+Du stellst eine Frage, der Bibliothekar geht an die Regale und bringt dir die passenden Seiten, jede mit Buch, Verfasser, Band und Seite. Lesen und beurteilen musst du selbst. Es ist **keine allwissende Maschine und gibt keine Fatwas**. Es ist ein Werkzeug zum Recherchieren und Nachschlagen.
+
+### Welchen Vorteil hat das gegenüber allen Büchern als reinem Text?
+
+| Bücher als reiner Text | Diese Bibliothek |
+|---|---|
+| Du findest nur genau das Wort, das du eintippst | Sie sucht nach **Bedeutung** und findet auch anders formulierte Stellen, zusammen mit der Stichwortsuche |
+| Du musst den arabischen Fachbegriff kennen | Du kannst in deiner Sprache fragen, ein Sprachmodell überträgt die Frage ins Arabische |
+| Du öffnest ein Buch nach dem anderen | 8.587 Bücher auf einmal, in Sekunden |
+| Du musst selbst herausfinden, woher eine Stelle stammt | Jeder Treffer nennt Verfasser, Todesjahr, Band und Seite, soweit die Quelle sie angibt |
+| Eingrenzen ist mühsam | Eingrenzen nach Gebiet, Rechtsschule, Epoche, Verfasser oder einzelnem Buch |
+| Zu groß, als dass ein KI-Assistent alles lesen könnte | Der Assistent bekommt nur die passenden Stellen und kann mit Fundstellen antworten statt aus dem Gedächtnis |
+
+Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. Dafür das Buch selbst öffnen.
+
+### Zu Hause, ohne Cloud
+
+Nach dem Herunterladen läuft alles **offline auf deinem eigenen Rechner**: kein Abo, keine Kosten je Frage, kein Konto, und deine Fragen bleiben bei dir. Eine Grafikkarte ist nicht nötig. Nur wenn du selbst ein Cloud-Modell anschließt (etwa Claude oder ChatGPT), gehen deine Frage und die gefundenen Stellen an dessen Anbieter.
+
+### So suchst du gut
+
+**Je genauer du die Suche eingrenzt, desto eher findest du, was du suchst.** In der ganzen Bibliothek stand eine bestimmte Stelle nur bei etwa der Hälfte unserer Testfragen unter den ersten zehn Treffern.
+
+1. **Gelehrten oder Buch nennen.** Beispiel: al-Ghazali über *al-Masalih al-Mursala*. Die Suche in der ganzen Bibliothek fand keine von 31 bekannten Stellen, nur in seinen Büchern waren es 18, mit der Fundstellenliste alle 31. Das ist ein einzelnes Beispiel.
+2. **Das Gebiet wählen, wenn du es sicher weißt.** Mit der richtigen Rubrik standen bei arabischen Fragen 69 % statt 53 % der Stellen unter den ersten zehn. Eine falsche Rubrik versteckt die richtige Stelle.
+3. **Die Epoche wählen.** Für einen klassischen Tafsir: Rubrik Tafsir und Verfasser, die bis 600 n. H. gestorben sind. Das sind 47 Bücher, darunter at-Tabari (gest. 310).
+4. **Die frühen Generationen.** Die Epoche 1–300 n. H. enthält Werke aus der Zeit der Tabiun und der Generationen danach, zum Beispiel die Tafsire von Mudschahid (gest. 104), Muqatil (gest. 150) und Sufyan ath-Thauri (gest. 161). Viele ihrer Aussagen sind nur in späteren Sammlungen wie der von at-Tabari erhalten, deshalb 301–600 mit auswählen.
+5. **Frühe Werke bevorzugen.** Diese Einstellung holt ältere Verfasser nach oben, ohne spätere auszublenden. Das hilft, wenn du frühe Quellen zuerst sehen willst. Mehr richtige Treffer brachte sie in unserem Test nicht eindeutig, und früher heißt nicht richtiger.
+6. **Immer nur eine Sache fragen, am besten auf Arabisch**, oder ein Sprachmodell übersetzen lassen. Bei Türkisch ist die Übersetzung unbedingt nötig.
+7. **Nichts gefunden?** Anders formulieren und noch einmal suchen. „Nicht gefunden“ heißt nie „gibt es nicht“.
 
 ## Wie es zusammenhängt
 
@@ -21,7 +66,7 @@ Du brauchst dein Sprachmodell nicht zu trainieren und die Datenbank nicht hinein
 | Vektoren groß (2048) oder klein (1024) | 23 GB oder 12 GB |
 | Suchindex | 14,6 GB |
 | Stichwortindex | 6,1 GB |
-| Suchmodell Nemotron-3-Embed-1B | eigener Download |
+| **Suchmodell `nvidia/Nemotron-3-Embed-1B-BF16` (Pflicht, eigener Download)** | **2,2 GB** |
 | Ketten und Überlieferer (freiwillig) | 57 MB |
 | Suchprogramm | sehr klein |
 
@@ -33,7 +78,7 @@ Gerechnet wurde die Datenbank auf zwei AMD Radeon AI PRO R9700 (je 32 GB) in 13,
 
 ## Schritt 1: Suchprogramm einrichten und starten
 
-Alle Schritte mit Befehlen stehen in [setup.md](../skill/shamela-search/references/setup.md) (Englisch). Kurz gesagt: Daten herunterladen, `prepare.py` einmal ausführen, dann im Ordner `skill/shamela-search/scripts`:
+Alle Schritte mit Befehlen stehen in [setup.md](../skill/shamela-search/references/setup.md) (Englisch). Kurz gesagt: Daten **und das Suchmodell** herunterladen (`hf download nvidia/Nemotron-3-Embed-1B-BF16`), `prepare.py` einmal ausführen, dann im Ordner `skill/shamela-search/scripts`:
 
 ```bash
 python server.py
@@ -41,9 +86,29 @@ python server.py
 
 Danach die Seite http://127.0.0.1:8600 öffnen. Beenden mit Strg+C.
 
-## Schritt 2: Sprachmodell anschließen
+## Schritt 2: Mit deinem KI-Assistenten verbinden
 
-**Weg A: Programm mit MCP.** MCP ist eine gemeinsame Steckdose für Werkzeuge. In den Einstellungen für MCP-Server trägst du ein:
+Such dir **einen** Weg aus. Das Suchprogramm aus Schritt 1 muss dabei auf demselben Rechner laufen. Wo unten `/PFAD/ZU` steht, gehört der volle Pfad zu deinem Ordner hin.
+
+| Du hast … | Weg |
+|---|---|
+| gar kein KI-Programm | **Browserseite** (Weg 1) |
+| ein lokales Modell, zum Beispiel in LM Studio | **MCP** (Weg 2) |
+| Claude Desktop, Claude Code, Codex oder die ChatGPT-Desktop-App | **MCP** (Weg 2) oder **Skill** (Weg 3) |
+| ChatGPT oder Claude nur im Browser | **Kopieren** (Weg 4) |
+| ein eigenes Programm | **Schnittstelle** (Weg 5) |
+
+### Weg 1: Nur die Browserseite
+
+http://127.0.0.1:8600 öffnen, fragen, lesen. Die Seite gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen oder unter „Einzelne Werke auswählen“ nur in bestimmten Büchern suchen. Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
+
+Ohne Sprachmodell geht das auch, dann am besten auf Arabisch fragen. Mit einem lokalen Sprachmodell (Einstellung `LLM_URL`, siehe [setup.md](../skill/shamela-search/references/setup.md)) versteht die Seite Fragen in anderen Sprachen besser und kann eine Antwort mit Fundstellen schreiben. Rückfragen kann sie noch nicht, dafür Weg 2 oder 3 nehmen.
+
+### Weg 2: MCP, die Steckdose für Werkzeuge
+
+Über MCP bekommt dein Assistent acht Werkzeuge und sucht selbst.
+
+**LM Studio (lokal, ohne Cloud):** rechts den Reiter „Program“ öffnen, `Install > Edit mcp.json` wählen und eintragen:
 
 ```json
 {
@@ -56,26 +121,61 @@ Danach die Seite http://127.0.0.1:8600 öffnen. Beenden mit Strg+C.
 }
 ```
 
-Der Anschluss muss auf demselben Rechner laufen wie das Suchprogramm.
+Das Modell muss Werkzeuge benutzen können (tool use). Stell eine große Kontextlänge ein, denn jede Suche liefert mehrere Tausend Token Text.
 
-**Weg B: eigenes Programm ohne MCP.** Das Programm schickt die Frage an `http://127.0.0.1:8600/api/suche` und gibt die Stellen an das Sprachmodell weiter:
+**Claude Desktop:** denselben Block in die Datei `claude_desktop_config.json` eintragen und das Programm neu starten. Sie liegt auf dem Mac in `~/Library/Application Support/Claude/`, unter Windows in `%APPDATA%\Claude\`.
+
+**Claude Code:**
+```bash
+claude mcp add shamela -- python3 /PFAD/ZU/maktabati-rag/skill/shamela-search/scripts/mcp_server.py
+```
+
+**Codex und ChatGPT-Desktop-App** (teilen sich laut OpenAI dieselbe Einstellung):
+```bash
+codex mcp add shamela -- python3 /PFAD/ZU/maktabati-rag/skill/shamela-search/scripts/mcp_server.py
+```
+
+Unter Windows heißt das Programm oft `python` statt `python3`. Pfade in JSON dort mit doppeltem Schrägstrich schreiben: `C:\\Ordner\\…`.
+
+**Probe:** Frage „Suche in Shamela nach شروط العمل بالمصلحة المرسلة und nenne die Fundstellen“. Der Assistent muss dabei sichtbar das Werkzeug `search_shamela` benutzen. Tut er das nicht, antwortet er aus dem Gedächtnis.
+
+### Weg 3: Skill, der Assistent liest die Anleitung selbst
+
+Ein Skill ist ein Ordner mit einer Anleitung für den Assistenten. Er eignet sich für Assistenten, die auf deinem Rechner Befehle ausführen dürfen. Den ganzen Ordner `skill/shamela-search` hierhin kopieren:
+
+| Programm | Ordner |
+|---|---|
+| Claude Code | `~/.claude/skills/shamela-search` |
+| Codex | `~/.agents/skills/shamela-search` |
+
+Danach zum Beispiel schreiben: „Richte die Shamela-Suche ein“ oder „Was sagt al-Ghazali zu …? Suche in Shamela“. Der Assistent prüft, was fehlt, und soll vor jedem Download fragen. Das ist der bequemste Weg für alle, die sich mit Befehlen nicht auskennen.
+
+Den Skill nur im Browser hochzuladen reicht nicht: Er enthält keine Bücher, und ein Assistent im Browser erreicht deinen Rechner nicht.
+
+### Weg 4: Kopieren, geht mit jedem Modell
+
+Auf der Browserseite suchen, passende Stellen samt Fundstelle kopieren und zusammen mit dem Prompt aus Schritt 3 in dein Sprachmodell einfügen. So geht es auch mit ChatGPT oder Claude im Browser.
+
+### Weg 5: Eigenes Programm
+
+Das Programm schickt die Suche an `http://127.0.0.1:8600/api/suche` und gibt die Stellen an ein beliebiges Sprachmodell weiter, lokal oder in der Cloud:
 
 ```json
 {"frage": "شروط العمل بالمصلحة المرسلة", "anzahl": 8, "epochen": ["h0001_0300", "h0301_0600"]}
 ```
 
-**Weg C: von Hand.** Auf der Browserseite suchen, passende Stellen kopieren und zusammen mit dem Prompt in dein Sprachmodell einfügen.
+### Lokal oder Cloud?
 
-**Weg D: Antwort direkt auf der Browserseite.** Nach der Suche auf „Antwort aus diesen Stellen schreiben“ tippen. Das lokale Sprachmodell braucht dafür etwa 45 Sekunden. Rückfragen kann diese Seite noch nicht. Zum Weiterdiskutieren Weg A nehmen.
+| | Lokales Modell | Cloud-Modell |
+|---|---|---|
+| Deine Frage und die gefundenen Stellen | bleiben bei dir | gehen an den Anbieter |
+| Kosten | keine je Frage | meist Abo oder Preis je Nutzung |
+| Internet | nicht nötig | nötig |
+| Rechner | sollte kräftig sein | muss nur die Suche schaffen |
 
-### Welches Sprachmodell geht?
+Die Datenbank selbst bleibt in beiden Fällen auf deinem Rechner. Die Adresse der Suche hat kein Passwort, stell sie deshalb nicht offen ins Internet.
 
-- **Lokales Modell:** alles bleibt auf deinem Rechner. Das Programm muss MCP und Werkzeuge unterstützen.
-- **Claude Desktop, Claude Code, ChatGPT-Desktop-App, Codex:** können laut Hersteller lokale MCP-Werkzeuge starten. Mit unserem Anschluss noch nicht getestet.
-- **ChatGPT im Browser:** erreicht deinen Rechner nicht direkt. Laut OpenAI-Hilfe (gelesen am 25.12.2026) gibt es eigene Anschlüsse dort für Business, Enterprise und Edu, über eine öffentliche HTTPS-Adresse oder einen gesicherten Tunnel. Unser Anschluss kann das noch nicht.
-- **Datenschutz:** Bei Claude, ChatGPT und Codex gehen deine Frage und die gefundenen Stellen an den Anbieter. Die Datenbank selbst bleibt bei dir.
-
-Kein Modell muss dafür trainiert (feingetunt) werden.
+**Getestet haben wir bisher** die Browserseite und den Anschluss mit unserem eigenen Testprogramm und einem lokalen Modell. LM Studio, Claude, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
 
 ## Schritt 3: Den fertigen Prompt eintragen
 
