@@ -8,11 +8,12 @@
 |---|---|
 | Texts | 9.4 GB |
 | Small vectors (1024) | 12 GB |
-| Files built from them on your computer: vectors 12 GB, keyword index about 6 GB | 18 GB |
+| Keyword index | 6.1 GB |
+| Search file built from the vectors on your computer | 12 GB |
 | Embedding model | 2.2 GB |
 | **Small version in total** | **about 42 GB** |
 | Optional: large vectors (2048) | 23 GB, plus 24 GB built from them |
-| Optional: fast index for the whole library | 15 GB |
+| Optional: fast index for the whole library (recommended if there is space) | 14.6 GB |
 
 Python 3.10 or newer. A graphics card is not required. Tested only on one Linux computer with 32 threads and 122 GB of memory: there, a search took 2 to 6 seconds without a graphics card. Weaker computers, Windows and macOS have **not been tested**.
 
@@ -31,14 +32,15 @@ Ask the user before each download. Choose a folder with enough space and use it 
 2. Data and embedding model:
    ```
    export SHAMELA_DATA=~/shamela-data
-   hf download Maktabati/shamela-v2 --repo-type dataset --include "text/*" "vectors_1024_int8/*" --local-dir "$SHAMELA_DATA"
+   hf download Maktabati/shamela-v2 --repo-type dataset --include "text/*" "vectors_1024_int8/*" "index/*" --local-dir "$SHAMELA_DATA"
    hf download nvidia/Nemotron-3-Embed-1B-BF16
    ```
-3. Prepare once. On our computer the keyword index took 20 minutes:
+   This includes the ready-made keyword index and the fast index. To save 14.6 GB, add `--exclude "index/hnsw*"`.
+3. Prepare once. It checks the files and joins the vectors into one file, usually a matter of minutes:
    ```
    python scripts/prepare.py
    ```
-   Add `--hnsw` for the fast index (33 more minutes with 30 threads) and `--large` if you downloaded the large vectors too.
+   Add `--large` if you downloaded the large vectors too. If an index file is missing, it is built: the keyword index took 20 minutes here, the fast index (`--hnsw`) 33 minutes with 30 threads.
 4. Start, then open http://127.0.0.1:8600 :
    ```
    python scripts/server.py

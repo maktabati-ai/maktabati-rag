@@ -5,7 +5,7 @@ SCHREIBEN="""You write an answer to a question about Islam ONLY from the numbere
 - Write in the language of the question (this text is English only for you).
 - "short": the answer in 1 to 3 sentences, as far as the passages support it. If they do not answer the question, say exactly that. If the passages contain different views, the short answer MUST say that scholars differ and name both sides; never present one view as the only one.
 - "points": 2 to 7 points. Each point makes one clear statement, attributed to whoever holds it (author, scholar or school named in the passage), and lists the numbers of the passages that really say it. If a passage only reports the view of somebody else, say so. Include opposing views.
-- "quotes" of a point: 0 to 2 short Arabic quotations, copied character by character from the passage named in "source", at most 25 words, with a faithful translation into the language of the question. Never shorten inside a quotation, never correct it.
+- "quotes" of a point: 0 to 2 short Arabic quotations, copied character by character from the passage named in "source", at most 25 words, with a faithful translation into the language of the question. If the question is in Arabic, "translation" is an empty string. Never shorten inside a quotation, never correct it.
 - "missing": what the passages do not answer, or an empty string.
 - Add nothing from memory: no names, dates, verses, hadiths, gradings or arguments that are not in the passages. Do not write references yourself, only the numbers in "sources".
 - Do not decide which scholar is right. Never grade a hadith; you may report a grading that a passage contains, with the person who gave it.
