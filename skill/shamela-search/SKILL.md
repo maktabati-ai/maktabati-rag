@@ -9,7 +9,7 @@ The library is a set of files on the user's computer. A small search program fin
 
 ## 1. Is everything ready?
 
-If the tools `search_shamela`, `find_books`, `list_occurrences`, `read_context` and `check_quotes` are available, go to step 2.
+If the tools `search_shamela`, `find_books`, `list_occurrences`, `tafsir`, `read_context` and `check_quotes` are available, go to step 2.
 
 Otherwise run `python scripts/check.py`. It changes nothing and shows what is missing.
 - Something is missing: follow [references/setup.md](references/setup.md). The download is large. Tell the user the size and ask **before** every download or installation.
@@ -25,6 +25,7 @@ python scripts/shamela.py search "شروط العمل بالمصلحة المر�
 python scripts/shamela.py books --author الغزالي
 python scripts/shamela.py search "الاستصلاح" --books 1866 1734
 python scripts/shamela.py occurrences "المصلحة المرسلة" "الاستصلاح" --books 1866 1734
+python scripts/shamela.py tafsir 77 1 --question "ARABIC QUESTION"
 python scripts/shamela.py context PASSAGE_ID
 python scripts/shamela.py check quotes.json
 ```
@@ -36,6 +37,7 @@ Search in Arabic, whatever language the user writes in. Translate the question y
 | very general ("how do I fast?") | ask one short question with 2 to 4 choices |
 | what a certain scholar or book says | `find_books`, then search only in those books |
 | everything a scholar says on a topic | the same, plus `list_occurrences` with all usual terms |
+| the meaning of a verse or of a word in the Quran | `tafsir` with surah and ayah, then `search_shamela` |
 | for one school or period | set the school or period filter |
 | a clear question without such limits | search the whole library, ignore results that do not fit |
 

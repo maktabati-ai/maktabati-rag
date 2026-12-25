@@ -16,7 +16,10 @@
 - A known, correct category. A guessed one makes results worse: the right subject was missing in about one of five questions.
 - The language model's translation into good Arabic technical terms. Results depend on it.
 
+- For a verse: the fixed list of tafsirs. A short question ("What does al-Mursalat mean?") put al-Tabari on rank 27, because his text is spread over many passages that start with chains of narrators. The program therefore looks the verse up directly in the works listed in `scripts/tafsirs.json` (al-Tabari, al-Baghawi, al-Razi, al-Qurtubi, Ibn Kathir). The place is found by aligning the Quran text with the whole book. Before the headings of the editions were used, this agreed with those headings for 98.5 % of 6,235 verses in al-Razi and 99.0 % of 6,227 in al-Qurtubi (tolerance: a few passages). The other three editions have no such headings and were only checked by samples. The list is a choice, not a ranking of tafsirs. Change it freely.
+
 **Other limits**
+- The tafsir block shows two passages per work, chosen automatically. A long commentary contains more. An author's own conclusion is recognised by typical phrases and can be missed.
 - `list_occurrences` finds words, not ideas. A passage that treats the topic in other words is missed.
 - `check_quotes` confirms the wording only, not the translation or the interpretation.
 - Remarks of modern editors can stand in the main text. Authors often quote opinions in order to refute them.
