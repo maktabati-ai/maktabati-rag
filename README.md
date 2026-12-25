@@ -63,4 +63,15 @@ File names, code comments and raw results are still partly in German. Texts and 
 - OpenITI: release 2025.1.9 from Zenodo, CC BY-NC-SA 4.0
 - Quran: King Fahd Glorious Quran Printing Complex, Madinah (KFGQPC Hafs)
 
-No licence has been chosen for the code yet.
+## Licence
+
+This project is *sadaqah jariyah*: free for everyone to benefit from.
+
+- Use it, share it and build on it, free of charge
+- Not for commercial use
+- Always name the source: maktabati.ai and the sources listed above
+- Clearly mark any changes, and share changed versions under the same terms
+
+Formally: [CC BY-NC-SA 4.0](LICENSE). It covers our own work. Rights in the underlying texts and editions remain with their owners.
+
+**A request:** please never alter the wording of the Quran.

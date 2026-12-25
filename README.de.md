@@ -63,4 +63,15 @@ Texte und Vektoren liegen nicht hier, dafür sind sie zu groß.
 - OpenITI: Ausgabe 2025.1.9 von Zenodo, CC BY-NC-SA 4.0
 - Koran: König-Fahd-Komplex Medina, KFGQPC Hafs
 
-Eine Lizenz für den Programmcode ist noch nicht festgelegt.
+## Lizenz
+
+Dieses Projekt ist eine *Sadaqa dschariya*: Jeder soll frei davon Nutzen haben.
+
+- Kostenlos nutzen, weitergeben und darauf aufbauen
+- Nicht kommerziell verwenden
+- Immer die Quelle nennen: maktabati.ai und die oben genannten Quellen
+- Änderungen deutlich kennzeichnen und unter denselben Bedingungen weitergeben
+
+Formal: [CC BY-NC-SA 4.0](LICENSE). Sie gilt für unsere eigene Arbeit. Rechte an den Texten und Ausgaben bleiben bei deren Inhabern.
+
+**Eine Bitte:** Verändert niemals den Wortlaut des Korans.
