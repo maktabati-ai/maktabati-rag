@@ -138,6 +138,8 @@ A page opens where you [choose your books](#choose-your-books-by-clicking) and s
 - **Less space?** `python3 start.py --no-fast` saves 14.6 GB (with OpenITI another 9.7 GB), but searching the whole library takes longer.
 - **Another drive?** Set the variable `SHAMELA_DATA` to a folder there first.
 
+**Installing a new version (Windows):** install it over the old one, your books stay. Before that, close the black window and completely quit AI programs that use Maktabati, for example Claude Desktop (also next to the clock).
+
 Everything is in one folder (`shamela-data` in your home folder). To remove it, delete that folder. Every single step by hand: [setup.md](../skill/shamela-search/references/setup.md).
 
 *Tested so far: a completely fresh installation with the demo on one Linux computer and on one Windows 11 mini PC (Ryzen 7 5825U, 32 GB of memory, no graphics card), there also a small choice of books from both libraries. Not tried yet: Mac, computers with only 8 GB of memory, and the whole library on Windows. If something fails, please tell us.*
@@ -253,7 +255,7 @@ The database itself stays on your computer in both cases. The search address has
 
 **What we have tested so far:** the web page, and the connection: on Linux with our own test program and a local model, on Windows 11 with a test script that uses exactly the text from “Connect my AI”. We also tried two real AI programs on Windows 11, see below. LM Studio, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
 
-**What we saw with real AI programs (26 December 2026).** Three questions: the tafsirs on 2:183, al-Nawawi on intention, which mountain al-Judi is. An AI assistant compared the answers with the passages found, not a scholar. There were only one or two runs per question, so take it as a hint, not as a measurement.
+**What we saw with real AI programs (26 December 2026).** Three questions: the tafsirs on 2:183, al-Nawawi on intention, which mountain al-Judi is. An AI assistant compared the answers with the passages found, not a scholar. It is not an equal comparison: Claude ran once per question and still with the old rules, Hermes twice with the improved ones. Take it as a hint, not as a measurement.
 
 | | Claude Desktop (Opus 5.6, cloud, version 2.1.1) | Hermes Agent with Glimmer 1.5 30B (local, improved rules) |
 |---|---|---|
@@ -262,7 +264,7 @@ The database itself stays on your computer in both cases. The search address has
 | Mistakes in the explanation | no wrong interpretation found, but some views left out | several: misread passages, distorted names, views left out |
 | Checked quotations with `check_quotes` | for every question | only for some |
 
-**The library supplies the passages, the interpretation comes from the language model.** In our small comparison two AI programs found largely the same passages, but did not explain them equally well. Claude also searched more, and more precisely. So the choice of model matters a lot. **Always read important passages in the original.**
+**The library supplies the passages, the interpretation comes from the language model.** In our small comparison two AI programs had the same library, but did not explain the passages equally well. Claude also searched more, and more precisely, using prior knowledge too, and did not always mark its own knowledge in the conclusion. So the choice of model matters a lot. **Always read important passages in the original.**
 
 ## Step 3: Add the ready-made prompt
 

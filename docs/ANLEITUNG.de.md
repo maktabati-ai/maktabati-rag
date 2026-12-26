@@ -144,6 +144,8 @@ Es öffnet sich eine Seite, auf der du [deine Bücher auswählst](#bücher-per-k
 - **Weniger Platz?** `python3 start.py --no-fast` spart 14,6 GB (mit OpenITI weitere 9,7 GB), dafür dauert die Suche in der ganzen Bibliothek länger.
 - **Andere Festplatte?** Vorher die Variable `SHAMELA_DATA` auf einen Ordner dort setzen.
 
+**Neue Version installieren (Windows):** einfach über die alte installieren, die Bücher bleiben. Vorher das schwarze Fenster schließen und KI-Programme ganz beenden, die Maktabati benutzen, zum Beispiel Claude Desktop (auch neben der Uhr).
+
 Alles liegt in einem Ordner (`shamela-data` in deinem Benutzerordner). Zum Entfernen diesen Ordner löschen. Jeden Schritt von Hand beschreibt [setup.md](../skill/shamela-search/references/setup.md) (Englisch).
 
 *Bisher getestet: eine ganz frische Installation mit der Demo auf einem Linux-Rechner und auf einem Mini-PC mit Windows 11 (Ryzen 7 5825U, 32 GB Arbeitsspeicher, keine Grafikkarte), dort auch eine kleine Auswahl aus beiden Bibliotheken. Noch nicht ausprobiert: Mac, Rechner mit nur 8 GB Arbeitsspeicher und die ganze Bibliothek unter Windows. Wenn etwas nicht klappt, sag uns bitte Bescheid.*
@@ -257,7 +259,7 @@ Die Datenbank selbst bleibt in beiden Fällen auf deinem Rechner. Die Adresse de
 
 **Getestet haben wir bisher** die Browserseite und den Anschluss: unter Linux mit unserem eigenen Testprogramm und einem lokalen Modell, unter Windows 11 mit einem Testskript, das genau den Text aus „Mit meiner KI verbinden“ benutzt. Dazu zwei echte KI-Programme unter Windows 11, siehe unten. LM Studio, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
 
-**Was wir mit echten KI-Programmen gesehen haben (26.12.2026).** Drei Fragen: die Tafsire zu 2:183, an-Nawawi über die Absicht, welcher Berg al-Dschudi ist. Ein KI-Assistent hat die Antworten mit den gefundenen Stellen verglichen, kein Gelehrter. Es waren nur ein bis zwei Durchläufe je Frage, nimm es als Hinweis und nicht als Messung.
+**Was wir mit echten KI-Programmen gesehen haben (26.12.2026).** Drei Fragen: die Tafsire zu 2:183, an-Nawawi über die Absicht, welcher Berg al-Dschudi ist. Ein KI-Assistent hat die Antworten mit den gefundenen Stellen verglichen, kein Gelehrter. Es ist kein gleicher Vergleich: Claude lief einmal je Frage und noch mit den alten Regeln, Hermes zweimal mit den verbesserten. Nimm es als Hinweis und nicht als Messung.
 
 | | Claude Desktop (Opus 5.6, Cloud, Fassung 2.1.1) | Hermes Agent mit Glimmer 1.5 30B (lokal, verbesserte Regeln) |
 |---|---|---|
@@ -266,7 +268,7 @@ Die Datenbank selbst bleibt in beiden Fällen auf deinem Rechner. Die Adresse de
 | Fehler beim Erklären | keine falsche Deutung gefunden, aber einzelne Meinungen ausgelassen | mehrere: falsch gedeutete Stellen, entstellte Namen, ausgelassene Meinungen |
 | Zitate mit `check_quotes` geprüft | bei jeder Frage | nur bei einem Teil |
 
-**Die Bibliothek liefert die Stellen, die Deutung kommt vom Sprachmodell.** In unserem kleinen Vergleich fanden zwei KI-Programme zum großen Teil dieselben Stellen, erklärten sie aber unterschiedlich gut. Claude hat außerdem mehr und gezielter gesucht. Welches Modell du nimmst, macht also viel aus. **Lies wichtige Stellen immer im Original nach.**
+**Die Bibliothek liefert die Stellen, die Deutung kommt vom Sprachmodell.** In unserem kleinen Vergleich hatten zwei KI-Programme dieselbe Bibliothek, erklärten die Stellen aber unterschiedlich gut. Claude hat außerdem mehr und gezielter gesucht, auch mit Vorwissen, und eigenes Wissen in der Schlussfolgerung nicht immer gekennzeichnet. Welches Modell du nimmst, macht also viel aus. **Lies wichtige Stellen immer im Original nach.**
 
 ## Schritt 3: Den fertigen Prompt eintragen
 

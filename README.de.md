@@ -84,7 +84,7 @@ Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. D
 
 **Lieber mit deiner eigenen KI suchen?** Du brauchst unsere Oberfläche nicht. Das Programm lädt die Bücher, und mit dem Knopf „Mit meiner KI verbinden“ benutzt deine KI genau diese Bücher, zum Beispiel in LM Studio oder Claude Desktop. Kein zweiter Download. [So geht es](docs/ANLEITUNG.de.md#schritt-2-mit-deinem-ki-assistenten-verbinden)
 
-**Die Bibliothek liefert die Stellen, die Deutung kommt vom Sprachmodell.** In unserem kleinen Vergleich fanden zwei KI-Programme zum großen Teil dieselben Stellen, erklärten sie aber unterschiedlich gut. [Was wir beobachtet haben](docs/ANLEITUNG.de.md#lokal-oder-cloud)
+**Die Bibliothek liefert die Stellen, die Deutung kommt vom Sprachmodell.** In unserem kleinen Vergleich hatten zwei KI-Programme dieselbe Bibliothek, erklärten die Stellen aber unterschiedlich gut. [Was wir beobachtet haben](docs/ANLEITUNG.de.md#lokal-oder-cloud)
 
 **Bücher per Klick auswählen.** Du brauchst nicht alles: Wähle aus Shamela, OpenITI oder beiden. Nimm das klassische Erbe bis 1300 n. H., die frühen Werke bis 600 n. H., nur Hadith und Tafsir, oder hake einzelne Bücher in der Liste an. Die Größe siehst du vor dem Start. [Mehr dazu](docs/ANLEITUNG.de.md#bücher-per-klick-auswählen)
 
