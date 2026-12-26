@@ -140,7 +140,7 @@ A page opens where you [choose your books](#choose-your-books-by-clicking) and s
 
 Everything is in one folder (`shamela-data` in your home folder). To remove it, delete that folder. Every single step by hand: [setup.md](../skill/shamela-search/references/setup.md).
 
-*Tested so far: the start program with the demo library on one Linux computer where the program packages were already installed. A completely fresh installation, Windows and Mac have not been tried yet. If something fails, please tell us.*
+*Tested so far: a completely fresh installation with the demo on one Linux computer and on one Windows 11 mini PC (Ryzen 7 5825U, 32 GB of memory, no graphics card), there also a small choice of books from both libraries. Not tried yet: Mac, computers with only 8 GB of memory, and the whole library on Windows. If something fails, please tell us.*
 
 ## Step 2: Connect your AI assistant
 

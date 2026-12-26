@@ -24,7 +24,7 @@
 | Optional: fast index for the whole library (recommended if there is space) | 14.6 GB |
 | Optional: OpenITI as second library, small version with fast index | 29 GB, plus 8 GB built from it |
 
-Python 3.10 or newer. A graphics card is not required. Tested only on one Linux computer with 32 threads and 122 GB of memory: there, a search took 2 to 6 seconds without a graphics card. Weaker computers, Windows and macOS have **not been tested**.
+Python 3.10 or newer. A graphics card is not required. Tested on one Linux computer with 32 threads and 122 GB of memory (whole library: a search took 2 to 6 seconds without a graphics card) and on one Windows 11 mini PC with 32 GB (demo and a small choice of books only). macOS and computers with 8 GB of memory have **not been tested**.
 
 The small version is enough for Arabic queries: in our test it found as much as the large one.
 

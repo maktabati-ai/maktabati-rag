@@ -15,7 +15,7 @@ To remove everything, delete that folder. The embedding model is stored there to
 import argparse,glob,json,os,re,shutil,subprocess,sys,threading,time,urllib.request,webbrowser
 HERE=os.path.dirname(os.path.abspath(__file__)); SC=os.path.join(HERE,'scripts'); DATASET='Maktabati/shamela-v2'; DEMO='Maktabati/shamela-demo'; DATASET2='Maktabati/openiti-v2'; MODEL='nvidia/Nemotron-3-Embed-1B-BF16'
 p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--demo','--trial',dest='trial',action='store_true'); p.add_argument('--package'); p.add_argument('--choose',action='store_true'); p.add_argument('--openiti',action='store_true'); p.add_argument('--no-fast',action='store_true'); p.add_argument('--yes',action='store_true'); p.add_argument('--no-browser',action='store_true'); p.add_argument('--inside',action='store_true',help=argparse.SUPPRESS); a=p.parse_args()
-sys.path.insert(0,SC); from words import say
+sys.path.insert(0,SC); from words import say,num
 READY=('classical','early','hadith','all')
 if a.trial and (a.openiti or a.package or a.choose): sys.exit('--demo does not go together with --package, --choose or --openiti.')
 if a.package and a.package not in READY: sys.exit('--package needs classical, early, hadith or all. To choose single books use --choose.')
@@ -72,7 +72,7 @@ if not a.inside:
     if need>=1:
         what=[] if os.environ.get('SHAMELA_PYTHON') or os.path.exists(mark) else [say('program packages')]
         if not model: what.append(say('the embedding model {m} (required)',m=MODEL))
-        what+=[say('the demo library')] if demo else [{'shamela':'Shamela','openiti':'OpenITI'}[lib]+('' if n=='all' else f" ({say('only the Quran')})" if n=='quran' else f" ({say('{n} books',n=format(len(package.choose(lib,n,folder(lib,n))),','))})") for lib,n in parts]
+        what+=[say('the demo library')] if demo else [{'shamela':'Shamela','openiti':'OpenITI'}[lib]+('' if n=='all' else f" ({say('only the Quran')})" if n=='quran' else f" ({say('{n} books',n=num(len(package.choose(lib,n,folder(lib,n)))))})") for lib,n in parts]
         print(f"\nMaktabati · Shamela · OpenITI\n\n{say('Folder')}: {BASE}\n{say('Space needed: about {n} GB (free: {f} GB)',n=f'{need:.0f}',f=f'{free:.0f}')}\n{say('Downloads')}: {', '.join(what)}\n")
         if free<need: sys.exit(say('Not enough free space. Choose another folder with SHAMELA_DATA, or fewer books with --choose.'))
         if not a.yes and not clicked and input(say('Download and install now? [y/N] ')).strip().lower() not in ('y','yes','j','ja','evet','e'): sys.exit(say('Nothing was changed.'))

@@ -38,4 +38,5 @@ W={
 'finding the tafsir of every verse ...':('Zu jedem Vers werden die Tafsir-Stellen gesucht ...','Her ayetin tefsiri aranıyor ...'),
 'keyword index: {a} of {n}':('Wortsuche: {a} von {n}','kelime dizini: {a} / {n}'),
 }
+def num(n): x=f'{n:,}'; return x if I is None else x.replace(',','.')
 def say(x,**k): return (W[x][I] if I is not None and x in W else x).format(**k)

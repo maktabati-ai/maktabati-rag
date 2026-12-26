@@ -146,7 +146,7 @@ Es öffnet sich eine Seite, auf der du [deine Bücher auswählst](#bücher-per-k
 
 Alles liegt in einem Ordner (`shamela-data` in deinem Benutzerordner). Zum Entfernen diesen Ordner löschen. Jeden Schritt von Hand beschreibt [setup.md](../skill/shamela-search/references/setup.md) (Englisch).
 
-*Bisher getestet: das Startprogramm mit der Demo-Bibliothek auf einem Linux-Rechner, auf dem die Programmpakete schon vorhanden waren. Eine ganz frische Installation, Windows und Mac sind noch nicht ausprobiert. Wenn etwas nicht klappt, sag uns bitte Bescheid.*
+*Bisher getestet: eine ganz frische Installation mit der Demo auf einem Linux-Rechner und auf einem Mini-PC mit Windows 11 (Ryzen 7 5825U, 32 GB Arbeitsspeicher, keine Grafikkarte), dort auch eine kleine Auswahl aus beiden Bibliotheken. Noch nicht ausprobiert: Mac, Rechner mit nur 8 GB Arbeitsspeicher und die ganze Bibliothek unter Windows. Wenn etwas nicht klappt, sag uns bitte Bescheid.*
 
 ## Schritt 2: Mit deinem KI-Assistenten verbinden
 
