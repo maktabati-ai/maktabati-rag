@@ -1,16 +1,45 @@
 """Questions about a verse: look it up in a fixed list of tafsirs (tafsirs.json). A tafsir follows the order of the Quran, so the place is found by aligning the whole Quran text with the whole book. The verse itself always comes from the Quran text in the database, never from the language model."""
-import bisect,json,os,re,threading,numpy as np
+import bisect,hashlib,json,os,re,threading,numpy as np
 import config as C
 from textnorm import stichwort
 RESULT=re.compile(r'والصواب من|الصواب في ذلك|اولي الاقوال|اولي هذه الاقوال|اولي التاويل|اولي القولين|اولي ذلك|والراجح|والصحيح|القول الصحيح|والاظهر|والاصح|والمختار|والاول اصح|والاول اولي|والاول اظهر|والحاصل|والظاهر ان')      # the author gives his own result
 HEAD=re.compile(r'سورة [^\[\]()]{2,25}\((\d+)\) ?: ?(?:الآيات|الآية|آية|آيَةً|الآيَاتُ) (\d+)(?: ?(?:الى|إلى) (\d+))?'); DIG=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')      # headings with sura and verse, where an edition has them
 def norm(t): return ' '.join(w for w in re.findall(r'\w+',stichwort(t)) if not w.isdigit())
+class Texts:
+    """The normalised texts of one book, read from the disk when needed."""
+    def __init__(s,blob,at): s.blob=blob; s.at=at
+    def __len__(s): return len(s.at)-1
+    def __getitem__(s,i): return s.blob[s.at[i]:s.at[i+1]].tobytes().decode()
 class Tafsir:
     def __init__(s,S):
         s.S=S; s.lock=threading.Lock(); s.books=None; s.V={}; n=sum(1 for _ in range(min(6236,S.N)))
         for i,x in enumerate(S.tafel(0).slice(0,n).to_pylist()): s.V[x['surah'],x['ayah']]=(i,norm(x['text_search']),x['surah_name'])
+    def files(s):
+        """Where the finished alignment is kept. The name changes with the library, the list of tafsirs and this program, so an old one is never used."""
+        h=hashlib.sha256()
+        for f in (s.S.C.FILES,s.S.C.BOOKS,os.path.join(C.HERE,'tafsirs.json'),os.path.join(C.HERE,'textnorm.py'),os.path.abspath(__file__)): h.update(open(f,'rb').read())
+        p=os.path.join(s.S.C.DATA,'index','tafsir_'+h.hexdigest()[:12]); return p+'.json',p+'.txt'
+    def read(s,B):
+        j,t=s.files()
+        if not (os.path.exists(j) and os.path.exists(t)): return None
+        try:
+            M=json.load(open(j)); assert os.path.getsize(t)==M['size']; blob=np.memmap(t,dtype=np.uint8,mode='r') if M['size'] else np.zeros(0,np.uint8)
+            return [(B[x['book']],Texts(blob,x['at']),[tuple(y) for y in x['places']]) for x in M['books']]
+        except (ValueError,KeyError,AssertionError,OSError): return None
+    def write(s,L):
+        j,t=s.files(); M=[]; o=0
+        try:
+            with open(t+'.new','wb') as f:
+                for b,T,P in L:
+                    at=[o]
+                    for x in T: o+=f.write(x.encode()); at.append(o)
+                    M.append({'book':b['book_id'],'at':at,'places':[[int(v),int(e)] for v,e in P]})
+            with open(j+'.new','w') as f: json.dump({'size':o,'books':M},f)
+            os.replace(t+'.new',t); os.replace(j+'.new',j)
+        except OSError: pass                                              # a folder that cannot be written to: then it is worked out at every start
     def load(s):
         with s.lock:
+            if s.books is None: s.books=s.read({b['book_id']:b for b in s.S.B})
             if s.books is None:
                 B={b['book_id']:b for b in s.S.B}; L=[]
                 for i in json.load(open(os.path.join(C.HERE,'tafsirs.json'),encoding='utf-8'))['books']:
@@ -19,7 +48,7 @@ class Tafsir:
                     while a<e:
                         d=int(np.searchsorted(s.S.dstart,a,side='right'))-1; o=int(s.S.dstart[d]); b=min(e,o+s.S.D[d]['zeilen']); t=s.S.tafel(d).slice(a-o,b-a); T+=[norm(x) if k=='text' else '' for x,k in zip(t['text_search'].to_pylist(),t['kind'].to_pylist())]; H+=[(int(m[1]),int(m[2]),int(m[3] or m[2]),a-B[i]['start']+z) for z,(x,k) in enumerate(zip(t['text'].to_pylist(),t['kind'].to_pylist())) if k=='text' for m in HEAD.finditer(x.translate(DIG))]; a=b
                     L.append((B[i],T,s.align(T,H)))
-                s.books=L
+                s.write(L); s.books=s.read(B) or L
         return s.books
     def verses(s,wanted):
         """wanted: [{'surah','ayah','words'}] from the language model. Only what the Quran text confirms is used."""

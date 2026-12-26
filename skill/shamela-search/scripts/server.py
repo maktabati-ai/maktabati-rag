@@ -89,7 +89,7 @@ def buecherliste(d,grenze=60):
     """Find books by words of the author's name and of the title (Arabic, spelling variants are treated alike; Latin letters are matched roughly). "text" looks in both, "category" is a category id."""
     global GER
     w=glatt(d.get('author') or '').split(); t=glatt(d.get('title') or '').split(); q=str(d.get('text') or '')[:200]; kat=d.get('category')
-    L=[b for b in S.B if (w or t or q.strip() or kat) and all(x in glatt(b['author'] or '') for x in w) and all(x in glatt(b['title']) for x in t) and (not kat or b['category_id']==kat) and (not d.get('bibliothek') or b.get('bibliothek')==d['bibliothek'])]
+    L=[b for b in S.B if (w or t or q.strip() or kat or d.get('alle')) and all(x in glatt(b['author'] or '') for x in w) and all(x in glatt(b['title']) for x in t) and (not kat or b['category_id']==kat) and (not d.get('bibliothek') or b.get('bibliothek')==d['bibliothek'])]
     if q.strip():
         if re.search('[a-zA-Z]',q):
             if GER is None: GER={b['book_id']:(set(geruest(glatt(b['author'] or ''),False)),set(geruest(glatt(b['title']),False))) for b in S.B}
@@ -150,9 +150,24 @@ def person(d): return IS.person(d.get('id'),str(d.get('name') or '')[:200]) if I
 def paket():
     p=[json.load(open(f))['id'].split('-')[0] if os.path.exists(f:=os.path.join(x,'package.json')) else '' for x in (C.DATA,C.SECOND) if x]; q=[x for x in p if x!='quran']
     return (q[0] if len(set(q))==1 and q[0] else 'own') if any(p) else None
+NACHLADEN=bool(os.environ.get('MAKTABATI_START'))
+def nachladen(d):
+    """Back to the page for choosing books: the search program ends with code 75, start.py takes over."""
+    if not NACHLADEN: return {'fehler':'not available here'}
+    threading.Timer(.6,lambda:os._exit(75)).start(); return {'ok':True}
+def teile():
+    """What is on this computer: per library the kind of selection and the number of books."""
+    R=[]
+    for lib,k,x in [('shamela',S1,C.DATA)]+([('openiti',S.Z,S.Z.C.DATA)] if ZWEI else []):
+        f=os.path.join(x,'package.json'); R.append({'lib':lib,'art':'demo' if KLEIN and lib=='shamela' else json.load(open(f))['id'].split('-')[0] if os.path.exists(f) else 'all','n':len(k.B)})
+    return R
+def facetten():
+    Z={}
+    for b in S.B: k=(b.get('bibliothek') or 'shamela',b['category_id'],b['era']); Z[k]=Z.get(k,0)+1
+    return [[*k,n] for k,n in Z.items()]
 PAKET=paket()      # only part of the library, see package.py
-def start(d): return {'paket':PAKET,'llm':verstehen.da(),'auswahl':len(S.B) if KLEIN else 0,'bibliotheken':list(ZWEI or []) if S1.B else [],'sammlungen':None if KLEIN else sammeln({})['sammlungen'],'isnad':IS.ok,'ordnen':any(b.get('category_source') not in (None,'openiti') for b in S.B),'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N-(6236 if ZWEI else 0),'buecher':len(S.B)}
-WEGE={'/api/collections':sammeln,'/api/subjects':fachliste,'/api/subjects/sample':fachprobe,'/api/subjects/set':fachsetzen,'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
+def start(d): return {'paket':PAKET,'llm':verstehen.da(),'auswahl':len(S.B) if KLEIN else 0,'lokal':'' if os.environ.get('SPACE_ID') else 'app' if os.environ.get('MAKTABATI_APP') else 'zip','bibliotheken':list(ZWEI or []) if S1.B else [],'sammlungen':None if KLEIN else sammeln({})['sammlungen'],'isnad':IS.ok,'ordnen':any(b.get('category_source') not in (None,'openiti') for b in S.B),'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items() if any(r in S.rubriken for r in L)],'schulen':{k:r for k,r in SCHULE.items() if r in S.rubriken},'epochen':sorted({b['era'] for b in S.B}),'nachladen':NACHLADEN,'teile':teile(),'facetten':facetten(),'eintraege':S.N-(6236 if ZWEI else 0),'buecher':len(S.B)}
+WEGE={'/api/nachladen':nachladen,'/api/collections':sammeln,'/api/subjects':fachliste,'/api/subjects/sample':fachprobe,'/api/subjects/set':fachsetzen,'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass                       # questions are never written to a log
     def aus(s,c,b,t='application/json; charset=utf-8'):
@@ -167,6 +182,7 @@ class H(BaseHTTPRequestHandler):
     def do_POST(s):
         if s.ok() is not True: return
         if s.path not in WEGE or 'application/json' not in s.headers.get('Content-Type','') or int(s.headers.get('Content-Length',0))>100000: return s.aus(400,b'{}')
+        if s.path=='/api/nachladen' and s.client_address[0]!='127.0.0.1': return s.aus(403,b'{}')      # only from this computer
         try: s.aus(200,json.dumps(WEGE[s.path](json.loads(s.rfile.read(int(s.headers['Content-Length'])))),ensure_ascii=False).encode())
         except Exception as e:
             if s.path!='/api/verstehen': traceback.print_exc()
@@ -174,4 +190,6 @@ class H(BaseHTTPRequestHandler):
 if __name__=='__main__': 
     L=[ThreadingHTTPServer((h,PORT),H) for h in HOST]      # one listener per address
     for x in L[1:]: threading.Thread(target=x.serve_forever,daemon=True).start()
-    print('ready: '+' '.join(f'http://{h}:{PORT}' for h in HOST),flush=True); L[0].serve_forever()
+    print('ready: '+' '.join(f'http://{h}:{PORT}' for h in HOST),flush=True)
+    try: L[0].serve_forever()
+    except KeyboardInterrupt: pass

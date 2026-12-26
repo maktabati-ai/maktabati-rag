@@ -44,10 +44,10 @@ if not a.inside:
         import chooser; own=lambda lib,n:n if n in (None,'all') else [b['book_id'] for b in package.choose(lib,n,folder(lib,n))]
         old={lib:last.get(lib) for lib in ('shamela','openiti')} if last and not last.get('demo') else {}
         there=sum({'shamela':54,'openiti':37}[lib] if n=='all' else package.gb(package.choose(lib,n,folder(lib,n))) for lib,n in old.items() if n and has(folder(lib,n),'downloaded.ok'))+8.2-program()      # already on the disk
-        try: k=chooser.choose(free+there,{lib:own(lib,n) for lib,n in old.items() if n!='quran'} or None)
+        try: k=chooser.choose(free+there,{lib:own(lib,n) for lib,n in old.items() if n!='quran'} or None,back=bool(os.environ.get('MAKTABATI_BACK')))
         except KeyboardInterrupt: k={}
         if not k: sys.exit('\nNothing was changed.')
-        clicked=True; plan={'demo':True} if k.get('demo') else {}
+        clicked=True; plan=json.loads(os.environ['MAKTABATI_BACK']) if k.get('back') else {'demo':True} if k.get('demo') else {}
         for lib in () if plan else ('shamela','openiti'):
             w=k.get(lib); name=w
             if isinstance(w,list):
@@ -57,21 +57,21 @@ if not a.inside:
         if not plan.get('demo') and not plan['shamela']: plan['shamela']='quran'                 # only OpenITI: the search still takes the Quran from Shamela
     if a.openiti and not a.package: plan={'shamela':plan.get('shamela') or 'all','openiti':'all'}
     demo=plan.get('demo'); parts=[] if demo else [(lib,plan[lib]) for lib in ('shamela','openiti') if plan.get(lib)]; DATA=os.path.join(BASE,'trial') if demo else folder(*parts[0])
-    env=dict(os.environ,SHAMELA_DATA=DATA,HF_HUB_CACHE=os.environ.get('HF_HUB_CACHE') or os.path.join(BASE,'model')); env.pop('PYTHONPATH',None); env.pop('SECOND_DATA',None)
+    env=dict(os.environ,SHAMELA_DATA=DATA,HF_HUB_CACHE=os.environ.get('HF_HUB_CACHE') or os.path.join(BASE,'model')); env.setdefault('HF_HUB_DISABLE_SYMLINKS_WARNING','1'); env['MAKTABATI_BASE']=BASE; env.pop('MAKTABATI_BACK',None); env.pop('PYTHONPATH',None); env.pop('SECOND_DATA',None)
     env['SHAMELA_PLAN']=json.dumps({'demo':bool(demo),'parts':[[lib,n,folder(lib,n),folder(lib,last[lib]) if last and last.get(lib) not in (None,'all',n) else None] for lib,n in parts]})
     need=(0 if has(DATA,'downloaded.ok') else 1) if demo else sum(cost(*x) for x in parts)
     if need>=.1 or not last: need+=program()
     if need>=1:
-        print(f'\nMaktabati · Shamela search\n\nFolder:       {BASE}\nSpace needed: about {need:.0f} GB   (free: {free:.0f} GB)\nDownloads:    program packages, the embedding model {MODEL} (required), '+('the demo library' if demo else ' and '.join({'shamela':'Shamela','openiti':'OpenITI'}[lib]+('' if n=='all' else ' (only the Quran)' if n=='quran' else f' ({len(package.choose(lib,n,folder(lib,n))):,} books)') for lib,n in parts))+'\n')
+        print(f'\nMaktabati · Shamela search\n\nFolder:       {BASE}\nSpace needed: about {need:.0f} GB   (free: {free:.0f} GB)\nDownloads:    {'' if os.environ.get('SHAMELA_PYTHON') else 'program packages, '}the embedding model {MODEL} (required), '+('the demo library' if demo else ' and '.join({'shamela':'Shamela','openiti':'OpenITI'}[lib]+('' if n=='all' else ' (only the Quran)' if n=='quran' else f' ({len(package.choose(lib,n,folder(lib,n))):,} books)') for lib,n in parts))+'\n')
         if free<need: sys.exit('Not enough free space. Choose another folder with SHAMELA_DATA, or fewer books with --choose.')
         if not a.yes and not clicked and input('Download and install now? [y/N] ').strip().lower() not in ('y','yes','j','ja','evet','e'): sys.exit('Nothing was changed.')
     os.makedirs(BASE,exist_ok=True)
     if not a.trial: json.dump(plan,open(saved,'w'))
     if not os.environ.get('SHAMELA_PYTHON') and not os.path.exists(mark):
-        print('\n1/4  Installing program packages ...',flush=True)
+        print('\n1/4  Installing program packages. This takes about 5 to 10 minutes ...',flush=True)
         try: subprocess.run([sys.executable,'-m','venv',V],check=True)
         except subprocess.CalledProcessError: sys.exit('Python could not create its own environment. On Debian or Ubuntu run: sudo apt install python3-venv')
-        pip=[PY,'-m','pip','install','--quiet','--disable-pip-version-check']
+        pip=[PY,'-m','pip','install','--disable-pip-version-check']
         if sys.platform=='linux' and not shutil.which('nvidia-smi'): subprocess.run(pip+['torch','--index-url','https://download.pytorch.org/whl/cpu'],check=True)     # without an NVIDIA card this saves several GB
         subprocess.run(pip+['-r',os.path.join(HERE,'requirements.txt')],check=True); open(mark,'w').close()
     r=[PY,os.path.abspath(__file__),'--inside']+[f'--{x.replace("_","-")}' for x in ('no_fast','no_browser') if getattr(a,x)]+(['--choose'] if a.choose or a.package or a.openiti else [])
@@ -104,12 +104,18 @@ import signal
 def stop(*_): raise KeyboardInterrupt
 for x in ('SIGINT','SIGTERM','SIGHUP','SIGBREAK'):      # closing the window also ends the search program
     if hasattr(signal,x): signal.signal(getattr(signal,x),stop)
-print('\n4/4  Starting the search program (up to a minute) ...',flush=True); s=subprocess.Popen([sys.executable,os.path.join(SC,'server.py')],env=env)
+print('\n4/4  Starting the search program (up to a minute) ...',flush=True); s=subprocess.Popen([sys.executable,os.path.join(SC,'server.py')],env=dict(env,MAKTABATI_START='1'))
 try:
     while s.poll() is None and not running(): time.sleep(1)
     if s.poll() is None:
         print(f'\nThe library is open:  {url}\nKeep this window open. Stop with Ctrl+C.\n\nTo connect an AI assistant, enter this in its MCP settings:\n'+json.dumps({'mcpServers':{'shamela':{'command':sys.executable,'args':[os.path.join(SC,'mcp_server.py')]}}},indent=2),flush=True); a.no_browser or webbrowser.open(url)
-    sys.exit(s.wait())
+    code=s.wait()
+    if code==75:                                          # "choose other books" was clicked on the search page
+        e=dict(os.environ,SHAMELA_DATA=os.environ['MAKTABATI_BASE'],MAKTABATI_BACK=json.dumps({'demo':True} if plan['demo'] else {lib:next((n for l,n,*_ in parts if l==lib),None) for lib in ('shamela','openiti')})); [e.pop(x,None) for x in ('SHAMELA_PLAN','SECOND_DATA')]
+        r=[sys.executable,os.path.abspath(__file__),'--choose']+['--no-browser']*a.no_browser+['--no-fast']*a.no_fast
+        if os.name=='posix': sys.stdout.flush(); os.execve(sys.executable,r,e)
+        code=subprocess.run(r,env=e).returncode
+    sys.exit(code)
 except KeyboardInterrupt: pass
 finally:
     if s.poll() is None: s.terminate(); s.wait()

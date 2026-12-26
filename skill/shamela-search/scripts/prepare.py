@@ -49,4 +49,6 @@ if __name__=='__main__':
     if a.large: flat(F,s,2048,C.FLAT2)
     keywords(F,s,min(a.threads,24))
     if a.hnsw: hnsw(s,a.threads)
+    print('tafsirs: finding the place of every verse ...',flush=True)
+    from kern import Suche; from tafsir import Tafsir; Tafsir(Suche(min(a.threads,8))).load()
     print(f'READY: {s:,} entries. Next: python server.py')
