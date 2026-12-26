@@ -207,6 +207,12 @@ claude mcp add shamela -- python3 /PFAD/ZU/maktabati-rag/skill/shamela-search/sc
 codex mcp add shamela -- python3 /PFAD/ZU/maktabati-rag/skill/shamela-search/scripts/mcp_server.py
 ```
 
+**Hermes Agent:**
+```bash
+hermes mcp add shamela --command "python3" --args "/PFAD/ZU/maktabati-rag/skill/shamela-search/scripts/mcp_server.py"
+```
+Die Frage nach den acht Werkzeugen mit `y` bestätigen. `hermes mcp test shamela` prüft die Verbindung.
+
 Unter Windows heißt das Programm oft `python` statt `python3`. Pfade in JSON dort mit doppeltem Schrägstrich schreiben: `C:\\Ordner\\…`.
 
 **Die Bücher liegen auf einem anderen Rechner im Heimnetz?** Dann brauchst du auf diesem Rechner nur das Programm, nicht die Bücher. Starte die Suche auf dem anderen Rechner so, dass sie im Heimnetz erreichbar ist (`HOST`, siehe [setup.md](../skill/shamela-search/references/setup.md)), und ergänze im Block nach `args` ein Komma und `"env": {"SHAMELA_URL": "http://ADRESSE:8600"}`. Die Suche hat kein Passwort, gib sie nur in deinem eigenen Netz frei.
@@ -249,7 +255,18 @@ Das Programm schickt die Suche an `http://127.0.0.1:8600/api/suche` und gibt die
 
 Die Datenbank selbst bleibt in beiden Fällen auf deinem Rechner. Die Adresse der Suche hat kein Passwort, stell sie deshalb nicht offen ins Internet.
 
-**Getestet haben wir bisher** die Browserseite und den Anschluss: unter Linux mit unserem eigenen Testprogramm und einem lokalen Modell, unter Windows 11 mit einem Testskript, das genau den Text aus „Mit meiner KI verbinden“ benutzt. Claude Code hat sich unter Windows damit verbunden und alle acht Werkzeuge erkannt, eine Frage haben wir dort noch nicht gestellt. LM Studio, Claude Desktop, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
+**Getestet haben wir bisher** die Browserseite und den Anschluss: unter Linux mit unserem eigenen Testprogramm und einem lokalen Modell, unter Windows 11 mit einem Testskript, das genau den Text aus „Mit meiner KI verbinden“ benutzt. Dazu zwei echte KI-Programme unter Windows 11, siehe unten. LM Studio, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
+
+**Was wir mit echten KI-Programmen gesehen haben (26.12.2026).** Drei Fragen: die Tafsire zu 2:183, an-Nawawi über die Absicht, welcher Berg al-Dschudi ist. Ein KI-Assistent hat die Antworten mit den gefundenen Stellen verglichen, kein Gelehrter. Es waren nur ein bis zwei Durchläufe je Frage, nimm es als Hinweis und nicht als Messung.
+
+| | Claude Desktop (Opus 5.6, Cloud, Fassung 2.1.1) | Hermes Agent mit Glimmer 1.5 30B (lokal, verbesserte Regeln) |
+|---|---|---|
+| Sucht von selbst in der Bibliothek | ja | ja |
+| Genannte Fundstellen gibt es wirklich | alle | alle |
+| Fehler beim Erklären | keine falsche Deutung gefunden, aber einzelne Meinungen ausgelassen | mehrere: falsch gedeutete Stellen, entstellte Namen, ausgelassene Meinungen |
+| Zitate mit `check_quotes` geprüft | bei jeder Frage | nur bei einem Teil |
+
+**Die Bibliothek liefert die Stellen, die Deutung kommt vom Sprachmodell.** In unserem kleinen Vergleich fanden zwei KI-Programme zum großen Teil dieselben Stellen, erklärten sie aber unterschiedlich gut. Claude hat außerdem mehr und gezielter gesucht. Welches Modell du nimmst, macht also viel aus. **Lies wichtige Stellen immer im Original nach.**
 
 ## Schritt 3: Den fertigen Prompt eintragen
 

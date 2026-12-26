@@ -84,6 +84,8 @@ Plain text is still better for reading a whole book from beginning to end. For t
 
 **Prefer to search with your own AI?** You do not need our interface. The program downloads the books, and with the button “Connect my AI” your AI uses exactly these books, for example in LM Studio or Claude Desktop. No second download. [How it works](docs/GUIDE.md#step-2-connect-your-ai-assistant)
 
+**The library supplies the passages, the interpretation comes from the language model.** In our small comparison two AI programs found largely the same passages, but did not explain them equally well. [What we saw](docs/GUIDE.md#local-or-cloud)
+
 **Choose your books by clicking.** You do not need everything: choose from Shamela, OpenITI or both. Take the classical heritage up to 1300 AH, the early works up to 600 AH, only hadith and tafsir, or tick single books in the list. The size is shown before you start. [More about it](docs/GUIDE.md#choose-your-books-by-clicking)
 
 ![The page for choosing books: ready-made collections on top, the list of books below](docs/choose-books.jpg)

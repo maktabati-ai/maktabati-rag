@@ -201,6 +201,12 @@ claude mcp add shamela -- python3 /PATH/TO/maktabati-rag/skill/shamela-search/sc
 codex mcp add shamela -- python3 /PATH/TO/maktabati-rag/skill/shamela-search/scripts/mcp_server.py
 ```
 
+**Hermes Agent:**
+```bash
+hermes mcp add shamela --command "python3" --args "/PATH/TO/maktabati-rag/skill/shamela-search/scripts/mcp_server.py"
+```
+Confirm the question about the eight tools with `y`. `hermes mcp test shamela` checks the connection.
+
 On Windows the program is often called `python` instead of `python3`. Write paths in JSON with double backslashes there: `C:\\folder\\…`.
 
 **Are the books on another computer in your home network?** Then this computer needs only the program, not the books. Start the search on the other computer so that it can be reached in your network (`HOST`, see [setup.md](../skill/shamela-search/references/setup.md)), and in the block add a comma after `args` and `"env": {"SHAMELA_URL": "http://ADDRESS:8600"}`. The search has no password, so open it only in your own network.
@@ -245,7 +251,18 @@ Your program sends the search to `http://127.0.0.1:8600/api/suche` and passes th
 
 The database itself stays on your computer in both cases. The search address has no password, so do not open it to the internet.
 
-**What we have tested so far:** the web page, and the connection: on Linux with our own test program and a local model, on Windows 11 with a test script that uses exactly the text from “Connect my AI”. Claude Code connected with it on Windows and saw all eight tools; we have not asked it a question yet. LM Studio, Claude Desktop, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
+**What we have tested so far:** the web page, and the connection: on Linux with our own test program and a local model, on Windows 11 with a test script that uses exactly the text from “Connect my AI”. We also tried two real AI programs on Windows 11, see below. LM Studio, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
+
+**What we saw with real AI programs (26 December 2026).** Three questions: the tafsirs on 2:183, al-Nawawi on intention, which mountain al-Judi is. An AI assistant compared the answers with the passages found, not a scholar. There were only one or two runs per question, so take it as a hint, not as a measurement.
+
+| | Claude Desktop (Opus 5.6, cloud, version 2.1.1) | Hermes Agent with Glimmer 1.5 30B (local, improved rules) |
+|---|---|---|
+| Searches the library by itself | yes | yes |
+| The references it names exist | all | all |
+| Mistakes in the explanation | no wrong interpretation found, but some views left out | several: misread passages, distorted names, views left out |
+| Checked quotations with `check_quotes` | for every question | only for some |
+
+**The library supplies the passages, the interpretation comes from the language model.** In our small comparison two AI programs found largely the same passages, but did not explain them equally well. Claude also searched more, and more precisely. So the choice of model matters a lot. **Always read important passages in the original.**
 
 ## Step 3: Add the ready-made prompt
 

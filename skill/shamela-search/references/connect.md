@@ -25,4 +25,9 @@ If the program does not take over the rules by itself, copy `answer_rules.txt` i
 
 **Privacy:** with a cloud model, your question and the passages found are sent to its provider. With a local model everything stays on your computer.
 
-**Tested so far:** only our own test client with a local model. The programs named above have not been tested yet.
+Hermes Agent:
+```
+hermes mcp add shamela --command "python3" --args "/FULL/PATH/shamela-search/scripts/mcp_server.py"
+```
+
+**Tested so far (26 December 2026):** Claude Desktop (Code area) and Hermes Agent 1.1.1 on Windows 11, only a few questions. LM Studio, Codex and ChatGPT have not been tested yet.

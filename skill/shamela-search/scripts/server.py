@@ -91,7 +91,12 @@ def woertlich(text,zitat):
         if i<0: return False
         p=i+len(x)
     return bool(T)
-def zitate(d): return {'zitate':[{'n':int(z['n']),'zitat':str(z['zitat']),'woertlich':0<=int(z['n'])<S.N and woertlich(S.lies(int(z['n']))['text'],z['zitat'])} for z in d['zitate'][:30]]}
+def zitat(n,z):
+    """Not confirmed only because the first word has "and"/"so" (wa-, fa-) attached in the passage: say how it stands there. It is never confirmed silently: the letter can belong to the word."""
+    t=S.lies(n)['text'] if 0<=n<S.N else ''; w=woertlich(t,z); k=re.sub(r'^\W+','',z); r={'n':n,'zitat':z,'woertlich':w}
+    if not w and k: r.update(next(({'dort':b+k} for b in 'وف' if woertlich(t,b+k)),{}))
+    return r
+def zitate(d): return {'zitate':[zitat(int(z['n']),str(z['zitat'])) for z in d['zitate'][:30]]}
 def antwort(d): return antworten.antworte(str(d['frage'])[:2000],[S.lies(int(n)) for n in d['stellen'][:20] if 0<=int(n)<S.N],woertlich)
 AR=str.maketrans({**dict(zip('بتثجحخدذرزسشصضطظفقكلمنه','btTjhxdDrzsSsdtzfqklmnh')),'غ':'g'})
 def geruest(t,latein,wy=False):

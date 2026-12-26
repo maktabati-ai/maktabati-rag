@@ -10,6 +10,18 @@ TOOLS=[{'name':'search_shamela','description':'Search 8,587 Arabic Islamic books
  {'name':'narrator','description':'What hadith critics said about a narrator, with source and page. Give narrator_id from hadith_chain, or an Arabic name to look for. Report only what the critics say, by name, never your own judgement.','inputSchema':{'type':'object','properties':{'narrator_id':{'type':'integer'},'name':{'type':'string','description':'Arabic name'}}}},
  {'name':'read_context','description':'Read a passage in full with the passages before and after it. Use it before you rely on a passage that starts or ends in the middle of an argument.','inputSchema':{'type':'object','properties':{'passage_id':{'type':'integer'}},'required':['passage_id']}},
  {'name':'check_quotes','description':'Check that Arabic quotations stand literally in the passage. Always call it with ALL quotations before you write the final answer. Remove or correct every quotation that is not confirmed.','inputSchema':{'type':'object','properties':{'quotes':{'type':'array','items':{'type':'object','properties':{'passage_id':{'type':'integer'},'quote':{'type':'string'}},'required':['passage_id','quote']}}},'required':['quotes']}}]
+NOTE='''
+[Note from the search program, not from the books. Before you answer:]
+- Translate closely. If a word has several meanings, take the one the passage itself gives, and never offer two that contradict each other.
+- Name for every statement the passage it stands in, not another book by the same author. What is only reported ("it is said", "some say", a narration) stays a report.
+- Give every differing view found in these passages, also the short ones.
+- Mark what comes from your own knowledge or from the internet as such, with its source. It is not from the library.
+- Copy names of people, books and places as they stand there. Years of death marked AH are Hijri years.
+- Old place names: search the works of geography too, also for the present name. You may say where the place is today from your own knowledge or a web search, marked as such. If you are not sure, say so and draw no conclusion from it.
+- Call check_quotes with every Arabic quotation before the final answer.
+- End by telling the user to check the passages in the original.'''
+for t in TOOLS:      # some programs do not pass the server instructions on to the model
+    if t['name'] in ('search_shamela','tafsir'): t['description']+=' Answer only from the passages, name the source of every statement and every differing view, mark your own knowledge as such, confirm Arabic quotations with check_quotes, and end by telling the user to check the original.'
 def post(w,d):
     with urllib.request.urlopen(urllib.request.Request(f'{URL}/api/{w}',json.dumps(d).encode(),{'Content-Type':'application/json'}),timeout=90) as r: return json.load(r)
 def quelle(x): return f"القرآن، {x['citation']}" if x['kind']=='ayah' else f"{x['title']}، {x['author']}"+(f" (d. {x['death_year']} AH)" if x['death_year'] else f" ({x['era']})")+f"، {x['citation']}"
@@ -24,12 +36,12 @@ def suchen(a):
     if a.get('author_died_until'): d['epochen']=[e for e,j in EP if j<=int(a['author_died_until'])]
     T=[x for p in post('suche',d)['teile'] for x in p['treffer']]
     if not T: return 'No passages found. This does not prove that nothing exists. Try other wording.'
-    return '\n\n'.join(map(stelle,T))
+    return '\n\n'.join(map(stelle,T))+'\n'+NOTE
 def buecher(a):
     r=post('buecher',a); return f"{r['anzahl']} books found"+(', first 60:' if r['anzahl']>60 else '')+''.join(f"\n[book_id {b['book_id']}] {b['title']}، {b['author']}"+(f" (d. {b['death_year']} AH)" if b['death_year'] else '')+f" | {b['category_ar']}" for b in r['buecher'])
 def stelle(x): return f"[passage_id {x['n']}] {quelle(x)}\ntype: {x['kind']}"+(f"; library: {x['bibliothek']}" if x.get('bibliothek') else '')+('; uncorrected text recognition, may contain errors' if x.get('ocr_raw') else '')+(f"; also in {len(x['auch'])} other places" if x.get('auch') else '')+('; chain available' if x.get('kette') else '')+f"\n{x['text']}"+(''.join('\nfootnote/main text of the same page: '+f[:600] for f in x['fussnoten'][:2]))
 def tafsir(a):
-    r=post('tafsir',{'surah':a['surah'],'ayah':a['ayah'],'frage':a.get('question'),'bibliothek':a.get('library')}); return f"No such verse: {a['surah']}:{a['ayah']}" if 'vers' not in r else f"Quran {r['vers']} ({r['sure']}): {r['wortlaut']}\n\n"+'\n\n'.join(map(stelle,r['treffer']))
+    r=post('tafsir',{'surah':a['surah'],'ayah':a['ayah'],'frage':a.get('question'),'bibliothek':a.get('library')}); return f"No such verse: {a['surah']}:{a['ayah']}" if 'vers' not in r else f"Quran {r['vers']} ({r['sure']}): {r['wortlaut']}\n\n"+('\n\n'.join(map(stelle,r['treffer']))+'\n'+NOTE if r['treffer'] else 'No tafsir passage is assigned to this verse in the installed books. This does not mean that there is none: use search_shamela with words of the verse, and do not explain the verse from memory.')
 def kette(a):
     r=post('isnad',{'n':a['passage_id']})
     if not r['ketten']: return 'No chain in the data for this passage.'
@@ -48,14 +60,14 @@ def vorkommen(a):
     r=post('vorkommen',{'ausdruecke':a['expressions'],'buecher':a['book_ids'],'ab':a.get('offset') or 0}); n=r['ab']+len(r['stellen']); return f"{r['anzahl']} passages contain one of the expressions"+(f'; shown up to {n}, continue with offset {n}' if n<r['anzahl'] else '')+'\nExtracts are simplified text, do not quote from them. Read the passage first.'+''.join(f"\n\n[passage_id {x['n']}] {quelle(x)} | {x['kind']}\n... {x['auszug']} ..." for x in r['stellen'])
 def umgebung(a): return '\n\n'.join(f"[passage_id {x['n']}] {x['citation']}\n{x['text']}" for x in post('umgebung',{'n':int(a['passage_id'])})['stellen'])
 def pruefen(a):
-    return '\n'.join(f"{'CONFIRMED' if x['woertlich'] else 'NOT IN THIS PASSAGE - do not use as a quotation'} [passage_id {x['n']}]: {x['zitat'][:120]}" for x in post('zitate',{'zitate':[{'n':q['passage_id'],'zitat':q['quote']} for q in a['quotes'][:30]]})['zitate'])
+    return '\n'.join(f"{'CONFIRMED' if x['woertlich'] else 'ALMOST - use exactly the wording after the colon, with its first letter, if the meaning fits' if x.get('dort') else 'NOT IN THIS PASSAGE - do not use as a quotation'} [passage_id {x['n']}]: {(x.get('dort') or x['zitat'])[:120]}" for x in post('zitate',{'zitate':[{'n':q['passage_id'],'zitat':q['quote']} for q in a['quotes'][:30]]})['zitate'])
 def antwort(m):
     w,p=m.get('method'),m.get('params') or {}
     if w=='initialize':
         try: k=json.load(urllib.request.urlopen(urllib.request.Request(URL+'/api/start',b'{}',{'Content-Type':'application/json'}),timeout=3))
         except Exception: k={}
         t={'classical':'authors who died up to 1300 AH','early':'authors who died up to 600 AH','hadith':'hadith collections, hadith commentaries and tafsir','own':'a choice made by the user'}.get(k.get('paket')); teil=f"\n\nIMPORTANT: only part of the library is installed here ({t}; {k['buecher']} books and the Quran). If something is not found, say that it may stand in works that are not installed." if t else ''
-        return {'protocolVersion':p.get('protocolVersion','2025-06-18'),'capabilities':{'tools':{},'prompts':{}},'serverInfo':{'name':'maktabati-shamela','version':'2.1.1'},'instructions':REGELN+teil}
+        return {'protocolVersion':p.get('protocolVersion','2025-06-18'),'capabilities':{'tools':{},'prompts':{}},'serverInfo':{'name':'maktabati-shamela','version':'2.1.2'},'instructions':REGELN+teil}
     if w=='ping': return {}
     if w=='tools/list': return {'tools':TOOLS}
     if w=='prompts/list': return {'prompts':[{'name':'answer_from_sources','description':'Rules for answering from Shamela with references'}]}
