@@ -70,6 +70,20 @@ You do not have to train a model or load the database into it.
 
 The program also builds a search file on your computer, so plan about 42 GB for the small version or 57 GB with the fast index. A graphics card is not required: without one a search took 2 to 6 seconds on our computer (AMD Ryzen 9 9950X, 128 GB memory). The search program used about 14 GB of memory. Weaker computers have not been tested.
 
+## Short on space? Start with the demo library
+
+You do not need the full 62 GB to begin:
+
+```bash
+python3 start.py --demo
+```
+
+This uses the complete Quran and 59 well-known works, including five tafsirs (al-Tabari, al-Baghawi, al-Razi, al-Qurtubi, Ibn Kathir). It needs about 0.5 GB for the library data, 2.2 GB for the embedding model and space for the Python packages (up to about 6 GB). It is free, there is no subscription.
+
+**It also comes with the MCP server.** Your own assistant can search the demo library and look up a verse directly in the five tafsirs ([way 2](#way-2-mcp-the-socket-for-tools)). The MCP server runs on your computer. There is no online MCP service.
+
+**The [online demo](https://huggingface.co/spaces/Maktabati/shamela-search) is only an example.** It runs on a free server with little computing power and has no language model. The data and the program are open: you can build your own page or app on top of them ([way 5](#way-5-your-own-program)), for non-commercial use.
+
 ## Step 1: Install and start with one command
 
 You need [Python](https://www.python.org/downloads/) 3.10 or newer, about 62 GB of free space and time for the download.
@@ -86,14 +100,14 @@ You need [Python](https://www.python.org/downloads/) 3.10 or newer, about 62 GB 
 
 The program shows how much space it needs and asks once. Then it installs everything, **including the embedding model**, downloads the library, prepares it and opens the search page. If the download stops, start it again and it continues. Next time the same click opens the library, without a new download.
 
-- **Just want to try it?** `python3 start.py --trial` uses the Quran and 59 well-known works (0.5 GB of library data).
+- **Just want to try it?** `python3 start.py --demo` uses the Quran and 59 well-known works (0.5 GB of library data).
 - **The second library too?** `python3 start.py --openiti` adds OpenITI with 9,507 works (about 29 GB to download, 37 GB on the disk). You only need this once. Later starts find it by themselves.
 - **Less space?** `python3 start.py --no-fast` saves 14.6 GB (with OpenITI another 9.7 GB), but searching the whole library takes longer.
 - **Another drive?** Set the variable `SHAMELA_DATA` to a folder there first.
 
 Everything is in one folder (`shamela-data` in your home folder). To remove it, delete that folder. Every single step by hand: [setup.md](../skill/shamela-search/references/setup.md).
 
-*Tested so far: the start program with the trial library on one Linux computer where the program packages were already installed. A completely fresh installation, Windows and Mac have not been tried yet. If something fails, please tell us.*
+*Tested so far: the start program with the demo library on one Linux computer where the program packages were already installed. A completely fresh installation, Windows and Mac have not been tried yet. If something fails, please tell us.*
 
 ## Step 2: Connect your AI assistant
 
@@ -109,7 +123,7 @@ Choose **one** way. The search program from step 1 must be running on the same c
 
 ### Way 1: Only the web page
 
-Open http://127.0.0.1:8600, ask, read. The page comes in English, Arabic, Turkish and German. You can narrow the search by subject, school and period, choose “Choose single works” to search only in certain books, or put together your own collections (see below). It is an example: feel free to change it (`skill/shamela-search/scripts/page.html`).
+Open http://127.0.0.1:8600, ask, read. The menu comes in English, Arabic, Turkish and German. The books stay in Arabic, they are not translated. You can narrow the search by subject, school and period, choose “Choose single works” to search only in certain books, or put together your own collections (see below). It is an example: feel free to change it (`skill/shamela-search/scripts/page.html`).
 
 It also works without a language model, preferably with questions in Arabic. With a local language model (setting `LLM_URL`, see [setup.md](../skill/shamela-search/references/setup.md)) the page understands questions in other languages better and can write an answer with references. It cannot handle follow-up questions yet. Use way 2 or 3 for that.
 
@@ -205,7 +219,7 @@ The most important rules in it:
 | You want to … | On the web page | Ask your assistant, for example |
 |---|---|---|
 | find passages on a topic | type your question | “What do the books say about how a student should treat a teacher?” |
-| understand a verse | ask about the verse or a word in it | “What does والعصر in 103:1 mean? Show the tafsirs” |
+| understand a verse | write surah and number (“Baqara 183-185”, “2:183”), or ask about a word in it | “What does والعصر in 103:1 mean? Show the tafsirs” |
 | see the **chain of narrators (isnad)** of a hadith | button “Chain and parallels” under the hadith | “Show the chain of the hadith on intentions in Sahih Muslim” |
 | read about a **narrator** | tap the name in the chain | “What did the critics say about Yahya ibn Said al-Ansari?” |
 | find the **same hadith elsewhere** | listed below the chain | “Where else does this hadith stand?” |

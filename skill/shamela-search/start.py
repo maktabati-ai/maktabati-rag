@@ -1,7 +1,7 @@
 """One command for everything: installs what is missing, downloads the library, prepares it and opens the search page.
 
     python3 start.py            asks once, then installs and starts. Run it again at any time: finished steps are skipped
-    python3 start.py --trial    small trial with 59 well-known works and the Quran (0.5 GB of data instead of 42 GB, plus program packages and the embedding model)
+    python3 start.py --demo     small demo with 59 well-known works and the Quran (0.5 GB of data instead of 42 GB, plus program packages and the embedding model)
     python3 start.py --openiti  adds the second library OpenITI (9,507 works, about 37 GB more). Once is enough, later starts find it
     python3 start.py --no-fast  leaves out the fast index (saves 14.6 GB, with OpenITI another 9.7 GB; searching the whole library takes longer)
     python3 start.py --yes      does not ask
@@ -10,8 +10,8 @@ Everything goes into one folder (default: shamela-data in your home folder, chan
 To remove everything, delete that folder. The embedding model is stored there too."""
 import argparse,json,os,shutil,subprocess,sys,threading,time,urllib.request,webbrowser
 HERE=os.path.dirname(os.path.abspath(__file__)); SC=os.path.join(HERE,'scripts'); DATASET='Maktabati/shamela-v2'; DEMO='Maktabati/shamela-demo'; DATASET2='Maktabati/openiti-v2'; MODEL='nvidia/Nemotron-3-Embed-1B-BF16'
-p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--trial',action='store_true'); p.add_argument('--openiti',action='store_true'); p.add_argument('--no-fast',action='store_true'); p.add_argument('--yes',action='store_true'); p.add_argument('--no-browser',action='store_true'); p.add_argument('--inside',action='store_true',help=argparse.SUPPRESS); a=p.parse_args()
-if a.trial and a.openiti: sys.exit('--trial and --openiti do not go together.')
+p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--demo','--trial',dest='trial',action='store_true'); p.add_argument('--openiti',action='store_true'); p.add_argument('--no-fast',action='store_true'); p.add_argument('--yes',action='store_true'); p.add_argument('--no-browser',action='store_true'); p.add_argument('--inside',action='store_true',help=argparse.SUPPRESS); a=p.parse_args()
+if a.trial and a.openiti: sys.exit('--demo and --openiti do not go together.')
 BASE=os.path.abspath(os.path.expanduser(os.environ.get('SHAMELA_DATA','~/shamela-data')))
 if not a.inside:
     if sys.version_info<(3,10): sys.exit('Python 3.10 or newer is needed. Get it from https://www.python.org/downloads/')
@@ -24,7 +24,7 @@ if not a.inside:
     free=shutil.disk_usage(d).free/1e9
     if need>=1:
         print(f'\nMaktabati · Shamela search\n\nFolder:       {BASE}\nSpace needed: about {need:.0f} GB   (free: {free:.0f} GB)\nDownloads:    program packages, the embedding model {MODEL} (required), the library'+(' and OpenITI' if a.openiti else '')+'\n')
-        if free<need: sys.exit('Not enough free space. Choose another folder with SHAMELA_DATA, or try --no-fast or --trial.')
+        if free<need: sys.exit('Not enough free space. Choose another folder with SHAMELA_DATA, or try --no-fast or --demo.')
         if not a.yes and input('Download and install now? [y/N] ').strip().lower() not in ('y','yes','j','ja','evet','e'): sys.exit('Nothing was changed.')
     os.makedirs(BASE,exist_ok=True)
     if not os.environ.get('SHAMELA_PYTHON') and not os.path.exists(mark):

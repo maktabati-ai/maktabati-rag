@@ -7,7 +7,7 @@ ERLAUBT={f'{h}:{PORT}' for h in ('127.0.0.1','localhost',*HOST,*os.environ.get('
 def modell():
     p=C.model_path() or sys.exit('Embedding model not found. Run check.py'); g=os.environ.get('DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
     return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16 if g!='cpu' else torch.float32,'attn_implementation':'sdpa'},local_files_only=True)
-from tafsir import Tafsir; from isnad import Isnad
+from tafsir import Tafsir; from verse import Verses; from isnad import Isnad
 KERNE=int(os.environ.get('THREADS') or min(8,os.cpu_count() or 4)); S=S1=Suche(kerne=KERNE); ZWEI=None
 if C.SECOND:
     if not os.path.exists(C.Place(C.SECOND).FLAT1): sys.exit(f'SECOND_DATA: no prepared library in {C.SECOND}. Run prepare.py for it first, see references/setup.md')
@@ -34,6 +34,7 @@ def teil(f,ar,rub,d,k,weg=()):
     if ZWEI and persisch(f): st=[*st,f]                                                                             # Persian works are found mainly by keywords
     R,t=S.suche(f,vektor(T),rub,d.get('epochen') or None,[int(x) for x in d.get('buecher') or []] or None,bool(d.get('koran',True)),d.get('bonus') if d.get('bonus') in BONUS else 'aus',bool(st),st,min(k+len(weg),60),wo(d))
     return [aufbereiten(r) for r in R if r['n'] not in weg][:k],t,T
+VS=Verses(TF.V)
 def suche(d):
     """Simple question: one result list. Question with several parts: one list per part, every passage only once."""
     if d.get('sammlungen') and not d.get('buecher'): d={**d,'buecher':sammelbuecher(d['sammlungen']),'koran':False}
@@ -42,13 +43,14 @@ def suche(d):
     for name in [str(x) for x in v.get('authors') or []][:2] if not d.get('buecher') and v.get('arabic') else []:      # a named scholar: his own books first
         gr=80 if ZWEI and not wo(d) else 40; b=buecherliste({'author':name,'bibliothek':wo(d)},gr)
         if 0<b['anzahl']<=gr: A,t,T=teil(str(v['arabic'])[:500],[str(v['arabic'])[:500]],wahl,{**d,'koran':False,'buecher':[x['book_id'] for x in b['buecher']]},max(6,k//2)); weg|={x['n'] for x in A}; z+=t; L.append({'eigen':name,'zahl':b['anzahl'],'treffer':A,'anfragen':T})
+    VK,VZ,nur=VS.keys(f); VT='تفسير '+' '.join(S.lies(TF.V[key][0])['text_search'] for key in VK) if VK and nur else None      # verses written in the question; VT = search text if nothing else is asked
     if not d.get('buecher') and not wahl and not d.get('epochen'):                                                    # a verse: the fixed tafsirs first
-        for key in TF.verses([x for x in v.get('verses') or [] if isinstance(x,dict)]) or [k for k in ((int(a),int(b)) for a,b in re.findall(r'(?<!\d)(\d{1,3}):(\d{1,3})(?!\d)',f)[:2]) if k in TF.V]:
-            t0=time.time(); A=[aufbereiten(S.lies(n)) for n in tafsire(key,vektor([str(v.get('arabic') or f)[:500]])[0],d) if n not in weg]; weg|={x['n'] for x in A}; z+=time.time()-t0
-            if A: r=S.lies(TF.V[key][0]); L.append({'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':A,'anfragen':[]})
+        for key in VK or TF.verses([x for x in v.get('verses') or [] if isinstance(x,dict)]):
+            t0=time.time(); A=[aufbereiten(S.lies(n)) for n in tafsire(key,vektor(['تفسير '+S.lies(TF.V[key][0])['text_search'][:500] if VT else str(v.get('arabic') or f)[:500]])[0],d) if n not in weg]; weg|={x['n'] for x in A}; z+=time.time()-t0
+            if A or VK: r=S.lies(TF.V[key][0]); L.append({'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':A,'anfragen':[],**({'verse_gesamt':VZ} if VZ>len(VK) else {})})
     P=[p for p in v.get('parts') or [] if isinstance(p,dict) and str(p.get('arabic','')).strip()][:4]
     if len(P)<2:
-        A,t,T=teil(f,[x for x in [v.get('arabic'),*(v.get('queries') or [])] if isinstance(x,str) and x.strip()][:4],wahl,d,k,weg); return {'teile':L+[{'frage':None,'andere':bool(L),'treffer':A,'anfragen':T}],'sekunden':round(z+t,2)}
+        A,t,T=teil(VT or f,[VT[:500]] if VT else [x for x in [v.get('arabic'),*(v.get('queries') or [])] if isinstance(x,str) and x.strip()][:4],wahl,d,k,weg); return {'teile':L+[{'frage':None,'andere':bool(L),'treffer':A,'anfragen':T}],'sekunden':round(z+t,2)}
     for p in P:
         g=[x for x in p.get('groups') or [] if x in G]; rub=wahl; A,t,T=teil(str(p['arabic'])[:500],[str(p['arabic'])[:500]],rub,d,max(4,k//2),weg); weg|={x['n'] for x in A}; z+=t; L.append({'frage':str(p.get('question',''))[:500],'gruppen':[] if selbst else g,'treffer':A,'anfragen':T})
     return {'teile':L,'sekunden':round(z,2)}

@@ -78,9 +78,13 @@ Plain text is still better for reading a whole book from beginning to end. For t
 
 **Install:** unpack the ZIP, open `skill/shamela-search` and double-click `start-windows.bat` or `start-mac.command` (Linux: `bash start-linux.sh`). It asks once and does the rest. To add the second library: `python3 start.py --openiti`.
 
+**Short on space?** `python3 start.py --demo` starts with the Quran and 59 well-known works, including five tafsirs: about 0.5 GB of library data plus 2.2 GB for the embedding model and the Python packages. The local **MCP server** is included, so your own assistant can use it. [How it works](docs/GUIDE.md#short-on-space-start-with-the-demo-library)
+
+The [online demo](https://huggingface.co/spaces/Maktabati/shamela-search) is only an example on a free server without a language model. The data and the program are open, so you can build your own page or app (non-commercial).
+
 **[Step-by-step guide](docs/GUIDE.md)**: install, search well, and connect a local or cloud AI assistant (web page, MCP, skill).
 
-Everything runs offline at home, without a cloud service. The web page comes in English, Arabic, Turkish and German.
+Everything runs offline at home, without a cloud service. The menu of the web page comes in English, Arabic, Turkish and German. The books are in Arabic and are not translated.
 
 ## Main decisions
 

@@ -30,7 +30,7 @@ The small version is enough for Arabic queries: in our test it found as much as 
 
 ## The easy way: one command
 
-`python3 start.py` in the folder `shamela-search` (or double-click `start-windows.bat`, `start-mac.command`, on Linux `bash start-linux.sh`) does all steps below: it shows the space needed, asks once, installs, downloads, prepares, starts and opens the page. Run it again after an interruption and for every later start. `--trial` uses a small selection of 59 well-known works, `--openiti` adds the second library (into the folder `openiti` inside the data folder), `--no-fast` saves 14.6 GB (with OpenITI another 9.7 GB), `--yes` does not ask (for assistants: only after the user has agreed to the download). It includes the chains of narrators.
+`python3 start.py` in the folder `shamela-search` (or double-click `start-windows.bat`, `start-mac.command`, on Linux `bash start-linux.sh`) does all steps below: it shows the space needed, asks once, installs, downloads, prepares, starts and opens the page. Run it again after an interruption and for every later start. `--demo` uses a small selection of 59 well-known works, `--openiti` adds the second library (into the folder `openiti` inside the data folder), `--no-fast` saves 14.6 GB (with OpenITI another 9.7 GB), `--yes` does not ask (for assistants: only after the user has agreed to the download). It includes the chains of narrators.
 
 It keeps the embedding model in `shamela-data/model`. If you start `server.py` or `check.py` by hand afterwards, set `HF_HUB_CACHE` to that folder and use the Python in `shamela-data/python`.
 

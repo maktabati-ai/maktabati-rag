@@ -78,9 +78,13 @@ Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. D
 
 **Einrichten:** ZIP entpacken, `skill/shamela-search` öffnen und `start-windows.bat` oder `start-mac.command` doppelklicken (Linux: `bash start-linux.sh`). Es fragt einmal nach und macht den Rest. Die zweite Bibliothek kommt mit `python3 start.py --openiti` dazu.
 
+**Wenig Platz?** `python3 start.py --demo` startet mit dem Koran und 59 bekannten Werken, darunter fünf Tafsire: etwa 0,5 GB Bibliotheksdaten, dazu 2,2 GB für das Suchmodell und die Python-Pakete. Der lokale **MCP-Server** ist dabei, dein eigener Assistent kann ihn benutzen. [So geht es](docs/ANLEITUNG.de.md#wenig-platz-mit-der-kleinen-demo-bibliothek-anfangen)
+
+Die [Online-Demo](https://huggingface.co/spaces/Maktabati/shamela-search) ist nur ein Beispiel auf einem kostenlosen Server ohne Sprachmodell. Daten und Programm sind offen, du kannst dir eine eigene Seite oder App bauen (nicht kommerziell).
+
 **[Schritt-für-Schritt-Anleitung](docs/ANLEITUNG.de.md)**: einrichten, gut suchen und einen lokalen oder Cloud-Assistenten verbinden (Browserseite, MCP, Skill).
 
-Alles läuft offline zu Hause, ohne Cloud-Dienst. Die Browserseite gibt es auf Deutsch, Englisch, Arabisch und Türkisch.
+Alles läuft offline zu Hause, ohne Cloud-Dienst. Das Menü der Browserseite gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Die Bücher sind arabisch und werden nicht übersetzt.
 
 ## Die wichtigsten Entscheidungen
 

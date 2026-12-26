@@ -76,6 +76,20 @@ Eine Grafikkarte ist nicht nötig. Ohne sie dauerte eine Suche auf unserem Rechn
 
 Gerechnet wurde die Datenbank auf zwei AMD Radeon AI PRO R9700 (je 32 GB) in 13,5 Stunden. Das muss niemand wiederholen.
 
+## Wenig Platz? Mit der kleinen Demo-Bibliothek anfangen
+
+Für den Anfang brauchst du keine 62 GB:
+
+```bash
+python3 start.py --demo
+```
+
+Das nimmt den vollständigen Koran und 59 bekannte Werke, darunter fünf Tafsire (at-Tabari, al-Baghawi, ar-Razi, al-Qurtubi, Ibn Kathir). Nötig sind etwa 0,5 GB für die Bibliotheksdaten, 2,2 GB für das Suchmodell und Platz für die Python-Pakete (bis etwa 6 GB). Alles ist kostenlos, es gibt kein Abo.
+
+**Der MCP-Server ist auch dabei.** Dein eigener Assistent kann in der Demo-Bibliothek suchen und einen Vers direkt in den fünf Tafsiren nachschlagen ([Weg 2](#weg-2-mcp-die-steckdose-für-werkzeuge)). Der MCP-Server läuft auf deinem Rechner. Einen MCP-Dienst im Internet gibt es nicht.
+
+**Die [Online-Demo](https://huggingface.co/spaces/Maktabati/shamela-search) ist nur ein Beispiel.** Sie läuft auf einem kostenlosen Server mit wenig Rechenleistung und ohne Sprachmodell. Daten und Programm sind offen: Du kannst dir eine eigene Seite oder App darauf bauen ([Weg 5](#weg-5-eigenes-programm)), nicht kommerziell.
+
 ## Schritt 1: Mit einem Befehl einrichten und starten
 
 Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10, etwa 62 GB freien Platz und Zeit für den Download.
@@ -92,14 +106,14 @@ Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10, etwa 62
 
 Das Programm zeigt, wie viel Platz es braucht, und fragt einmal nach. Danach installiert es alles, **auch das Suchmodell**, lädt die Bibliothek, bereitet sie vor und öffnet die Suchseite. Bricht der Download ab, einfach noch einmal starten, dann geht es weiter. Beim nächsten Mal öffnet derselbe Klick die Bibliothek ohne neuen Download.
 
-- **Nur ausprobieren?** `python3 start.py --trial` nimmt den Koran und 59 bekannte Werke (0,5 GB Bibliotheksdaten).
+- **Nur ausprobieren?** `python3 start.py --demo` nimmt den Koran und 59 bekannte Werke (0,5 GB Bibliotheksdaten).
 - **Auch die zweite Bibliothek?** `python3 start.py --openiti` holt OpenITI mit 9.507 Werken dazu (etwa 29 GB Download, 37 GB auf der Platte). Das ist nur einmal nötig, spätere Starts finden sie von selbst.
 - **Weniger Platz?** `python3 start.py --no-fast` spart 14,6 GB (mit OpenITI weitere 9,7 GB), dafür dauert die Suche in der ganzen Bibliothek länger.
 - **Andere Festplatte?** Vorher die Variable `SHAMELA_DATA` auf einen Ordner dort setzen.
 
 Alles liegt in einem Ordner (`shamela-data` in deinem Benutzerordner). Zum Entfernen diesen Ordner löschen. Jeden Schritt von Hand beschreibt [setup.md](../skill/shamela-search/references/setup.md) (Englisch).
 
-*Bisher getestet: das Startprogramm mit der kleinen Probe auf einem Linux-Rechner, auf dem die Programmpakete schon vorhanden waren. Eine ganz frische Installation, Windows und Mac sind noch nicht ausprobiert. Wenn etwas nicht klappt, sag uns bitte Bescheid.*
+*Bisher getestet: das Startprogramm mit der Demo-Bibliothek auf einem Linux-Rechner, auf dem die Programmpakete schon vorhanden waren. Eine ganz frische Installation, Windows und Mac sind noch nicht ausprobiert. Wenn etwas nicht klappt, sag uns bitte Bescheid.*
 
 ## Schritt 2: Mit deinem KI-Assistenten verbinden
 
@@ -115,7 +129,7 @@ Such dir **einen** Weg aus. Das Suchprogramm aus Schritt 1 muss dabei auf demsel
 
 ### Weg 1: Nur die Browserseite
 
-http://127.0.0.1:8600 öffnen, fragen, lesen. Die Seite gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen unter „Einzelne Werke auswählen“ nur in bestimmten Büchern suchen oder eigene Sammlungen anlegen (siehe unten). Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
+http://127.0.0.1:8600 öffnen, fragen, lesen. Das Menü gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Die Bücher bleiben arabisch, sie werden nicht übersetzt. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen unter „Einzelne Werke auswählen“ nur in bestimmten Büchern suchen oder eigene Sammlungen anlegen (siehe unten). Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
 
 Ohne Sprachmodell geht das auch, dann am besten auf Arabisch fragen. Mit einem lokalen Sprachmodell (Einstellung `LLM_URL`, siehe [setup.md](../skill/shamela-search/references/setup.md)) versteht die Seite Fragen in anderen Sprachen besser und kann eine Antwort mit Fundstellen schreiben. Rückfragen kann sie noch nicht, dafür Weg 2 oder 3 nehmen.
 
