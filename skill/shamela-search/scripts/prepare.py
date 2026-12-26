@@ -9,6 +9,7 @@ import numpy as np, pyarrow.parquet as pq
 from concurrent.futures import ProcessPoolExecutor
 from textnorm import stichwort
 import config as C
+from words import say
 TOTAL=11773526
 def words(n):
     q=n=='quran'; t=pq.read_table(C.text_file(n),columns=['text_search']+([] if q else ['book_id'])); return n,[stichwort(x) for x in t['text_search'].to_pylist()],['quran']*len(t) if q else [f'b{x}' for x in t['book_id'].to_pylist()]
@@ -29,7 +30,7 @@ def keywords(F,N,threads):
         for a in range(0,len(F),2*threads):                       # small groups keep memory low
             for n,x,b in e.map(words,[d['datei'] for d in F[a:a+2*threads]]):
                 c.execute('begin'); c.executemany('insert into t(rowid,x,b) values(?,?,?)',zip(range(n0,n0+len(x)),x,b)); c.execute('commit'); n0+=len(x)
-            print(f'keywords {n0:,} of {N:,} ({time.time()-t0:.0f} s)',flush=True)
+            print(say('keyword index: {a} of {n}',a=f'{n0:,}',n=f'{N:,}')+f' ({time.time()-t0:.0f} s)',flush=True)
     assert n0==N; c.execute("insert into t(t) values('optimize')"); c.close(); os.replace(tmp,C.KEYWORDS); print('built:',C.KEYWORDS,flush=True)
 def hnsw(N,threads):
     if os.path.exists(C.HNSW): return print('exists:',C.HNSW)
@@ -49,6 +50,6 @@ if __name__=='__main__':
     if a.large: flat(F,s,2048,C.FLAT2)
     keywords(F,s,min(a.threads,24))
     if a.hnsw: hnsw(s,a.threads)
-    print('tafsirs: finding the place of every verse ...',flush=True)
+    print(say('finding the tafsir of every verse ...'),flush=True)
     from kern import Suche; from tafsir import Tafsir; Tafsir(Suche(min(a.threads,8))).load()
-    print(f'READY: {s:,} entries.')
+    print(say('{n} entries are ready.',n=f'{s:,}'))

@@ -1,12 +1,12 @@
 """Checks the installed Windows program: demo library, search, then a small choice from both libraries through the page for choosing books.
     python check.py <folder of the installed program>"""
-import json,os,re,subprocess,sys,time,urllib.request as u
+import json,os,re,signal,subprocess,sys,time,urllib.request as u
 A=os.path.abspath(sys.argv[1]); START=[os.path.join(A,'python','python.exe'),os.path.join(A,'app','start.py')] if os.name=='nt' else [sys.executable,os.path.join(A,'start.py')]
 env=dict(os.environ,PYTHONUTF8='1',PYTHONUNBUFFERED='1',MAKTABATI_APP='1',PYTHONNOUSERSITE='1'); env.setdefault('SHAMELA_PYTHON',START[0]); PORT=env.get('PORT','8600')
 def post(url,d): return json.load(u.urlopen(u.Request(url,json.dumps(d).encode(),{'Content-Type':'application/json'}),timeout=120))
 def api(w,d): return post(f'http://127.0.0.1:{PORT}/api/{w}',d)
 def run(name,args,minutes,chosen=None):
-    log=open(name+'.log','w+',encoding='utf-8'); t=time.time(); p=subprocess.Popen(START+args,env=env,stdout=log,stderr=subprocess.STDOUT); sent=not chosen
+    log=open(name+'.log','w+',encoding='utf-8'); t=time.time(); p=subprocess.Popen(START+args,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=os.name!='nt'); sent=not chosen
     text=lambda:open(name+'.log',encoding='utf-8',errors='replace').read()
     try:
         while True:
@@ -21,7 +21,7 @@ def run(name,args,minutes,chosen=None):
         yield s
     finally:
         if os.name=='nt': subprocess.run(['taskkill','/F','/T','/PID',str(p.pid)],capture_output=True)
-        else: p.terminate()
+        else: os.killpg(p.pid,signal.SIGTERM)
         p.wait(); log.close(); time.sleep(3)
 def hits(q,**x):
     t0=time.time(); T=api('suche',dict(frage=q,klug=False,**x))['teile']; n=sum(len(t['treffer']) for t in T); print(f'  {len(q)} characters: {n} passages in {time.time()-t0:.1f} s',flush=True); assert n,q; return T

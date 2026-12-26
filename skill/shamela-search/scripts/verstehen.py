@@ -1,5 +1,5 @@
 """Only for the web page: a language model (OpenAI-compatible interface, e.g. llama.cpp) turns the question into Arabic search queries. It does NOT answer it."""
-import json,os,urllib.request
+import json,os,threading,urllib.request
 from gruppen import G
 URL=os.environ.get('LLM_URL','http://127.0.0.1:8090/v1'); MODELL=os.environ.get('LLM_MODEL','local')
 ANWEISUNG="""You prepare searches in a library of 8,587 classical and modern Arabic Islamic books. You do NOT answer the question, give no ruling and quote nothing from memory.
@@ -26,6 +26,17 @@ def da():
     try:
         with urllib.request.urlopen(urllib.request.Request(URL+'/models',headers={'Authorization':'Bearer '+os.environ['LLM_KEY']} if os.environ.get('LLM_KEY') else {}),timeout=1.5): return True
     except Exception: return False
+KNOWN=[None,threading.Lock()]
+def da_schnell():
+    """The last known answer at once, a new check runs in the background: on Windows an unused address answers only after 1.5 seconds, and the page would stay empty so long."""
+    def neu():
+        if KNOWN[1].acquire(blocking=False):
+            try: KNOWN[0]=da()
+            finally: KNOWN[1].release()
+    if KNOWN[0]: KNOWN[0]=da()                             # a running model answers in no time
+    elif KNOWN[0] is None: neu()
+    else: threading.Thread(target=neu,daemon=True).start()
+    return bool(KNOWN[0])
 def verstehe(frage,frist=60):
     d={'model':MODELL,'temperature':0,'max_tokens':3000,'messages':[{'role':'system','content':ANWEISUNG},{'role':'user','content':frage}],'response_format':{'type':'json_schema','json_schema':{'name':'search','strict':True,'schema':SCHEMA}}}; k={'Content-Type':'application/json'}
     if os.environ.get('LLM_KEY'): k['Authorization']='Bearer '+os.environ['LLM_KEY']

@@ -2,6 +2,7 @@
 python package.py shamela classical FOLDER      Finished files are kept, so it can be started again after an interruption."""
 import json,os,shutil,sqlite3,sys
 from concurrent.futures import ThreadPoolExecutor
+from words import say
 HERE=os.path.dirname(os.path.abspath(__file__)); DATASET={'shamela':'Maktabati/shamela-v2','openiti':'Maktabati/openiti-v2'}; QURAN=6236; VEC='vectors_1024_int8'
 upto=lambda y:lambda b:bool(b['death_year']) and b['death_year']<=y
 PACKAGES={'classical':upto(1300),'early':upto(600),'hadith':lambda b:b['category_id'] in (3,6,7),'quran':lambda b:False}      # authors who died up to 1300 or 600 AH; tafsir, hadith collections and commentaries; only the Quran (when only the other library is wanted)
@@ -58,7 +59,7 @@ def build(lib,name,out,old=None):
             for x,y in zip((t,v),o): pq.write_table(x,y+'.tmp',compression='zstd',row_group_size=10000); os.replace(y+'.tmp',y)
             for x in p: os.remove(x)
         done[0]+=1
-        if done[0]%10==0 or done[0]==len(want): print(f'     {done[0]} of {len(want)} files',flush=True)
+        if done[0]%10==0 or done[0]==len(want): print('     '+say('{a} of {n} files',a=done[0],n=len(want)),flush=True)
     with ThreadPoolExecutor(4) as e: list(e.map(one,want))
     s=np.array([b['start'] for b in L]); N=[]; n=QURAN
     for b in L: m=b['ende']-b['start']; N.append(dict(b,start=n,ende=n+m)); n+=m
@@ -67,5 +68,5 @@ def build(lib,name,out,old=None):
         i=int(np.searchsorted(s,k,side='right'))-1; return N[i]['start']+k-L[i]['start'] if i>=0 and k<L[i]['ende'] else None
     R=[(number(k),i) for i,k in d.execute('SELECT rowid,n FROM chain')]; d.executemany('UPDATE chain SET n=? WHERE rowid=?',[r for r in R if r[0] is not None]); d.executemany('DELETE FROM chain WHERE rowid=?',[(i,) for k,i in R if k is None])
     d.execute("UPDATE info SET v=? WHERE k='entries'",(n,)); d.commit(); d.execute('VACUUM'); d.close(); os.replace(x+'.tmp',x)
-    json.dump(N,open(os.path.join(out,'books.json.tmp'),'w',encoding='utf-8'),ensure_ascii=False); os.replace(os.path.join(out,'books.json.tmp'),os.path.join(out,'books.json')); shutil.rmtree(tmp); print(f'     {len(L):,} books, {n:,} entries',flush=True)
+    json.dump(N,open(os.path.join(out,'books.json.tmp'),'w',encoding='utf-8'),ensure_ascii=False); os.replace(os.path.join(out,'books.json.tmp'),os.path.join(out,'books.json')); shutil.rmtree(tmp); print('     '+say('{n} books',n=f'{len(L):,}'),flush=True)
 if __name__=='__main__': build(*sys.argv[1:4])
