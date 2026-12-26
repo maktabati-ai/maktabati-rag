@@ -26,7 +26,7 @@ W={
 'Starting the search program. The first start can take one or two minutes ...':('Das Suchprogramm startet. Beim ersten Mal kann es ein bis zwei Minuten dauern ...','Arama programı başlatılıyor. İlk açılış bir iki dakika sürebilir ...'),
 'The library is open:':('Die Bibliothek ist offen:','Kütüphane açık:'),
 'Keep this window open. Stop with Ctrl+C.':('Lass dieses Fenster offen. Beenden mit Strg+C.','Bu pencereyi açık bırakın. Kapatmak için Ctrl+C.'),
-'To connect an AI assistant, enter this in its MCP settings:':('Um einen KI-Assistenten zu verbinden, trage das in seine MCP-Einstellungen ein:','Bir yapay zekâ asistanı bağlamak için MCP ayarlarına şunu yazın:'),
+'You can also search with your own AI: click “Connect my AI” on the page.':('Du kannst auch mit deiner eigenen KI suchen: Klick auf der Seite auf „Mit meiner KI verbinden“.','Kendi yapay zekânızla da arayabilirsiniz: sayfada “Yapay zekâma bağla” düğmesine tıklayın.'),
 'Already running:':('Läuft bereits:','Zaten çalışıyor:'),
 'The search program is still running with the earlier books ({u}). Stop it there with Ctrl+C, then start again. Your choice is saved.':('Das Suchprogramm läuft noch mit den bisherigen Büchern ({u}). Beende es dort mit Strg+C und starte dann neu. Deine Auswahl ist gespeichert.','Arama programı hâlâ önceki kitaplarla çalışıyor ({u}). Orada Ctrl+C ile kapatıp yeniden başlatın. Seçiminiz kaydedildi.'),
 'Stopped.':('Beendet.','Kapatıldı.'),

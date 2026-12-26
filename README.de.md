@@ -82,6 +82,8 @@ Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. D
 
 **Unter Windows einrichten:** `Maktabati-Setup.exe` aus der [neuesten Version](https://github.com/maktabati-ai/maktabati-rag/releases/latest) laden und doppelklicken. Python ist schon enthalten. **Linux und Mac:** dort `shamela-search.zip` laden, entpacken und `bash start-linux.sh` starten oder `start-mac.command` doppelklicken. Es öffnet sich eine Seite, auf der du deine Bücher auswählst. Den Rest macht das Programm. Die zweite Bibliothek OpenITI steht auf derselben Seite.
 
+**Lieber mit deiner eigenen KI suchen?** Du brauchst unsere Oberfläche nicht. Das Programm lädt die Bücher, und mit dem Knopf „Mit meiner KI verbinden“ benutzt deine KI genau diese Bücher, zum Beispiel in LM Studio oder Claude Desktop. Kein zweiter Download. [So geht es](docs/ANLEITUNG.de.md#schritt-2-mit-deinem-ki-assistenten-verbinden)
+
 **Bücher per Klick auswählen.** Du brauchst nicht alles: Wähle aus Shamela, OpenITI oder beiden. Nimm das klassische Erbe bis 1300 n. H., die frühen Werke bis 600 n. H., nur Hadith und Tafsir, oder hake einzelne Bücher in der Liste an. Die Größe siehst du vor dem Start. [Mehr dazu](docs/ANLEITUNG.de.md#bücher-per-klick-auswählen)
 
 ![Die Auswahlseite: oben fertige Zusammenstellungen, darunter die Bücherliste](docs/choose-books.de.jpg)

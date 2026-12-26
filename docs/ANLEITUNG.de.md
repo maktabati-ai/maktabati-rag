@@ -150,7 +150,17 @@ Alles liegt in einem Ordner (`shamela-data` in deinem Benutzerordner). Zum Entfe
 
 ## Schritt 2: Mit deinem KI-Assistenten verbinden
 
-Such dir **einen** Weg aus. Das Suchprogramm aus Schritt 1 muss dabei auf demselben Rechner laufen. Wo unten `/PFAD/ZU` steht, gehört der volle Pfad zu deinem Ordner hin.
+**Du musst unsere Suchseite nicht benutzen, und du musst nichts zweimal herunterladen.** Das Programm aus Schritt 1 lädt die Bücher, die Seite im Browser ist zum Auswählen und Ausprobieren da. Suchen kannst du genauso mit deiner eigenen KI. Sie benutzt dieselben Bücher, die du im Programm ausgewählt hast, auch wenn du sie unter Windows mit `Maktabati-Setup.exe` geladen hast.
+
+**Am einfachsten geht es so:**
+
+1. Maktabati starten und das schwarze Fenster offen lassen.
+2. Auf der Seite auf **„Mit meiner KI verbinden“** klicken. Dort steht der fertige Text mit den richtigen Pfaden für deinen Rechner.
+3. Text kopieren, in die Einstellungen deines KI-Programms einfügen und das KI-Programm neu starten.
+
+Die Seite im Browser kannst du danach schließen, das schwarze Fenster nicht. Wählst du später andere Bücher aus, sucht die KI in diesen.
+
+Hier sind alle Wege im Einzelnen, such dir **einen** aus. Wo unten `/PFAD/ZU` steht, gehört der volle Pfad zu deinem Ordner hin. Mit der Windows-Installation nimm statt dessen den fertigen Text aus dem Programm.
 
 | Du hast … | Weg |
 |---|---|

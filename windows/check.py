@@ -26,10 +26,16 @@ def run(name,args,minutes,chosen=None):
         p.wait(); log.close(); time.sleep(3)
 def hits(q,**x):
     t0=time.time(); T=api('suche',dict(frage=q,klug=False,**x))['teile']; n=sum(len(t['treffer']) for t in T); print(f'  {len(q)} characters: {n} passages in {time.time()-t0:.1f} s',flush=True); assert n,q; return T
+def ai():
+    """Starts the connection for AI programs exactly as the page shows it, and searches once."""
+    v=json.loads(api('verbinden',{})['json'])['mcpServers']['shamela']; M=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{}},{'jsonrpc':'2.0','id':2,'method':'tools/list'},{'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'search_shamela','arguments':{'query':'فضل الصيام'}}}]
+    e={k:x for k,x in os.environ.items() if not k.startswith(('PYTHON','SHAMELA_','MAKTABATI_'))}; r=subprocess.run([v['command']]+v['args'],input='\n'.join(json.dumps(m,ensure_ascii=False) for m in M).encode()+b'\n',capture_output=True,env=dict(e,**v.get('env',{})),timeout=90)
+    L=[json.loads(x) for x in r.stdout.decode('utf-8').splitlines()]; assert len(L)==3 and len(L[1]['result']['tools'])==8,r.stderr[-500:]; x=L[2]['result']; assert not x.get('isError') and 'passage_id' in x['content'][0]['text'],x; print('  own AI: 8 tools, search works',flush=True)
 for s in run('demo',['--demo','--yes','--no-browser'],25):
     assert s['auswahl'] and s['lokal']=='app' and s['nachladen']; t0=time.time(); T=hits('Baqara 183'); assert time.time()-t0<15,'first verse search is slow'; assert any('2:183' in str(t.get('vers')) for t in T),'verse 2:183 missing'; hits('أدب المتعلم مع معلمه')
     for e in s['epochen']: hits('ما فضل الصيام',epochen=[e],koran=False)
     for g in s['gruppen']: hits('ما فضل الصيام',gruppen=[g['id']],koran=False)
+    ai()
     # the button "choose other books", then back without a change
     old=len(open('demo.log',encoding='utf-8').read()); assert api('nachladen',{})=={'ok':True}; t0=time.time(); back=False
     while True:
@@ -43,5 +49,5 @@ B={lib:json.load(open(os.path.join(os.path.dirname(START[1]),'scripts',f),encodi
 sys.path.insert(0,os.path.join(os.path.dirname(START[1]),'scripts')); import package
 C={lib:[b['book_id'] for b in package.books(lib)[:3]] for lib in ('shamela','openiti')}
 for s in run('choice',['--choose','--no-browser'],25,C):
-    assert s['buecher']==6 and not s['auswahl'],s['buecher']; assert [(x['lib'],x['art'],x['n']) for x in s['teile']]==[('shamela','own',3),('openiti','own',3)] and sum(x[3] for x in s['facetten'])==6; hits('ما حكم هذه المسألة')
+    assert s['buecher']==6 and not s['auswahl'],s['buecher']; assert [(x['lib'],x['art'],x['n']) for x in s['teile']]==[('shamela','own',3),('openiti','own',3)] and sum(x[3] for x in s['facetten'])==6; hits('ما حكم هذه المسألة'); ai()
 print('ALL CHECKS PASSED')

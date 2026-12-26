@@ -177,6 +177,11 @@ def nachladen(d):
     """Back to the page for choosing books: the search program ends with code 75, start.py takes over."""
     if not NACHLADEN: return {'fehler':'not available here'}
     threading.Timer(.6,lambda:os._exit(75)).start(); return {'ok':True}
+def verbinden(d):
+    """What an AI program needs to use the books on this computer: the finished settings with the right paths."""
+    if os.environ.get('SPACE_ID'): return {'fehler':'not available here'}
+    p=sys.executable; m=os.path.join(C.HERE,'mcp_server.py'); e={} if PORT==8600 else {'SHAMELA_URL':f'http://127.0.0.1:{PORT}'}; k=lambda o:' '.join(f'{o} {a}={b}' for a,b in e.items())+(' ' if e else '')
+    return {'json':json.dumps({'mcpServers':{'shamela':dict({'command':p,'args':[m]},**({'env':e} if e else {}))}},indent=2,ensure_ascii=False),'claude':f'claude mcp add shamela {k("-e")}-- "{p}" "{m}"','codex':f'codex mcp add shamela {k("--env")}-- "{p}" "{m}"'}
 def teile():
     """What is on this computer: per library the kind of selection and the number of books."""
     R=[]
@@ -189,7 +194,7 @@ def facetten():
     return [[*k,n] for k,n in Z.items()]
 PAKET=paket()      # only part of the library, see package.py
 def start(d): return {'paket':PAKET,'llm':verstehen.da_schnell(),'auswahl':len(S.B) if KLEIN else 0,'lokal':'' if os.environ.get('SPACE_ID') else 'app' if os.environ.get('MAKTABATI_APP') else 'zip','bibliotheken':list(ZWEI or []) if S1.B else [],'sammlungen':None if KLEIN else sammeln({})['sammlungen'],'isnad':IS.ok,'ordnen':any(b.get('category_source') not in (None,'openiti') for b in S.B),'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items() if any(r in S.rubriken for r in L)],'schulen':{k:r for k,r in SCHULE.items() if r in S.rubriken},'epochen':sorted({b['era'] for b in S.B}),'nachladen':NACHLADEN,'teile':teile(),'facetten':facetten(),'eintraege':S.N-(6236 if ZWEI else 0),'buecher':len(S.B)}
-WEGE={'/api/nachladen':nachladen,'/api/collections':sammeln,'/api/subjects':fachliste,'/api/subjects/sample':fachprobe,'/api/subjects/set':fachsetzen,'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
+WEGE={'/api/nachladen':nachladen,'/api/verbinden':verbinden,'/api/collections':sammeln,'/api/subjects':fachliste,'/api/subjects/sample':fachprobe,'/api/subjects/set':fachsetzen,'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass                       # questions are never written to a log
     def aus(s,c,b,t='application/json; charset=utf-8'):
@@ -204,7 +209,7 @@ class H(BaseHTTPRequestHandler):
     def do_POST(s):
         if s.ok() is not True: return
         if s.path not in WEGE or 'application/json' not in s.headers.get('Content-Type','') or int(s.headers.get('Content-Length',0))>100000: return s.aus(400,b'{}')
-        if s.path=='/api/nachladen' and s.client_address[0]!='127.0.0.1': return s.aus(403,b'{}')      # only from this computer
+        if s.path in ('/api/nachladen','/api/verbinden') and s.client_address[0]!='127.0.0.1': return s.aus(403,b'{}')      # only from this computer
         try: s.aus(200,json.dumps(WEGE[s.path](json.loads(s.rfile.read(int(s.headers['Content-Length'])))),ensure_ascii=False).encode())
         except Exception as e:
             if s.path!='/api/verstehen': traceback.print_exc()

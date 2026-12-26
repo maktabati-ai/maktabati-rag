@@ -1,6 +1,6 @@
 # Connect a chat program (MCP)
 
-The search program (`scripts/server.py`) must be running on the same computer. Replace the path with the full path of this folder. `mcp_server.py` needs only Python, no extra packages.
+The search program (`scripts/server.py`) must be running on the same computer. The easiest way: click “Connect my AI” on its web page, there is the finished text with the right paths (also for the Windows installation). By hand: replace the path with the full path of this folder. `mcp_server.py` needs only Python, no extra packages.
 
 Programs with a JSON configuration, for example LM Studio (`Install > Edit mcp.json`) or Claude Desktop (`claude_desktop_config.json`):
 ```json

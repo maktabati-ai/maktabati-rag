@@ -144,7 +144,17 @@ Everything is in one folder (`shamela-data` in your home folder). To remove it, 
 
 ## Step 2: Connect your AI assistant
 
-Choose **one** way. The search program from step 1 must be running on the same computer. Replace `/PATH/TO` with the full path of your folder.
+**You do not have to use our search page, and nothing has to be downloaded twice.** The program from step 1 downloads the books; the page in the browser is for choosing and trying them out. You can search just as well with your own AI. It uses the same books that you chose in the program, also if you downloaded them on Windows with `Maktabati-Setup.exe`.
+
+**The easiest way:**
+
+1. Start Maktabati and keep the black window open.
+2. Click **“Connect my AI”** on the page. It shows the finished text with the right paths for your computer.
+3. Copy the text, paste it into the settings of your AI program and restart that program.
+
+You can then close the page in the browser, but not the black window. If you choose other books later, the AI searches those.
+
+Here are all the ways in detail, choose **one**. Replace `/PATH/TO` with the full path of your folder. If you used the Windows installer, take the finished text from the program instead.
 
 | You have … | Way |
 |---|---|

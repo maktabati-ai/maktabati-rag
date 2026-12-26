@@ -125,7 +125,7 @@ print('\n4/4  '+say('Starting the search program. The first start can take one o
 try:
     while s.poll() is None and not running(): time.sleep(1)
     if s.poll() is None:
-        unused(); print(f"\n{say('The library is open:')}  {url}\n{say('Keep this window open. Stop with Ctrl+C.')}\n\n{say('To connect an AI assistant, enter this in its MCP settings:')}\n"+json.dumps({'mcpServers':{'shamela':{'command':sys.executable,'args':[os.path.join(SC,'mcp_server.py')]}}},indent=2),flush=True); a.no_browser or webbrowser.open(url)
+        unused(); print(f"\n{say('The library is open:')}  {url}\n{say('Keep this window open. Stop with Ctrl+C.')}\n\n{say('You can also search with your own AI: click “Connect my AI” on the page.')}",flush=True); a.no_browser or webbrowser.open(url)
     code=s.wait(); again=code==75
     if code==75 and os.name=='posix':                         # "choose other books" was clicked on the search page
         e=dict(os.environ,SHAMELA_DATA=os.environ['MAKTABATI_BASE'],MAKTABATI_BACK=json.dumps({'demo':True} if plan['demo'] else {lib:next((n for l,n,*_ in parts if l==lib),None) for lib in ('shamela','openiti')})); [e.pop(x,None) for x in ('SHAMELA_PLAN','SECOND_DATA')]
