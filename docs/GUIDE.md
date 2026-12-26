@@ -189,7 +189,7 @@ Through MCP your assistant receives eight tools and searches by itself. It gets 
 
 The model must be able to use tools. Set a large context length, because every search returns several thousand tokens of text.
 
-**Claude Desktop:** enter the same block in the file `claude_desktop_config.json` and restart the program. On a Mac it is in `~/Library/Application Support/Claude/`, on Windows in `%APPDATA%\Claude\`.
+**Claude Desktop:** Settings > Developer > Edit Config opens the right file (`claude_desktop_config.json`); its folder differs between versions. Enter the same block there, then quit the program completely and start it again.
 
 **Claude Code:**
 ```bash
@@ -202,6 +202,8 @@ codex mcp add shamela -- python3 /PATH/TO/maktabati-rag/skill/shamela-search/scr
 ```
 
 On Windows the program is often called `python` instead of `python3`. Write paths in JSON with double backslashes there: `C:\\folder\\…`.
+
+**Are the books on another computer in your home network?** Then this computer needs only the program, not the books. Start the search on the other computer so that it can be reached in your network (`HOST`, see [setup.md](../skill/shamela-search/references/setup.md)), and in the block add a comma after `args` and `"env": {"SHAMELA_URL": "http://ADDRESS:8600"}`. The search has no password, so open it only in your own network.
 
 **Check:** ask “Search Shamela for شروط العمل بالمصلحة المرسلة and give the references”. The assistant must visibly use the tool `search_shamela`. If it does not, it is answering from memory.
 
@@ -243,7 +245,7 @@ Your program sends the search to `http://127.0.0.1:8600/api/suche` and passes th
 
 The database itself stays on your computer in both cases. The search address has no password, so do not open it to the internet.
 
-**What we have tested so far:** the web page, and the connection: on Linux with our own test program and a local model, on Windows 11 with a test script that uses exactly the text from “Connect my AI”. LM Studio, Claude, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
+**What we have tested so far:** the web page, and the connection: on Linux with our own test program and a local model, on Windows 11 with a test script that uses exactly the text from “Connect my AI”. Claude Code connected with it on Windows and saw all eight tools; we have not asked it a question yet. LM Studio, Claude Desktop, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
 
 ## Step 3: Add the ready-made prompt
 

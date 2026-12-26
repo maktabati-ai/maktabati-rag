@@ -195,7 +195,7 @@ Ohne Sprachmodell geht das auch, dann am besten auf Arabisch fragen. Mit einem l
 
 Das Modell muss Werkzeuge benutzen können (tool use). Stell eine große Kontextlänge ein, denn jede Suche liefert mehrere Tausend Token Text.
 
-**Claude Desktop:** denselben Block in die Datei `claude_desktop_config.json` eintragen und das Programm neu starten. Sie liegt auf dem Mac in `~/Library/Application Support/Claude/`, unter Windows in `%APPDATA%\Claude\`.
+**Claude Desktop:** Einstellungen > Entwickler > Konfiguration bearbeiten öffnet die richtige Datei (`claude_desktop_config.json`), ihr Ordner ist je nach Fassung verschieden. Denselben Block dort eintragen und das Programm ganz beenden und neu starten.
 
 **Claude Code:**
 ```bash
@@ -208,6 +208,8 @@ codex mcp add shamela -- python3 /PFAD/ZU/maktabati-rag/skill/shamela-search/scr
 ```
 
 Unter Windows heißt das Programm oft `python` statt `python3`. Pfade in JSON dort mit doppeltem Schrägstrich schreiben: `C:\\Ordner\\…`.
+
+**Die Bücher liegen auf einem anderen Rechner im Heimnetz?** Dann brauchst du auf diesem Rechner nur das Programm, nicht die Bücher. Starte die Suche auf dem anderen Rechner so, dass sie im Heimnetz erreichbar ist (`HOST`, siehe [setup.md](../skill/shamela-search/references/setup.md)), und ergänze im Block nach `args` ein Komma und `"env": {"SHAMELA_URL": "http://ADRESSE:8600"}`. Die Suche hat kein Passwort, gib sie nur in deinem eigenen Netz frei.
 
 **Probe:** Frage „Suche in Shamela nach شروط العمل بالمصلحة المرسلة und nenne die Fundstellen“. Der Assistent muss dabei sichtbar das Werkzeug `search_shamela` benutzen. Tut er das nicht, antwortet er aus dem Gedächtnis.
 
@@ -247,7 +249,7 @@ Das Programm schickt die Suche an `http://127.0.0.1:8600/api/suche` und gibt die
 
 Die Datenbank selbst bleibt in beiden Fällen auf deinem Rechner. Die Adresse der Suche hat kein Passwort, stell sie deshalb nicht offen ins Internet.
 
-**Getestet haben wir bisher** die Browserseite und den Anschluss: unter Linux mit unserem eigenen Testprogramm und einem lokalen Modell, unter Windows 11 mit einem Testskript, das genau den Text aus „Mit meiner KI verbinden“ benutzt. LM Studio, Claude, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
+**Getestet haben wir bisher** die Browserseite und den Anschluss: unter Linux mit unserem eigenen Testprogramm und einem lokalen Modell, unter Windows 11 mit einem Testskript, das genau den Text aus „Mit meiner KI verbinden“ benutzt. Claude Code hat sich unter Windows damit verbunden und alle acht Werkzeuge erkannt, eine Frage haben wir dort noch nicht gestellt. LM Studio, Claude Desktop, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
 
 ## Schritt 3: Den fertigen Prompt eintragen
 
