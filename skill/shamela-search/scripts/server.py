@@ -16,7 +16,7 @@ M=modell(); SP=threading.Lock(); TF=Tafsir(S1); IS=Isnad(S1); TF2=None
 if ZWEI:
     from both import Chains; TF2=Tafsir(S.Z); IS=Chains(IS,Isnad(S.Z,os.path.join(S.Z.C.DATA,'extra','isnad.db')),S.O)
 threading.Thread(target=lambda:[t.load() for t in (TF,TF2) if t],daemon=True).start()
-def tafsire(key,v,d): return [n+S.O for n in TF2.look(key,v)] if wo(d)=='openiti' else TF.look(key,v)      # the same five works in both libraries: for a search in both, the editions of the first are used
+def tafsire(key,v,d): return [n+S.O for n in TF2.look(key,v)] if wo(d)=='openiti' or TF2 and not TF.load() and wo(d)!='shamela' else TF.look(key,v)      # the same five works in both libraries: for a search in both, the editions of the first are used
 arabisch=lambda x:sum('\u0600'<=c<='\u06ff' for c in x)>len(x)*.4 and not any(c in 'پچژگی' for c in x)
 persisch=lambda x:sum('\u0600'<=c<='\u06ff' for c in x)>len(x)*.4 and not arabisch(x)      # Persian or another language in Arabic script
 wo=lambda d:d.get('bibliothek') if ZWEI and not d.get('buecher') and d.get('bibliothek') in ZWEI else None
@@ -116,7 +116,7 @@ def fachsetzen(d):
     with FL: b=S.setze(int(d['book_id']),None if c is None else int(c))
     return {k:b[k] for k in ('book_id','category_id','category_source')} if b else {'fehler':'not allowed'}
 # ── own collections: named lists of books, kept in extra/my_collections.json (page /collections). Not in the small public selection, which strangers share ──
-KLEIN=os.path.exists(C.OWN) and S.N<1000000; SDAT=os.path.join(C.DATA,'extra','my_collections.json'); SL=threading.Lock(); NACH={b['book_id']:b for b in S.B}
+KLEIN=os.path.exists(C.OWN) and S.N<1000000 and not os.path.exists(os.path.join(C.DATA,'package.json')); SDAT=os.path.join(C.DATA,'extra','my_collections.json'); SL=threading.Lock(); NACH={b['book_id']:b for b in S.B}
 def sammlungen(): return json.load(open(SDAT,encoding='utf-8')) if not KLEIN and os.path.exists(SDAT) else []
 def sammelbuecher(I): return sorted({x for c in sammlungen() if c['id'] in I for x in c['books']}) or [-1]      # an empty collection finds nothing instead of everything
 def sammeln(d):
@@ -147,7 +147,11 @@ def tafsir(d):
     r=S.lies(TF.V[k][0]); return {'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':[aufbereiten(S.lies(n)) for n in tafsire(k,vektor([str(d.get('frage') or 'تفسير '+r['text_search'])[:500]])[0],d)]}
 def isnad(d): return IS.look(int(d['n'])) if IS.ok and 0<=int(d['n'])<S.N else {'ketten':[],'gleiche':[]}
 def person(d): return IS.person(d.get('id'),str(d.get('name') or '')[:200]) if IS.ok else {}
-def start(d): return {'llm':verstehen.da(),'auswahl':len(S.B) if os.path.exists(C.OWN) and S.N<1000000 else 0,'bibliotheken':list(ZWEI or []),'sammlungen':None if KLEIN else sammeln({})['sammlungen'],'isnad':IS.ok,'ordnen':any(b.get('category_source') not in (None,'openiti') for b in S.B),'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N-(6236 if ZWEI else 0),'buecher':len(S.B)}
+def paket():
+    p=[json.load(open(f))['id'].split('-')[0] if os.path.exists(f:=os.path.join(x,'package.json')) else '' for x in (C.DATA,C.SECOND) if x]; q=[x for x in p if x!='quran']
+    return (q[0] if len(set(q))==1 and q[0] else 'own') if any(p) else None
+PAKET=paket()      # only part of the library, see package.py
+def start(d): return {'paket':PAKET,'llm':verstehen.da(),'auswahl':len(S.B) if KLEIN else 0,'bibliotheken':list(ZWEI or []) if S1.B else [],'sammlungen':None if KLEIN else sammeln({})['sammlungen'],'isnad':IS.ok,'ordnen':any(b.get('category_source') not in (None,'openiti') for b in S.B),'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N-(6236 if ZWEI else 0),'buecher':len(S.B)}
 WEGE={'/api/collections':sammeln,'/api/subjects':fachliste,'/api/subjects/sample':fachprobe,'/api/subjects/set':fachsetzen,'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass                       # questions are never written to a log

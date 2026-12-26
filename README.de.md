@@ -80,7 +80,11 @@ Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. D
 
 ## Loslegen
 
-**Einrichten:** ZIP entpacken, `skill/shamela-search` öffnen und `start-windows.bat` oder `start-mac.command` doppelklicken (Linux: `bash start-linux.sh`). Es fragt einmal nach und macht den Rest. Die zweite Bibliothek kommt mit `python3 start.py --openiti` dazu.
+**Einrichten:** `shamela-search.zip` aus der [neuesten Version](https://github.com/maktabati-ai/maktabati-rag/releases/latest) laden, entpacken und `start-windows.bat` oder `start-mac.command` doppelklicken (Linux: `bash start-linux.sh`). Es öffnet sich eine Seite, auf der du deine Bücher auswählst. Den Rest macht das Programm. Die zweite Bibliothek OpenITI steht auf derselben Seite.
+
+**Bücher per Klick auswählen.** Du brauchst nicht alles: Wähle aus Shamela, OpenITI oder beiden. Nimm das klassische Erbe bis 1300 n. H., die frühen Werke bis 600 n. H., nur Hadith und Tafsir, oder hake einzelne Bücher in der Liste an. Die Größe siehst du vor dem Start. [Mehr dazu](docs/ANLEITUNG.de.md#bücher-per-klick-auswählen)
+
+![Die Auswahlseite: oben fertige Zusammenstellungen, darunter die Bücherliste](docs/choose-books.de.jpg)
 
 **Wenig Platz?** `python3 start.py --demo` startet mit dem Koran und 59 bekannten Werken, darunter fünf Tafsire: etwa 0,5 GB Bibliotheksdaten, dazu 2,2 GB für das Suchmodell und die Python-Pakete. Der lokale **MCP-Server** ist dabei, dein eigener Assistent kann ihn benutzen. [So geht es](docs/ANLEITUNG.de.md#wenig-platz-mit-der-kleinen-demo-bibliothek-anfangen)
 

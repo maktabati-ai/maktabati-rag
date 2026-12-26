@@ -80,7 +80,11 @@ Plain text is still better for reading a whole book from beginning to end. For t
 
 ## Get started
 
-**Install:** unpack the ZIP, open `skill/shamela-search` and double-click `start-windows.bat` or `start-mac.command` (Linux: `bash start-linux.sh`). It asks once and does the rest. To add the second library: `python3 start.py --openiti`.
+**Install:** download `shamela-search.zip` from the [latest release](https://github.com/maktabati-ai/maktabati-rag/releases/latest), unpack it and double-click `start-windows.bat` or `start-mac.command` (Linux: `bash start-linux.sh`). A page opens where you choose your books. The program does the rest. The second library, OpenITI, is on the same page.
+
+**Choose your books by clicking.** You do not need everything: choose from Shamela, OpenITI or both. Take the classical heritage up to 1300 AH, the early works up to 600 AH, only hadith and tafsir, or tick single books in the list. The size is shown before you start. [More about it](docs/GUIDE.md#choose-your-books-by-clicking)
+
+![The page for choosing books: ready-made collections on top, the list of books below](docs/choose-books.jpg)
 
 **Short on space?** `python3 start.py --demo` starts with the Quran and 59 well-known works, including five tafsirs: about 0.5 GB of library data plus 2.2 GB for the embedding model and the Python packages. The local **MCP server** is included, so your own assistant can use it. [How it works](docs/GUIDE.md#short-on-space-start-with-the-demo-library)
 

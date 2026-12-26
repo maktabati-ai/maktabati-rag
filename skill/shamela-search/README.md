@@ -6,7 +6,7 @@ The assistant reads `SKILL.md` and helps with installing, searching and answerin
 
 **Required: the embedding model [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) (2.2 GB, separate download).** With any other embedding model the results are meaningless.
 
-**Start:** double-click `start-windows.bat` or `start-mac.command`, on Linux run `bash start-linux.sh`. It asks once, installs everything and opens the search page. `python3 start.py --openiti` adds the second library.
+**Start:** double-click `start-windows.bat` or `start-mac.command`, on Linux run `bash start-linux.sh`. A page opens where you choose the books: the whole library, a period, a subject or single books. Then it installs everything and opens the search page. `python3 start.py --openiti` adds the second library.
 
 - `SKILL.md`: instructions for the assistant
 - `references/`: setup, connecting chat programs, answer rules, honest limits

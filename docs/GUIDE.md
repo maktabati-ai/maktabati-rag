@@ -74,6 +74,33 @@ The program also builds a search file on your computer, so plan about 42 GB for 
 >
 > **The library itself does not translate.** It is a search in the sources and shows the original texts in the original language, mostly Arabic, some Persian. Only the language model translates and explains, and only the passages found. It is not meant for translating whole books. A language model can make mistakes, so always compare with the original.
 
+## Choose your books by clicking
+
+You do not need the whole library. At the first start a page opens in your browser. It is reachable only from your own computer, and nothing is downloaded before you press the button.
+
+![The page for choosing books](choose-books.jpg)
+
+1. **Switch between the two libraries at the top** and choose from Shamela, from OpenITI or from both. Many works are in both libraries.
+2. **Take a ready-made collection:**
+
+| Collection | Shamela: books | Download | Disk | OpenITI: works | Download | Disk |
+|---|---|---|---|---|---|---|
+| Whole library | 8,587 | 44 GB | 62 GB | 9,507 | 31 GB | 45 GB |
+| Classical heritage, authors up to 1300 AH | 4,554 | 22 GB | 29 GB | 6,661 | 14 GB | 27 GB |
+| Early works, authors up to 600 AH | 2,306 | 17 GB | 16 GB | 3,272 | 6 GB | 15 GB |
+| Hadith and tafsir of all periods | 1,779 | 9 GB | 20 GB | 2,155 | 16 GB | 16 GB |
+
+3. **Or put together your own:** narrow the list to a period or subject, search for a title or author in Arabic (in OpenITI also in Latin letters), and tick single books or all books in the list.
+4. **Books without a year of death** have a list of their own (2,428 books in Shamela, 1,008 works in OpenITI, many by authors of today). They are not part of the collections up to 600 and up to 1300.
+
+The figures are for one library alone and include the embedding model; the space also includes the program. With both libraries these come only once. In OpenITI some subjects were guessed by a language model (marked *) and 812 works have none. The program packages are downloaded in addition. The Quran is always included.
+
+**Only the books you choose are searched, all with their full text.** If you do not find something, it may be in a book that you left out.
+
+**Why is the download sometimes larger than the books you chose?** One data file holds several books. In Shamela the files are sorted by subject, in OpenITI by year of death. The program loads every file that contains at least one of your books, keeps these books and deletes the rest at once. Files without any of your books are not downloaded.
+
+**Changed your mind?** `python3 start.py --choose` opens the page again with your last choice. Files whose books stay the same are not downloaded again. The new choice gets its own folder; the program does not delete the old one (for example `own-…`, `classical` or `openiti-own-…` in `shamela-data`), you can delete it yourself. Without a browser: `python3 start.py --package classical` (or `early`, `hadith`, `all`); with `--openiti` you get the same part of OpenITI too.
+
 ## Short on space? Start with the demo library
 
 You do not need the full 62 GB to begin:
@@ -90,10 +117,10 @@ This uses the complete Quran and 59 well-known works, including five tafsirs (al
 
 ## Step 1: Install and start with one command
 
-You need [Python](https://www.python.org/downloads/) 3.10 or newer, about 62 GB of free space and time for the download.
+You need [Python](https://www.python.org/downloads/) 3.10 or newer, up to 62 GB of free space (less if you choose only some of the books) and time for the download.
 
-1. On the [GitHub page](https://github.com/maktabati-ai/maktabati-rag) choose **Code > Download ZIP** and unpack it.
-2. Open the folder `skill/shamela-search`.
+1. Download `shamela-search.zip` from the [latest release](https://github.com/maktabati-ai/maktabati-rag/releases/latest) and unpack it.
+2. Open the folder `shamela-search`. (If you downloaded the whole repository, it is `skill/shamela-search`.)
 3. Start it:
 
 | System | How |
@@ -102,10 +129,10 @@ You need [Python](https://www.python.org/downloads/) 3.10 or newer, about 62 GB 
 | Mac | double-click `start-mac.command` |
 | Linux | `bash start-linux.sh` |
 
-The program shows how much space it needs and asks once. Then it installs everything, **including the embedding model**, downloads the library, prepares it and opens the search page. If the download stops, start it again and it continues. Next time the same click opens the library, without a new download.
+A page opens where you [choose your books](#choose-your-books-by-clicking) and see how much space they need. Then it installs everything, **including the embedding model**, downloads the library, prepares it and opens the search page. If the download stops, start it again and it continues. Next time the same click opens the library, without a new download.
 
 - **Just want to try it?** `python3 start.py --demo` uses the Quran and 59 well-known works (0.5 GB of library data).
-- **The second library too?** `python3 start.py --openiti` adds OpenITI with 9,507 works (about 29 GB to download, 37 GB on the disk). You only need this once. Later starts find it by themselves.
+- **The second library too?** Tick it on the page for choosing books, or use `python3 start.py --openiti`, which adds all of OpenITI with 9,507 works (about 29 GB to download, 37 GB on the disk). You only need this once. Later starts find it by themselves.
 - **Less space?** `python3 start.py --no-fast` saves 14.6 GB (with OpenITI another 9.7 GB), but searching the whole library takes longer.
 - **Another drive?** Set the variable `SHAMELA_DATA` to a folder there first.
 

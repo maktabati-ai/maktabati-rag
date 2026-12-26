@@ -51,7 +51,11 @@ def pruefen(a):
     return '\n'.join(f"{'CONFIRMED' if x['woertlich'] else 'NOT IN THIS PASSAGE - do not use as a quotation'} [passage_id {x['n']}]: {x['zitat'][:120]}" for x in post('zitate',{'zitate':[{'n':q['passage_id'],'zitat':q['quote']} for q in a['quotes'][:30]]})['zitate'])
 def antwort(m):
     w,p=m.get('method'),m.get('params') or {}
-    if w=='initialize': return {'protocolVersion':p.get('protocolVersion','2025-06-18'),'capabilities':{'tools':{},'prompts':{}},'serverInfo':{'name':'maktabati-shamela','version':'0.1'},'instructions':REGELN}
+    if w=='initialize':
+        try: k=json.load(urllib.request.urlopen(urllib.request.Request(URL+'/api/start',b'{}',{'Content-Type':'application/json'}),timeout=3))
+        except Exception: k={}
+        t={'classical':'authors who died up to 1300 AH','early':'authors who died up to 600 AH','hadith':'hadith collections, hadith commentaries and tafsir','own':'a choice made by the user'}.get(k.get('paket')); teil=f"\n\nIMPORTANT: only part of the library is installed here ({t}; {k['buecher']} books and the Quran). If something is not found, say that it may stand in works that are not installed." if t else ''
+        return {'protocolVersion':p.get('protocolVersion','2025-06-18'),'capabilities':{'tools':{},'prompts':{}},'serverInfo':{'name':'maktabati-shamela','version':'2.0.0'},'instructions':REGELN+teil}
     if w=='ping': return {}
     if w=='tools/list': return {'tools':TOOLS}
     if w=='prompts/list': return {'prompts':[{'name':'answer_from_sources','description':'Rules for answering from Shamela with references'}]}
