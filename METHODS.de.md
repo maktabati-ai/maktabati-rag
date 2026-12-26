@@ -145,6 +145,8 @@ Test A war nicht ganz fair: Glimmer hatte diese Fragen selbst geschrieben und du
 
 Welches dieser Modelle man nimmt, war für das Finden von Stellen also wenig wichtig, der richtige Suchort dagegen sehr. Türkisch braucht die Übersetzung. Kleinere Modelle haben wir nicht getestet, und wie gut die Modelle Antworten schreiben, haben wir nicht gemessen.
 
+**Gilt das auch für OpenITI?** Den Gewinn durch Eingrenzen haben wir an den arabischen Werken in OpenITI selbst gemessen, er ist fast gleich groß wie bei Shamela. Die Recherchefragen und den Vergleich der Sprachmodelle haben wir nur mit Shamela gemacht. Wir erwarten bei den arabischen Werken in OpenITI dasselbe Bild, weil die Suche gleich arbeitet, haben es aber nicht nachgemessen. Für die persischen Werke gilt das nicht: Sie werden schlechter gefunden, und das Eingrenzen haben wir dort nicht getestet.
+
 **Alle drei Modelle raten das Fachgebiet schlecht.** Die richtige Gebietsgruppe war in Test A nur bei 68 bis 78 % unter ihrer Auswahl. Nur in den gewählten Gruppen zu suchen machte die Treffer bei jedem Modell und in jeder Sprache schlechter (zum Beispiel Glimmer, Deutsch: 37 statt 44 %). Filter sollten von dir kommen, nicht geraten werden.
 
 **Ein zweiter Bewerter für die Recherchefragen.** Gemma 4 12B hat dieselben 1.814 Stellen benotet. Bei „beantwortet oder nicht“ stimmte es in 84 % mit Glimmer überein. Es war großzügiger: irgendein Buch 98 % (Glimmer 92 %) in der ganzen Bibliothek, aus der gefragten Quelle 54 % (53 %) in der ganzen Bibliothek und 98 % (93 %) eingegrenzt. Die Höhe der Zahlen hängt also vom Bewerter ab, der Gewinn durch Eingrenzen nicht.

@@ -145,6 +145,8 @@ Test A was not quite fair: Glimmer had written these questions and was allowed t
 
 So the choice among these models mattered little for finding passages, choosing the right place mattered a lot. Turkish needs the translation. We did not test smaller models, and we did not measure how well the models write answers.
 
+**Does this also apply to OpenITI?** We measured the gain from narrowing on the Arabic works in OpenITI itself, and it is almost as large as in Shamela. The research questions and the comparison of language models were done with Shamela only. We expect the same picture for the Arabic works in OpenITI, because the search works the same way, but we have not measured it. This does not apply to the Persian works: they are found less reliably, and we have not tested narrowing there.
+
 **All three models are poor at guessing the subject.** The right subject group was among their choices in 68 to 78 % of test A. Searching only in the groups they chose made results worse for every model and language (for example Glimmer, German: 37 instead of 44 %). Filters should come from you, not from a guess.
 
 **A second judge for the research questions.** Gemma 4 12B graded the same 1,814 passages. It agreed with Glimmer on "answers or not" in 84 %. It was more generous: any book 98 % (Glimmer 92 %) in the whole library, from the source asked for 54 % (53 %) in the whole library and 98 % (93 %) narrowed. The size of the numbers depends on the judge. The gain from narrowing does not.
