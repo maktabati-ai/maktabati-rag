@@ -52,7 +52,7 @@ if not a.inside:
         import chooser; own=lambda lib,n:n if n in (None,'all') else [b['book_id'] for b in package.choose(lib,n,folder(lib,n))]
         old={lib:last.get(lib) for lib in ('shamela','openiti')} if last and not last.get('demo') else {}
         there=sum({'shamela':54,'openiti':37}[lib] if n=='all' else package.gb(package.choose(lib,n,folder(lib,n))) for lib,n in old.items() if n and has(folder(lib,n),'downloaded.ok'))      # already on the disk
-        try: k=chooser.choose(free+there,{lib:own(lib,n) for lib,n in old.items() if n!='quran'} or None,back=bool(back),model=model,program=program(),demo=bool(last and last.get('demo')))
+        try: k=chooser.choose(free+there,{lib:own(lib,n) for lib,n in old.items() if n!='quran'} or None,back=bool(back),model=model,program=program(),demo=bool((json.loads(back) if back else last or {}).get('demo')),have=[x for x,ok in [('demo',has(BASE,'trial','downloaded.ok'))]+[(lib,n and has(folder(lib,n),'downloaded.ok')) for lib,n in old.items()] if ok])
         except KeyboardInterrupt: k={}
         if not k: sys.exit('\n'+say('Nothing was changed.'))
         clicked=True; plan=json.loads(back) if k.get('back') else {'demo':True} if k.get('demo') else {}
@@ -77,7 +77,7 @@ if not a.inside:
         if free<need: sys.exit(say('Not enough free space. Choose another folder with SHAMELA_DATA, or fewer books with --choose.'))
         if not a.yes and not clicked and input(say('Download and install now? [y/N] ')).strip().lower() not in ('y','yes','j','ja','evet','e'): sys.exit(say('Nothing was changed.'))
     os.makedirs(BASE,exist_ok=True)
-    if not a.trial: json.dump(plan,open(saved,'w'))
+    if not a.trial and not (clicked and k.get('back')): json.dump(plan,open(saved,'w'))
     if not os.environ.get('SHAMELA_PYTHON') and not os.path.exists(mark):
         print('\n1/4  '+say('Installing program packages. This takes about 5 to 10 minutes ...'),flush=True)
         try: subprocess.run([sys.executable,'-m','venv',V],check=True)
@@ -117,7 +117,7 @@ import signal; again=False
 def unused():
     """Names folders of earlier choices, so that nobody keeps gigabytes without knowing."""
     B=os.environ['MAKTABATI_BASE']; now={os.path.abspath(x[2]) for x in parts}; L=[d for d in sorted(glob.glob(os.path.join(B,'*'))) if has(d,'downloaded.ok') and os.path.abspath(d) not in now and re.fullmatch('trial|(openiti-)?(own-\\w+|classical|early|hadith|quran)',os.path.basename(d))]
-    if L: print('\n'+say('Not in use at the moment. You can delete these folders if you no longer need them:')+''.join(f"\n  {d}  ({sum(os.path.getsize(os.path.join(p,f)) for p,_,F in os.walk(d) for f in F)/1e9:.1f} GB)" for d in L))
+    if L: print('\n'+say('Not in use at the moment. You can delete these folders if you no longer need them:')+''.join(f"\n  {d}  ({num(sum(os.path.getsize(os.path.join(p,f)) for p,_,F in os.walk(d) for f in F)/1e9,1)} GB)" for d in L))
 def stop(*_): raise KeyboardInterrupt
 for x in ('SIGINT','SIGTERM','SIGHUP','SIGBREAK'):      # closing the window also ends the search program
     if hasattr(signal,x): signal.signal(getattr(signal,x),stop)

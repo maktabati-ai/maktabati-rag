@@ -35,8 +35,9 @@ W={
 'Nothing is downloaded before you press the button there. Stop with Ctrl+C.':('Geladen wird erst, wenn du dort auf den Knopf drückst. Beenden mit Strg+C.','Oradaki düğmeye basmadan hiçbir şey indirilmez. Kapatmak için Ctrl+C.'),
 '{a} of {n} files':('{a} von {n} Dateien','{n} dosyadan {a} tanesi'),
 '{n} entries are ready.':('{n} Textstellen sind bereit.','{n} metin hazır.'),
+'finished: {x}':('fertig: {x}','hazır: {x}'),
 'finding the tafsir of every verse ...':('Zu jedem Vers werden die Tafsir-Stellen gesucht ...','Her ayetin tefsiri aranıyor ...'),
 'keyword index: {a} of {n}':('Wortsuche: {a} von {n}','kelime dizini: {a} / {n}'),
 }
-def num(n): x=f'{n:,}'; return x if I is None else x.replace(',','.')
+def num(n,k=0): x=f'{n:,.{k}f}'; return x if I is None else x.translate({44:'.',46:','})
 def say(x,**k): return (W[x][I] if I is not None and x in W else x).format(**k)

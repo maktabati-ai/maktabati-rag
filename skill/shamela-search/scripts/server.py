@@ -4,9 +4,25 @@ from kern import Suche,BONUS,suchtext,stichwort; from gruppen import G,VON,NAMEN
 import torch; from sentence_transformers import SentenceTransformer
 HOST=[h.strip() for h in os.environ.get('HOST','127.0.0.1').split(',') if h.strip()]; PORT=int(os.environ.get('PORT','8600'))
 ERLAUBT={f'{h}:{PORT}' for h in ('127.0.0.1','localhost',*HOST,*os.environ.get('EXTRA_HOSTS','').split(',')) if h}|{h.strip() for h in os.environ.get('EXTRA_HOSTS','').split(',') if h.strip()}
+def memory():
+    """Memory of the computer in GB."""
+    try:
+        if os.name!='nt': return os.sysconf('SC_PAGE_SIZE')*os.sysconf('SC_PHYS_PAGES')/1e9
+        import ctypes
+        class Z(ctypes.Structure): _fields_=[('n',ctypes.c_ulong),('load',ctypes.c_ulong)]+[(f'x{i}',ctypes.c_ulonglong) for i in range(7)]
+        z=Z(); z.n=ctypes.sizeof(z); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(z)); return z.x0/1e9
+    except Exception: return 0
+def small(g):
+    """bfloat16 needs 2 GB less memory and finds the same. Processors without instructions for it are up to 5 times slower with long questions, so there it is only used when memory is short. PRECISION=16 or 32 decides it by hand."""
+    w=os.environ.get('PRECISION')
+    if g!='cpu' or w in ('16','32'): return g!='cpu' or w=='16'
+    try:
+        if torch.cpu._is_avx512_bf16_supported(): return True
+    except Exception: pass
+    return 0<memory()<13
 def modell():
     p=C.model_path() or sys.exit('Embedding model not found. Run check.py'); g=os.environ.get('DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
-    return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16,'attn_implementation':'sdpa'},local_files_only=True)
+    return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16 if small(g) else torch.float32,'attn_implementation':'sdpa'},local_files_only=True)
 from tafsir import Tafsir; from verse import Verses; from isnad import Isnad
 KERNE=int(os.environ.get('THREADS') or min(8,os.cpu_count() or 4)); S=S1=Suche(kerne=KERNE); ZWEI=None
 if C.SECOND:
@@ -20,8 +36,14 @@ def tafsire(key,v,d): return [n+S.O for n in TF2.look(key,v)] if wo(d)=='openiti
 arabisch=lambda x:sum('\u0600'<=c<='\u06ff' for c in x)>len(x)*.4 and not any(c in 'پچژگی' for c in x)
 persisch=lambda x:sum('\u0600'<=c<='\u06ff' for c in x)>len(x)*.4 and not arabisch(x)      # Persian or another language in Arabic script
 wo=lambda d:d.get('bibliothek') if ZWEI and not d.get('buecher') and d.get('bibliothek') in ZWEI else None
+LAST={}      # the last vectors: the text of a verse is needed several times
 def vektor(T):
-    with SP: return list(M.encode(['query: '+(suchtext(x) if arabisch(x) else x) for x in T],normalize_embeddings=True).astype('float32'))
+    T=['query: '+(suchtext(x) if arabisch(x) else x) for x in T]
+    with SP:
+        new=[x for x in dict.fromkeys(T) if x not in LAST]; found=dict(zip(new,M.encode(new,normalize_embeddings=True).astype('float32'))) if new else {}; r=[found[x] if x in found else LAST[x] for x in T]
+        LAST.update(found)
+        while len(LAST)>200: LAST.pop(next(iter(LAST)))
+    return r
 FELD=('n','kind','book_id','title','author','death_year','era','category_ar','chapter','hadith_no','citation','text','naehe','auch','bibliothek','ocr_raw','book_key','category_source')
 SCHULE={'hanafi':14,'maliki':15,'shafii':16,'hanbali':17}
 def rubriken(d):
@@ -190,6 +212,6 @@ class H(BaseHTTPRequestHandler):
 if __name__=='__main__': 
     L=[ThreadingHTTPServer((h,PORT),H) for h in HOST]      # one listener per address
     for x in L[1:]: threading.Thread(target=x.serve_forever,daemon=True).start()
-    print('ready: '+' '.join(f'http://{h}:{PORT}' for h in HOST),flush=True)
+    if not os.environ.get('MAKTABATI_START'): print('ready: '+' '.join(f'http://{h}:{PORT}' for h in HOST),flush=True)
     try: L[0].serve_forever()
     except KeyboardInterrupt: pass

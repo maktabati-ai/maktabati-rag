@@ -91,6 +91,7 @@ Copy them if you move to another computer. Everything else can be downloaded or 
 | `PORT`, `HOST` | address of the search program | `8600`, `127.0.0.1` (only this computer). For the home network add its address: `127.0.0.1,192.168.1.20` |
 | `DEVICE` | `cpu`, `cuda`, `cuda:1` | chosen automatically |
 | `THREADS` | processor threads per search | up to 8 |
+| `PRECISION` | number format of the embedding model without a graphics card: `32` (faster on most processors) or `16` (about 2 GB less memory, same results) | chosen by itself |
 | `LLM_URL`, `LLM_MODEL`, `LLM_KEY` | language model for the web page (OpenAI-compatible). Only the page needs it, not this skill | `http://127.0.0.1:8090/v1` |
 
 There is no password. Do not open the program to the internet.
