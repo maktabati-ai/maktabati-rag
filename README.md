@@ -8,6 +8,10 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 
 **Status, 26 December 2026:** Both libraries are finished and checked: Shamela (8,587 books, 11,773,526 entries, computed in 13.5 hours on two AMD R9700 cards) and OpenITI (9,507 works, 7,852,978 entries, 9 hours 14 minutes). The search program can search both together. Search program and AI skill are a first version, tested on one Linux computer only. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
 
+> **Chat in your own language, with the original sources.** Connect the library to a language model on your computer, through MCP or the skill. Then you ask in your language, the model searches the books, reads the original passages it finds and explains in your language what they say, with book and page. It is like handing a language model an Arabic book and asking what it says about your question.
+>
+> **The library itself does not translate.** It is a search in the sources and shows the original texts in the original language, mostly Arabic, some Persian. Only the language model translates and explains, and only the passages found. It is not meant for translating whole books. A language model can make mistakes, so always compare with the original.
+
 > ## ⚠️ You need exactly this embedding model
 >
 > # [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16)
@@ -84,7 +88,7 @@ The [online demo](https://huggingface.co/spaces/Maktabati/shamela-search) is onl
 
 **[Step-by-step guide](docs/GUIDE.md)**: install, search well, and connect a local or cloud AI assistant (web page, MCP, skill).
 
-Everything runs offline at home, without a cloud service. The menu of the web page comes in English, Arabic, Turkish and German. The books are in Arabic and are not translated.
+Everything runs offline at home, without a cloud service. The menu of the web page comes in English, Arabic, Turkish and German.
 
 ## Main decisions
 

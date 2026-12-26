@@ -70,6 +70,10 @@ You do not have to train a model or load the database into it.
 
 The program also builds a search file on your computer, so plan about 42 GB for the small version or 57 GB with the fast index. A graphics card is not required: without one a search took 2 to 6 seconds on our computer (AMD Ryzen 9 9950X, 128 GB memory). The search program used about 14 GB of memory. Weaker computers have not been tested.
 
+> **Chat in your own language, with the original sources.** Connect the library to a language model on your computer, through MCP or the skill. Then you ask in your language, the model searches the books, reads the original passages it finds and explains in your language what they say, with book and page. It is like handing a language model an Arabic book and asking what it says about your question.
+>
+> **The library itself does not translate.** It is a search in the sources and shows the original texts in the original language, mostly Arabic, some Persian. Only the language model translates and explains, and only the passages found. It is not meant for translating whole books. A language model can make mistakes, so always compare with the original.
+
 ## Short on space? Start with the demo library
 
 You do not need the full 62 GB to begin:
@@ -129,7 +133,7 @@ It also works without a language model, preferably with questions in Arabic. Wit
 
 ### Way 2: MCP, the socket for tools
 
-Through MCP your assistant receives eight tools and searches by itself.
+Through MCP your assistant receives eight tools and searches by itself. It gets the original passages and can translate and explain them in your language.
 
 **LM Studio (local, no cloud):** open the “Program” tab on the right, choose `Install > Edit mcp.json` and enter:
 

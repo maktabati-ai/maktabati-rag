@@ -8,6 +8,10 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 
 **Stand 26.12.2026:** Beide Bibliotheken sind fertig und geprüft: Shamela (8.587 Bücher, 11.773.526 Einträge, gerechnet in 13,5 Stunden auf zwei AMD R9700) und OpenITI (9.507 Werke, 7.852.978 Einträge, 9 Stunden 14 Minuten). Das Suchprogramm kann beide zusammen durchsuchen. Suchprogramm und KI-Skill gibt es in einer ersten Fassung, getestet nur auf einem Linux-Rechner. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
 
+> **In deiner Sprache chatten, mit den Originalquellen.** Verbinde die Bibliothek auf deinem Rechner mit einem Sprachmodell, über MCP oder den Skill. Dann fragst du in deiner Sprache, das Modell sucht in den Büchern, liest die gefundenen Originalstellen und erklärt dir in deiner Sprache, was darin steht, mit Buch und Seite. Das ist, als würdest du einem Sprachmodell ein arabisches Buch geben und fragen, was darin zu deiner Frage steht.
+>
+> **Die Bibliothek selbst übersetzt nicht.** Sie ist eine Quellensuche und zeigt die Originaltexte in der Originalsprache, meist Arabisch, teils Persisch. Übersetzen und erklären kann nur das Sprachmodell, und zwar nur die gefundenen Stellen. Zum Übersetzen ganzer Bücher ist sie nicht gedacht. Ein Sprachmodell kann Fehler machen, bitte immer mit dem Original vergleichen.
+
 > ## ⚠️ Du brauchst genau dieses Suchmodell (Embedding-Modell)
 >
 > # [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16)
@@ -84,7 +88,7 @@ Die [Online-Demo](https://huggingface.co/spaces/Maktabati/shamela-search) ist nu
 
 **[Schritt-für-Schritt-Anleitung](docs/ANLEITUNG.de.md)**: einrichten, gut suchen und einen lokalen oder Cloud-Assistenten verbinden (Browserseite, MCP, Skill).
 
-Alles läuft offline zu Hause, ohne Cloud-Dienst. Das Menü der Browserseite gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Die Bücher sind arabisch und werden nicht übersetzt.
+Alles läuft offline zu Hause, ohne Cloud-Dienst. Das Menü der Browserseite gibt es auf Deutsch, Englisch, Arabisch und Türkisch.
 
 ## Die wichtigsten Entscheidungen
 

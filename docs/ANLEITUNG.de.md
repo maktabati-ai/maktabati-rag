@@ -76,6 +76,10 @@ Eine Grafikkarte ist nicht nötig. Ohne sie dauerte eine Suche auf unserem Rechn
 
 Gerechnet wurde die Datenbank auf zwei AMD Radeon AI PRO R9700 (je 32 GB) in 13,5 Stunden. Das muss niemand wiederholen.
 
+> **In deiner Sprache chatten, mit den Originalquellen.** Verbinde die Bibliothek auf deinem Rechner mit einem Sprachmodell, über MCP oder den Skill. Dann fragst du in deiner Sprache, das Modell sucht in den Büchern, liest die gefundenen Originalstellen und erklärt dir in deiner Sprache, was darin steht, mit Buch und Seite. Das ist, als würdest du einem Sprachmodell ein arabisches Buch geben und fragen, was darin zu deiner Frage steht.
+>
+> **Die Bibliothek selbst übersetzt nicht.** Sie ist eine Quellensuche und zeigt die Originaltexte in der Originalsprache, meist Arabisch, teils Persisch. Übersetzen und erklären kann nur das Sprachmodell, und zwar nur die gefundenen Stellen. Zum Übersetzen ganzer Bücher ist sie nicht gedacht. Ein Sprachmodell kann Fehler machen, bitte immer mit dem Original vergleichen.
+
 ## Wenig Platz? Mit der kleinen Demo-Bibliothek anfangen
 
 Für den Anfang brauchst du keine 62 GB:
@@ -135,7 +139,7 @@ Ohne Sprachmodell geht das auch, dann am besten auf Arabisch fragen. Mit einem l
 
 ### Weg 2: MCP, die Steckdose für Werkzeuge
 
-Über MCP bekommt dein Assistent acht Werkzeuge und sucht selbst.
+Über MCP bekommt dein Assistent acht Werkzeuge und sucht selbst. Er erhält die Originalstellen und kann sie dir in deine Sprache übersetzen und erklären.
 
 **LM Studio (lokal, ohne Cloud):** rechts den Reiter „Program“ öffnen, `Install > Edit mcp.json` wählen und eintragen:
 
