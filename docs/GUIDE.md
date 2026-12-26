@@ -243,7 +243,7 @@ Your program sends the search to `http://127.0.0.1:8600/api/suche` and passes th
 
 The database itself stays on your computer in both cases. The search address has no password, so do not open it to the internet.
 
-**What we have tested so far:** the web page, and the connection with our own test program and a local model. LM Studio, Claude, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
+**What we have tested so far:** the web page, and the connection: on Linux with our own test program and a local model, on Windows 11 with a test script that uses exactly the text from “Connect my AI”. LM Studio, Claude, Codex and ChatGPT are described according to their makers' instructions (read on 25 December 2026) but **have not been tried** with our connection yet. Feedback is welcome.
 
 ## Step 3: Add the ready-made prompt
 

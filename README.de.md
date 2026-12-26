@@ -6,7 +6,7 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 
 **Ziel:** Eine offene, nicht kommerzielle Bibliothek islamischer Texte, die jeder offline auf dem eigenen Rechner durchsuchen kann. صدقة جارية
 
-**Stand 26.12.2026:** Beide Bibliotheken sind fertig und geprüft: Shamela (8.587 Bücher, 11.773.526 Einträge, gerechnet in 13,5 Stunden auf zwei AMD R9700) und OpenITI (9.507 Werke, 7.852.978 Einträge, 9 Stunden 14 Minuten). Das Suchprogramm kann beide zusammen durchsuchen. Suchprogramm und KI-Skill gibt es in einer ersten Fassung, getestet nur auf einem Linux-Rechner. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
+**Stand 26.12.2026:** Beide Bibliotheken sind fertig und geprüft: Shamela (8.587 Bücher, 11.773.526 Einträge, gerechnet in 13,5 Stunden auf zwei AMD R9700) und OpenITI (9.507 Werke, 7.852.978 Einträge, 9 Stunden 14 Minuten). Das Suchprogramm kann beide zusammen durchsuchen. Suchprogramm und KI-Skill gibt es in einer ersten Fassung, getestet auf einem Linux-Rechner und, mit der Demo und kleinen Auswahlen, auf einem Mini-PC mit Windows 11. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
 
 > **In deiner Sprache chatten, mit den Originalquellen.** Verbinde die Bibliothek auf deinem Rechner mit einem Sprachmodell, über MCP oder den Skill. Dann fragst du in deiner Sprache, das Modell sucht in den Büchern, liest die gefundenen Originalstellen und erklärt dir in deiner Sprache, was darin steht, mit Buch und Seite. Das ist, als würdest du einem Sprachmodell ein arabisches Buch geben und fragen, was darin zu deiner Frage steht.
 >
@@ -157,7 +157,7 @@ Bei Deutsch ist der Vorsprung vor OpenITI allein zu klein, um sicher zu sein. We
 
 ## Benutzen
 
-[`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet. Es kann auch einen Vers in fünf Tafsiren nachschlagen, nur in einzelnen Werken oder in **deinen eigenen Sammlungen** suchen und für zehn Hadith-Ausgaben in Shamela und acht in OpenITI Überlieferketten und Parallelstellen zeigen. OpenITI-Werke ohne Fachgebiet kannst du selbst einordnen.
+[`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Getestet auf einem Linux-Rechner und, mit der Demo und kleinen Auswahlen, auf einem Mini-PC mit Windows 11. Es kann auch einen Vers in fünf Tafsiren nachschlagen, nur in einzelnen Werken oder in **deinen eigenen Sammlungen** suchen und für zehn Hadith-Ausgaben in Shamela und acht in OpenITI Überlieferketten und Parallelstellen zeigen. OpenITI-Werke ohne Fachgebiet kannst du selbst einordnen.
 
 Die Daten (Texte, Vektoren, Indexe) liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2) und [Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2). Anleitung für Nutzer: [docs/ANLEITUNG.de.md](docs/ANLEITUNG.de.md).
 

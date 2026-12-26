@@ -247,7 +247,7 @@ Das Programm schickt die Suche an `http://127.0.0.1:8600/api/suche` und gibt die
 
 Die Datenbank selbst bleibt in beiden Fällen auf deinem Rechner. Die Adresse der Suche hat kein Passwort, stell sie deshalb nicht offen ins Internet.
 
-**Getestet haben wir bisher** die Browserseite und den Anschluss mit unserem eigenen Testprogramm und einem lokalen Modell. LM Studio, Claude, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
+**Getestet haben wir bisher** die Browserseite und den Anschluss: unter Linux mit unserem eigenen Testprogramm und einem lokalen Modell, unter Windows 11 mit einem Testskript, das genau den Text aus „Mit meiner KI verbinden“ benutzt. LM Studio, Claude, Codex und ChatGPT sind nach den Anleitungen der Hersteller beschrieben (gelesen am 25.12.2026), aber mit unserem Anschluss **noch nicht ausprobiert**. Rückmeldungen sind willkommen.
 
 ## Schritt 3: Den fertigen Prompt eintragen
 
