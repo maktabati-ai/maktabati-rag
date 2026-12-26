@@ -1,6 +1,6 @@
 """Search program with a small web page, only for this computer. Start: python server.py, then open http://127.0.0.1:8600"""
 import os,sys,re,json,time,threading,traceback; import config as C; from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
-from kern import Suche,BONUS,suchtext,stichwort; from gruppen import G,VON; import verstehen,antworten
+from kern import Suche,BONUS,suchtext,stichwort; from gruppen import G,VON,NAMEN; import verstehen,antworten
 import torch; from sentence_transformers import SentenceTransformer
 HOST=[h.strip() for h in os.environ.get('HOST','127.0.0.1').split(',') if h.strip()]; PORT=int(os.environ.get('PORT','8600'))
 ERLAUBT={f'{h}:{PORT}' for h in ('127.0.0.1','localhost',*HOST,*os.environ.get('EXTRA_HOSTS','').split(',')) if h}|{h.strip() for h in os.environ.get('EXTRA_HOSTS','').split(',') if h.strip()}
@@ -8,11 +8,21 @@ def modell():
     p=C.model_path() or sys.exit('Embedding model not found. Run check.py'); g=os.environ.get('DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
     return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16 if g!='cpu' else torch.float32,'attn_implementation':'sdpa'},local_files_only=True)
 from tafsir import Tafsir; from isnad import Isnad
-S=Suche(kerne=int(os.environ.get('THREADS') or min(8,os.cpu_count() or 4))); M=modell(); SP=threading.Lock(); TF=Tafsir(S); IS=Isnad(S); threading.Thread(target=TF.load,daemon=True).start()
+KERNE=int(os.environ.get('THREADS') or min(8,os.cpu_count() or 4)); S=S1=Suche(kerne=KERNE); ZWEI=None
+if C.SECOND:
+    if not os.path.exists(C.Place(C.SECOND).FLAT1): sys.exit(f'SECOND_DATA: no prepared library in {C.SECOND}. Run prepare.py for it first, see references/setup.md')
+    from both import Both,NAMES as ZWEI; S=Both(S1,Suche(KERNE,C.Place(C.SECOND)))      # second library, tafsirs and chains stay with the first
+M=modell(); SP=threading.Lock(); TF=Tafsir(S1); IS=Isnad(S1); TF2=None
+if ZWEI:
+    from both import Chains; TF2=Tafsir(S.Z); IS=Chains(IS,Isnad(S.Z,os.path.join(S.Z.C.DATA,'extra','isnad.db')),S.O)
+threading.Thread(target=lambda:[t.load() for t in (TF,TF2) if t],daemon=True).start()
+def tafsire(key,v,d): return [n+S.O for n in TF2.look(key,v)] if wo(d)=='openiti' else TF.look(key,v)      # the same five works in both libraries: for a search in both, the editions of the first are used
 arabisch=lambda x:sum('\u0600'<=c<='\u06ff' for c in x)>len(x)*.4 and not any(c in 'پچژگی' for c in x)
+persisch=lambda x:sum('\u0600'<=c<='\u06ff' for c in x)>len(x)*.4 and not arabisch(x)      # Persian or another language in Arabic script
+wo=lambda d:d.get('bibliothek') if ZWEI and not d.get('buecher') and d.get('bibliothek') in ZWEI else None
 def vektor(T):
     with SP: return list(M.encode(['query: '+(suchtext(x) if arabisch(x) else x) for x in T],normalize_embeddings=True).astype('float32'))
-FELD=('n','kind','book_id','title','author','death_year','era','category_ar','chapter','hadith_no','citation','text','naehe','auch')
+FELD=('n','kind','book_id','title','author','death_year','era','category_ar','chapter','hadith_no','citation','text','naehe','auch','bibliothek','ocr_raw','book_key','category_source')
 SCHULE={'hanafi':14,'maliki':15,'shafii':16,'hanbali':17}
 def rubriken(d):
     r={int(x) for x in d.get('rubriken') or []}
@@ -21,18 +31,20 @@ def rubriken(d):
 def aufbereiten(r): return {**{k:r.get(k) for k in FELD},'fussnoten':S.gegenstuecke(r) if r['kind']!='ayah' else [],'kette':IS.has(r)}
 def teil(f,ar,rub,d,k,weg=()):
     T=ANFRAGEN(f,ar); st=ar[:1] if ar else [f] if arabisch(f) else []
-    R,t=S.suche(f,vektor(T),rub,d.get('epochen') or None,[int(x) for x in d.get('buecher') or []] or None,bool(d.get('koran',True)),d.get('bonus') if d.get('bonus') in BONUS else 'aus',bool(st),st,min(k+len(weg),60))
+    if ZWEI and persisch(f): st=[*st,f]                                                                             # Persian works are found mainly by keywords
+    R,t=S.suche(f,vektor(T),rub,d.get('epochen') or None,[int(x) for x in d.get('buecher') or []] or None,bool(d.get('koran',True)),d.get('bonus') if d.get('bonus') in BONUS else 'aus',bool(st),st,min(k+len(weg),60),wo(d))
     return [aufbereiten(r) for r in R if r['n'] not in weg][:k],t,T
 def suche(d):
     """Simple question: one result list. Question with several parts: one list per part, every passage only once."""
+    if d.get('sammlungen') and not d.get('buecher'): d={**d,'buecher':sammelbuecher(d['sammlungen']),'koran':False}
     f=(d.get('frage') or '').strip()[:2000]; v=d.get('verstanden') or {}; assert f,'Frage fehlt'; k=min(max(int(d.get('anzahl',10)),1),50); wahl=rubriken(d); selbst=bool(d.get('selbst'))
     L=[]; weg=set(); z=0
     for name in [str(x) for x in v.get('authors') or []][:2] if not d.get('buecher') and v.get('arabic') else []:      # a named scholar: his own books first
-        b=buecherliste({'author':name},40)
-        if 0<b['anzahl']<=40: A,t,T=teil(str(v['arabic'])[:500],[str(v['arabic'])[:500]],wahl,{**d,'koran':False,'buecher':[x['book_id'] for x in b['buecher']]},max(6,k//2)); weg|={x['n'] for x in A}; z+=t; L.append({'eigen':name,'zahl':b['anzahl'],'treffer':A,'anfragen':T})
+        gr=80 if ZWEI and not wo(d) else 40; b=buecherliste({'author':name,'bibliothek':wo(d)},gr)
+        if 0<b['anzahl']<=gr: A,t,T=teil(str(v['arabic'])[:500],[str(v['arabic'])[:500]],wahl,{**d,'koran':False,'buecher':[x['book_id'] for x in b['buecher']]},max(6,k//2)); weg|={x['n'] for x in A}; z+=t; L.append({'eigen':name,'zahl':b['anzahl'],'treffer':A,'anfragen':T})
     if not d.get('buecher') and not wahl and not d.get('epochen'):                                                    # a verse: the fixed tafsirs first
         for key in TF.verses([x for x in v.get('verses') or [] if isinstance(x,dict)]) or [k for k in ((int(a),int(b)) for a,b in re.findall(r'(?<!\d)(\d{1,3}):(\d{1,3})(?!\d)',f)[:2]) if k in TF.V]:
-            t0=time.time(); A=[aufbereiten(S.lies(n)) for n in TF.look(key,vektor([str(v.get('arabic') or f)[:500]])[0]) if n not in weg]; weg|={x['n'] for x in A}; z+=time.time()-t0
+            t0=time.time(); A=[aufbereiten(S.lies(n)) for n in tafsire(key,vektor([str(v.get('arabic') or f)[:500]])[0],d) if n not in weg]; weg|={x['n'] for x in A}; z+=time.time()-t0
             if A: r=S.lies(TF.V[key][0]); L.append({'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':A,'anfragen':[]})
     P=[p for p in v.get('parts') or [] if isinstance(p,dict) and str(p.get('arabic','')).strip()][:4]
     if len(P)<2:
@@ -75,7 +87,7 @@ def buecherliste(d,grenze=60):
     """Find books by words of the author's name and of the title (Arabic, spelling variants are treated alike; Latin letters are matched roughly). "text" looks in both, "category" is a category id."""
     global GER
     w=glatt(d.get('author') or '').split(); t=glatt(d.get('title') or '').split(); q=str(d.get('text') or '')[:200]; kat=d.get('category')
-    L=[b for b in S.B if (w or t or q.strip() or kat) and all(x in glatt(b['author'] or '') for x in w) and all(x in glatt(b['title']) for x in t) and (not kat or b['category_id']==kat)]
+    L=[b for b in S.B if (w or t or q.strip() or kat) and all(x in glatt(b['author'] or '') for x in w) and all(x in glatt(b['title']) for x in t) and (not kat or b['category_id']==kat) and (not d.get('bibliothek') or b.get('bibliothek')==d['bibliothek'])]
     if q.strip():
         if re.search('[a-zA-Z]',q):
             if GER is None: GER={b['book_id']:(set(geruest(glatt(b['author'] or ''),False)),set(geruest(glatt(b['title']),False))) for b in S.B}
@@ -85,18 +97,56 @@ def buecherliste(d,grenze=60):
             def vorn(b): a=glatt(b['author'] or ''); n=[geruest(x,False,True) for x in a.split()]; return -sum([h] in n for h in H)*2-sum(g in GER[b['book_id']][0] for g in G)-3*(ibn and any(x=='ابن' and y in [[h] for h in H] for x,y in zip(a.split(),n[1:])))
         else: W=glatt(q).split(); L=[b for b in L if all(x in glatt((b['author'] or '')+' '+b['title']) for x in W)]; vorn=lambda b:0
         L.sort(key=lambda b:(vorn(b),b['start']-b['ende']))                 # large works first
-    return {'anzahl':len(L),'buecher':[{k:b[k] for k in ('book_id','title','author','death_year','category_ar')} for b in L[:min(int(d.get('grenze') or grenze),400)]]}
+    return {'anzahl':len(L),'buecher':[{k:b[k] for k in ('book_id','title','author','death_year','category_ar')}|({'bibliothek':b['bibliothek']} if ZWEI else {}) for b in L[:min(int(d.get('grenze') or grenze),400)]]}
+# ── the user sorts books into subjects himself (page /subjects) ──
+def fachliste(d):
+    """Books whose subject does not come from the library itself. source: none, modell, shamela, hand or empty for all."""
+    L=[b for b in S.B if b.get('category_source') not in (None,'openiti')]; z={k:sum((b['category_source'] or 'none')==k for b in L) for k in ('none','modell','shamela','hand')}; q=d.get('source'); W=glatt(str(d.get('text') or '')[:200]).lower().split(); kat=d.get('category')
+    if q: L=[b for b in L if (b['category_source'] or 'none')==q]
+    if kat: L=[b for b in L if b['category_id']==kat]
+    if W: L=[b for b in L if all(w in (glatt(f"{b['title']} {b['author'] or ''}")+' '+str(b.get('title_lat') or '')+' '+str(b.get('author_lat') or '')).lower() for w in W)]
+    L.sort(key=lambda b:b['start']-b['ende']); a=max(0,int(d.get('ab') or 0)); return {'namen':NAMEN,'zahlen':z,'anzahl':len(L),'buecher':[{k:b.get(k) for k in ('book_id','title','title_lat','author','death_year','category_id','category_source','category_guess')}|{'eintraege':b['ende']-b['start']} for b in L[a:a+30]]}
+def fachprobe(d):
+    b=next(b for b in S.B if b['book_id']==int(d['book_id'])); n=b['ende']-b['start']; return {'stellen':[S.lies(x)['text'][:700] for x in sorted({b['start']+min(n-1,2),b['start']+n//2})]}
+FL=threading.Lock()
+def fachsetzen(d):
+    c=d.get('category_id')
+    with FL: b=S.setze(int(d['book_id']),None if c is None else int(c))
+    return {k:b[k] for k in ('book_id','category_id','category_source')} if b else {'fehler':'not allowed'}
+# ── own collections: named lists of books, kept in extra/my_collections.json (page /collections). Not in the small public selection, which strangers share ──
+KLEIN=os.path.exists(C.OWN) and S.N<1000000; SDAT=os.path.join(C.DATA,'extra','my_collections.json'); SL=threading.Lock(); NACH={b['book_id']:b for b in S.B}
+def sammlungen(): return json.load(open(SDAT,encoding='utf-8')) if not KLEIN and os.path.exists(SDAT) else []
+def sammelbuecher(I): return sorted({x for c in sammlungen() if c['id'] in I for x in c['books']}) or [-1]      # an empty collection finds nothing instead of everything
+def sammeln(d):
+    """op: create (name, books), add, remove (id, books), rename (id, name), delete (id), nothing = only show. Always returns the list, with "id" also the books of that collection."""
+    op=d.get('op'); i=d.get('id'); name=' '.join(str(d.get('name') or '').split())[:80]; neu=[int(x) for x in d.get('books') or []]; neu=[x for x in dict.fromkeys(neu) if x in NACH]
+    if op and KLEIN: return {'fehler':'not available here'}
+    with SL:
+        L=sammlungen(); c=next((c for c in L if c['id']==i),None)
+        if op in ('create','rename') and (not name or any(x['name']==name and x is not c for x in L)): return {'fehler':'name'}
+        if op and op!='create' and not c: return {'fehler':'unknown collection'}
+        if op=='create': i=max([x['id'] for x in L],default=0)+1; c={'id':i,'name':name,'books':neu}; L.append(c)
+        elif op=='add': c['books']+=[x for x in neu if x not in set(c['books'])]
+        elif op=='remove': c['books']=[x for x in c['books'] if x not in set(neu)]
+        elif op=='rename': c['name']=name
+        elif op=='delete': L.remove(c); c=None
+        elif op: return {'fehler':'unknown op'}
+        if op:
+            os.makedirs(os.path.dirname(SDAT),exist_ok=True)
+            with open(SDAT+'.new','w',encoding='utf-8') as f: json.dump(L,f,ensure_ascii=False)
+            os.replace(SDAT+'.new',SDAT)
+    return {'sammlungen':[{'id':x['id'],'name':x['name'],'anzahl':sum(b in NACH for b in x['books'])} for x in L]}|({'id':i,'buecher':[{k:NACH[b].get(k) for k in ('book_id','title','author','death_year','category_ar','bibliothek')} for b in c['books'] if b in NACH]} if c else {})
 def vorkommen(d):
     L=S.vorkommen([str(x)[:200] for x in d['ausdruecke'][:20]],[int(x) for x in d['buecher'][:40]]); ab=max(int(d.get('ab',0)),0)
     return {'anzahl':len(L),'ab':ab,'stellen':[{k:r[k] for k in ('n','kind','book_id','title','author','death_year','era','citation','chapter')}|{'auszug':z} for r,z in ((S.lies(n),z) for n,z in L[ab:ab+60])]}
 def tafsir(d):
     k=(int(d['surah']),int(d['ayah']))
     if k not in TF.V: return {'fehler':'no such verse','treffer':[]}
-    r=S.lies(TF.V[k][0]); return {'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':[aufbereiten(S.lies(n)) for n in TF.look(k,vektor([str(d.get('frage') or 'تفسير '+r['text_search'])[:500]])[0])]}
+    r=S.lies(TF.V[k][0]); return {'vers':r['citation'],'sure':r['surah_name'],'wortlaut':r['text'],'treffer':[aufbereiten(S.lies(n)) for n in tafsire(k,vektor([str(d.get('frage') or 'تفسير '+r['text_search'])[:500]])[0],d)]}
 def isnad(d): return IS.look(int(d['n'])) if IS.ok and 0<=int(d['n'])<S.N else {'ketten':[],'gleiche':[]}
 def person(d): return IS.person(d.get('id'),str(d.get('name') or '')[:200]) if IS.ok else {}
-def start(d): return {'llm':verstehen.da(),'auswahl':len(S.B) if os.path.exists(C.OWN) else 0,'isnad':IS.ok,'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N,'buecher':len(S.B)}
-WEGE={'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
+def start(d): return {'llm':verstehen.da(),'auswahl':len(S.B) if os.path.exists(C.OWN) and S.N<1000000 else 0,'bibliotheken':list(ZWEI or []),'sammlungen':None if KLEIN else sammeln({})['sammlungen'],'isnad':IS.ok,'ordnen':any(b.get('category_source') not in (None,'openiti') for b in S.B),'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items()],'schulen':SCHULE,'eintraege':S.N-(6236 if ZWEI else 0),'buecher':len(S.B)}
+WEGE={'/api/collections':sammeln,'/api/subjects':fachliste,'/api/subjects/sample':fachprobe,'/api/subjects/set':fachsetzen,'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass                       # questions are never written to a log
     def aus(s,c,b,t='application/json; charset=utf-8'):
@@ -105,6 +155,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(s):
         if s.ok() is not True: return
         if s.path.split('?')[0] in('/','/index.html'): s.aus(200,open(os.path.join(C.HERE,'page.html'),'rb').read(),'text/html; charset=utf-8')
+        elif s.path.split('?')[0]=='/subjects': s.aus(200,open(os.path.join(C.HERE,'subjects.html'),'rb').read(),'text/html; charset=utf-8')
+        elif s.path.split('?')[0]=='/collections': s.aus(200,open(os.path.join(C.HERE,'collections.html'),'rb').read(),'text/html; charset=utf-8')
         else: s.aus(404,b'{}')
     def do_POST(s):
         if s.ok() is not True: return

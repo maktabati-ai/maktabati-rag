@@ -10,13 +10,13 @@
 >
 > Do not confuse it with the *language model* that writes answers. That one is optional and you can choose it freely.
 
-As of 25 December 2026, first version. Tested on one Linux computer only, with a local model.
+As of 26 December 2026, first version. Tested on one Linux computer only, with a local model.
 
-The data is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
+The data is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2) and, as an optional second library, [Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2).
 
 ## What it is and what it gives you
 
-### Think of itas a librarian
+### Think of it as a librarian
 
 You ask a question, and the librarian walks to the shelves and comes back with the pages that fit, each with book, author, volume and page. You do the reading and judging yourself. It is **not an all-knowing machine and does not issue fatwas**. It is a tool for research and for looking things up.
 
@@ -28,7 +28,7 @@ You ask a question, and the librarian walks to the shelves and comes back with t
 | You must know the Arabic term | You can ask in your own language, and a language model turns the question into Arabic |
 | You open book after book | 8,587 books at once, in seconds |
 | You must work out where a passage comes from | Every result has author, year of death, volume and page, where the source gives them |
-| Hard to narrow down | Filter by subject, school of law, period, author or single book |
+| Hard to narrow down | Filter by subject, school of law, period, author, single book or your own collection of books |
 | Too large for an AI assistant to read | The assistant receives only the fitting passages and can answer with references instead of from memory |
 
 Plain text is still better for reading a whole book from beginning to end. For that, open the book itself.
@@ -87,7 +87,8 @@ You need [Python](https://www.python.org/downloads/) 3.10 or newer, about 62 GB 
 The program shows how much space it needs and asks once. Then it installs everything, **including the embedding model**, downloads the library, prepares it and opens the search page. If the download stops, start it again and it continues. Next time the same click opens the library, without a new download.
 
 - **Just want to try it?** `python3 start.py --trial` uses the Quran and 59 well-known works (0.5 GB of library data).
-- **Less space?** `python3 start.py --no-fast` saves 14.6 GB, but searching the whole library takes longer.
+- **The second library too?** `python3 start.py --openiti` adds OpenITI with 9,507 works (about 29 GB to download, 37 GB on the disk). You only need this once. Later starts find it by themselves.
+- **Less space?** `python3 start.py --no-fast` saves 14.6 GB (with OpenITI another 9.7 GB), but searching the whole library takes longer.
 - **Another drive?** Set the variable `SHAMELA_DATA` to a folder there first.
 
 Everything is in one folder (`shamela-data` in your home folder). To remove it, delete that folder. Every single step by hand: [setup.md](../skill/shamela-search/references/setup.md).
@@ -108,7 +109,7 @@ Choose **one** way. The search program from step 1 must be running on the same c
 
 ### Way 1: Only the web page
 
-Open http://127.0.0.1:8600, ask, read. The page comes in English, Arabic, Turkish and German. You can narrow the search by subject, school and period, or choose “Choose single works” to search only in certain books. It is an example: feel free to change it (`skill/shamela-search/scripts/page.html`).
+Open http://127.0.0.1:8600, ask, read. The page comes in English, Arabic, Turkish and German. You can narrow the search by subject, school and period, choose “Choose single works” to search only in certain books, or put together your own collections (see below). It is an example: feel free to change it (`skill/shamela-search/scripts/page.html`).
 
 It also works without a language model, preferably with questions in Arabic. With a local language model (setting `LLM_URL`, see [setup.md](../skill/shamela-search/references/setup.md)) the page understands questions in other languages better and can write an answer with references. It cannot handle follow-up questions yet. Use way 2 or 3 for that.
 
@@ -211,7 +212,27 @@ The most important rules in it:
 | ask one scholar only | “Choose single works”, then type the name | “What does al-Ghazali say about …? Search only his books” |
 | find every mention of a term | not available there yet | “List all places where الاستصلاح stands in al-Mustasfa” |
 | check a quotation | not available there yet | “Does this sentence stand like this in the book?” |
+| search only in **your own collection** of books | choose the collection above the search | “Search only in my collection New legal questions” |
 | read on | button “Read before and after” | “Show what comes before and after” |
+
+### Your own collections
+
+You can put books together under a name of your own, for example “New legal questions”, and then search only in them.
+
+1. On the search page tap **“Create and edit your own collections”**.
+2. Enter a name and tap “Create”.
+3. Search below by title, author or subject and tap **+**. “Add all shown” takes the whole list, for example all books of one scholar.
+4. Back on the search page, tap the collection. Then only its books are searched. You can choose several collections at once. Other filters do not apply then.
+
+A shortcut: pick books under “Choose single works” and tap “Save selection as a collection”. A book can be in several collections, also from both libraries. Nothing is computed again, and the books are not changed. The collections are stored only on your computer, in `extra/my_collections.json` in the data folder. The small trial does not have this function.
+
+### With OpenITI as the second library
+
+- Above the search you choose **Both, Shamela or OpenITI**. Both finds the most. If you know where the book is, the single library is more precise.
+- Many OpenITI works have no subject in the source. The mark behind the subject shows where ours comes from: **S** = taken from the same book in Shamela, **\*** = guessed by a language model (about one in four is wrong), **✎** = chosen by you. 812 works have none and are missing as soon as you choose a subject.
+- **“Sort books into subjects yourself”** shows these works as a list. Choose a subject, and it is saved at once. You can undo it.
+- 1,878 OpenITI works have no page numbers in the source. The reference then names the chapter or number and says بلا رقم صفحة (no page number).
+- Works marked “text recognition” contain many reading errors.
 
 ### Chains of narrators, step by step
 
@@ -221,7 +242,7 @@ The most important rules in it:
 4. Tap a name to read what the hadith critics said, each with book and page.
 5. Below the chain are other places with the same hadith. Tap one to read it.
 
-**Good to know:** The button exists only for ten editions: al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi (Sunan and Ilal), al-Nasai, Muwatta Malik, al-Tayalisi and two editions of Ibn al-Jarud. If you see no button, search for the hadith in one of them. Ibn Majah and Musnad Ahmad have no chains in the source. The chains were assigned automatically and can contain mistakes. A chain is not a grading of the hadith. The file with the chains (57 MB) comes with the installation.
+**Good to know:** The button exists only for ten editions: al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi (Sunan and Ilal), al-Nasai, Muwatta Malik, al-Tayalisi and two editions of Ibn al-Jarud. If you see no button, search for the hadith in one of them. With OpenITI, eight of its hadith works have the button too. Ibn Majah and Musnad Ahmad have no chains in the source. The chains were assigned automatically and can contain mistakes. A chain is not a grading of the hadith. The file with the chains (57 MB) comes with the installation.
 
 ## Recommended settings
 

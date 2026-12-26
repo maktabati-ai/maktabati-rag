@@ -1,6 +1,6 @@
 # Setup
 
-> First version, tested on one Linux computer only. The data set is [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
+> First version, tested on one Linux computer only. The data set is [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2), the optional second library [Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2).
 
 > ## ⚠️ You need exactly this embedding model
 >
@@ -22,6 +22,7 @@
 | **Small version in total** | **about 42 GB** |
 | Optional: large vectors (2048) | 23 GB, plus 24 GB built from them |
 | Optional: fast index for the whole library (recommended if there is space) | 14.6 GB |
+| Optional: OpenITI as second library, small version with fast index | 29 GB, plus 8 GB built from it |
 
 Python 3.10 or newer. A graphics card is not required. Tested only on one Linux computer with 32 threads and 122 GB of memory: there, a search took 2 to 6 seconds without a graphics card. Weaker computers, Windows and macOS have **not been tested**.
 
@@ -29,7 +30,7 @@ The small version is enough for Arabic queries: in our test it found as much as 
 
 ## The easy way: one command
 
-`python3 start.py` in the folder `shamela-search` (or double-click `start-windows.bat`, `start-mac.command`, on Linux `bash start-linux.sh`) does all steps below: it shows the space needed, asks once, installs, downloads, prepares, starts and opens the page. Run it again after an interruption and for every later start. `--trial` uses a small selection of 59 well-known works, `--no-fast` saves 14.6 GB, `--yes` does not ask (for assistants: only after the user has agreed to the download). It includes the chains of narrators.
+`python3 start.py` in the folder `shamela-search` (or double-click `start-windows.bat`, `start-mac.command`, on Linux `bash start-linux.sh`) does all steps below: it shows the space needed, asks once, installs, downloads, prepares, starts and opens the page. Run it again after an interruption and for every later start. `--trial` uses a small selection of 59 well-known works, `--openiti` adds the second library (into the folder `openiti` inside the data folder), `--no-fast` saves 14.6 GB (with OpenITI another 9.7 GB), `--yes` does not ask (for assistants: only after the user has agreed to the download). It includes the chains of narrators.
 
 It keeps the embedding model in `shamela-data/model`. If you start `server.py` or `check.py` by hand afterwards, set `HF_HUB_CACHE` to that folder and use the Python in `shamela-data/python`.
 
@@ -62,11 +63,31 @@ Ask the user before each download. Choose a folder with enough space and use it 
    ```
 5. Check with `python scripts/check.py`.
 
+## Second library by hand
+
+```
+hf download Maktabati/openiti-v2 --repo-type dataset --include "text/*" "vectors_1024_int8/*" "index/*" "extra/*" "books.json" --local-dir "$SHAMELA_DATA/openiti"
+SHAMELA_DATA="$SHAMELA_DATA/openiti" python scripts/prepare.py
+SECOND_DATA="$SHAMELA_DATA/openiti" python scripts/server.py
+```
+
+`books.json` is required. Both libraries stay separate on the disk and are searched as one. In our measurement the search program used about 12.5 GB of memory with both. OpenITI can also be used alone: set `SHAMELA_DATA` to its folder and leave `SECOND_DATA` out.
+
+## Files the program writes
+
+| File in the data folder | Content |
+|---|---|
+| `extra/my_collections.json` | your own collections of books (page `/collections`) |
+| `openiti/extra/my_subjects.json` | subjects you chose for OpenITI works (page `/subjects`) |
+
+Copy them if you move to another computer. Everything else can be downloaded or built again.
+
 ## Settings (environment variables)
 
 | Name | Meaning | Default |
 |---|---|---|
 | `SHAMELA_DATA` | data folder | `~/shamela-data` |
+| `SECOND_DATA` | data folder of the second library (OpenITI) | none |
 | `PORT`, `HOST` | address of the search program | `8600`, `127.0.0.1` (only this computer). For the home network add its address: `127.0.0.1,192.168.1.20` |
 | `DEVICE` | `cpu`, `cuda`, `cuda:1` | chosen automatically |
 | `THREADS` | processor threads per search | up to 8 |

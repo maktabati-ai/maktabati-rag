@@ -6,7 +6,7 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 
 **Goal:** an open, non-commercial library of Islamic texts that anyone can search offline on their own computer. صدقة جارية
 
-**Status, 25 December 2026:** Shamela is finished and checked (11,773,526 entries, computed in 13.5 hours on two AMD R9700 cards). Search program and AI skill are a first version, tested on one Linux computer only. OpenITI comes next. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
+**Status, 26 December 2026:** Both libraries are finished and checked: Shamela (8,587 books, 11,773,526 entries, computed in 13.5 hours on two AMD R9700 cards) and OpenITI (9,507 works, 7,852,978 entries, 9 hours 14 minutes). The search program can search both together. Search program and AI skill are a first version, tested on one Linux computer only. How everything was tested, including limits and mistakes: **[METHODS.md](METHODS.md)**.
 
 > ## ⚠️ You need exactly this embedding model
 >
@@ -16,7 +16,7 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 >
 > Do not confuse it with the *language model* that writes answers. That one is optional and you can choose it freely.
 
-## Think of itas a librarian
+## Think of it as a librarian
 
 You ask a question, and the librarian walks to the shelves and comes back with the pages that fit, each with book, author, volume and page. You do the reading and judging yourself. It is **not an all-knowing machine and does not issue fatwas**. It is a tool for research and for looking things up.
 
@@ -26,16 +26,16 @@ You ask a question, and the librarian walks to the shelves and comes back with t
 |---|---|
 | You find only the exact word you type | It searches by **meaning** and also finds passages in different wording, combined with keyword search |
 | You must know the Arabic term | You can ask in your own language, and a language model turns the question into Arabic |
-| You open book after book | 8,587 books at once, in seconds |
+| You open book after book | 8,587 books at once, in seconds. With OpenITI another 9,507 works |
 | You must work out where a passage comes from | Every result has author, year of death, volume and page, where the source gives them |
-| Hard to narrow down | Filter by subject, school of law, period, author or single book |
+| Hard to narrow down | Filter by subject, school of law, period, author, single book or your own collection of books |
 | Too large for an AI assistant to read | The assistant receives only the fitting passages and can answer with references instead of from memory |
 
 Plain text is still better for reading a whole book from beginning to end. For that, open the book itself.
 
 ## Get started
 
-**Install:** unpack the ZIP, open `skill/shamela-search` and double-click `start-windows.bat` or `start-mac.command` (Linux: `bash start-linux.sh`). It asks once and does the rest.
+**Install:** unpack the ZIP, open `skill/shamela-search` and double-click `start-windows.bat` or `start-mac.command` (Linux: `bash start-linux.sh`). It asks once and does the rest. To add the second library: `python3 start.py --openiti`.
 
 **[Step-by-step guide](docs/GUIDE.md)**: install, search well, and connect a local or cloud AI assistant (web page, MCP, skill).
 
@@ -52,10 +52,10 @@ Everything runs offline at home, without a cloud service. The web page comes in 
 | Overlap | Only where a sentence had to be cut | Avoids needless repetition |
 | Book and chapter | Stored as metadata, not in the search text | Adding them to the search text did not help |
 | Footnotes | Separate, labelled entries | Missing in version 1 |
-| Shamela and OpenITI | Separate databases | Users can choose |
+| Shamela and OpenITI | Separate databases, one search | Users can choose one or search both |
 | Packages | 2048 dimensions int8 (standard), 1024 int8 (small) | Standard has no measurable loss |
 
-The rules for hadiths and passages are only settled for Shamela so far. OpenITI will be decided separately.
+OpenITI follows the same rules: one entry per hadith in 1,150 works, and one entry per person in 235 biographical works.
 
 ## What to expect
 
@@ -91,13 +91,26 @@ We also looked for about 120 well-known authors. We found **no book of their own
 
 Some of them appear only in books about them or against them. The list of names is our own choice, and different spellings may have been missed. This is a count, not a judgement of any author or school.
 
-**A second database with texts from [OpenITI](https://openiti.org) is planned and will be uploaded later**, separately from this one. Its catalogue lists 9,539 files, many of them also from Shamela. It includes Shia, Zaydi and Ibadi collections, Ibn Arabi, al-Sha'rani and Sayyid Qutb's *Fi Zilal al-Quran*. Gaps will remain there too: we did not find al-Banna, al-Qaradawi or Taqi al-Din al-Nabhani in it.
+### The second library: OpenITI
+
+[Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2) holds 9,507 works from [OpenITI](https://openiti.org). About 2,189 of them are also in Shamela. It adds 690 Persian works, Shia, Zaydi and Ibadi collections, Ibn Arabi, al-Sha'rani and Sayyid Qutb's *Fi Zilal al-Quran*. Gaps remain: we did not find al-Banna, al-Qaradawi or Taqi al-Din al-Nabhani in it.
+
+**Does searching both help?** We asked 760 identical questions about passages from both libraries, with keyword search. The passage we were looking for was in the top 10:
+
+| Question in | Shamela only | OpenITI only | Both |
+|---|---|---|---|
+| Arabic | 31 % | 36 % | 41 % |
+| German | 19 % | 23 % | 24 % |
+
+In German the lead over OpenITI alone is too small to be certain. If you know which library a book is in, search only there: passages from Shamela were found in 40 % of cases in Shamela alone and in 36 % in both together, passages from OpenITI in 52 % and 46 %. These questions were harder than those above, so do not compare the two tables.
+
+**Subjects in OpenITI:** many works have none in the source. We filled the gaps and marked every one: **S** = taken from the same book in Shamela (3,930 works), **\*** = guessed by a language model (2,935 works, about one in four is wrong), **✎** = chosen by you. 812 works still have none.
 
 ## Use it
 
-[`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. It can also look up a verse in five tafsirs, limit the search to single books, and show chains of narrators with parallel hadiths for ten editions. So far tested on one Linux computer only.
+[`skill/shamela-search/`](skill/shamela-search) contains the search program with a web page, a connection for chat programs (MCP) and instructions that an AI assistant can read by itself. It can also look up a verse in five tafsirs, limit the search to single books or to **your own collections**, and show chains of narrators with parallel hadiths for ten editions in Shamela and eight in OpenITI. You can sort OpenITI works without a subject yourself. So far tested on one Linux computer only.
 
-The data (texts, vectors, indexes) is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2). Guide for users: [docs/GUIDE.md](docs/GUIDE.md).
+The data (texts, vectors, indexes) is on Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2) and [Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2). Guide for users: [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Hardware
 

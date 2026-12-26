@@ -9,22 +9,40 @@ import config as C
 N_KORAN=6236; GRENZE=0.05
 BONUS={'aus':{},'leicht':{'h0001_0300':.10,'h0301_0600':.075,'h0601_0900':.05},'stark':{'h0001_0300':.20,'h0301_0600':.15,'h0601_0900':.10}}   # share of the highest possible combined score
 def int8(v): return np.rint(v*(127/np.abs(v).max())).astype(np.int8)
+from gruppen import NAMEN
 class Suche:
-    def __init__(s,kerne=8):
-        s.kerne=kerne; s.D=json.load(open(C.FILES))['files']; s.dstart=np.array([d['start'] for d in s.D]); s.N=sum(d['zeilen'] for d in s.D)
-        s.B=[dict(b,ende=min(b['ende'],s.N)) for b in json.load(open(C.BOOKS,encoding='utf-8')) if b['start']<s.N]; s.bstart=np.array([b['start'] for b in s.B])
-        s.M1=np.load(C.FLAT1,mmap_mode='r'); s.M2=np.load(C.FLAT2,mmap_mode='r') if os.path.exists(C.FLAT2) else None      # the small version works without the second file
+    def __init__(s,kerne=8,place=None):
+        s.C=place or C; s.kerne=kerne; s.D=json.load(open(s.C.FILES))['files']; s.dstart=np.array([d['start'] for d in s.D]); s.N=sum(d['zeilen'] for d in s.D)
+        s.B=[dict(b,ende=min(b['ende'],s.N)) for b in json.load(open(s.C.BOOKS,encoding='utf-8')) if b['start']<s.N]; s.bstart=np.array([b['start'] for b in s.B])
+        s.M1=np.load(s.C.FLAT1,mmap_mode='r'); s.M2=np.load(s.C.FLAT2,mmap_mode='r') if os.path.exists(s.C.FLAT2) else None      # the small version works without the second file
         s.ix=None
-        if os.path.exists(C.HNSW): s.ix=Index(ndim=1024,metric='cos',dtype='i8',connectivity=24,enable_key_lookups=False,path=C.HNSW,view=True); s.ix.expansion_search=800; assert len(s.ix)==s.N,'HNSW index does not fit the texts'
-        s.db=pathlib.Path(C.KEYWORDS).as_uri()+'?mode=ro&immutable=1'; s.lok=threading.local(); s.pool=ThreadPoolExecutor(kerne); s.rubriken={}
+        if os.path.exists(s.C.HNSW): s.ix=Index(ndim=1024,metric='cos',dtype='i8',connectivity=24,enable_key_lookups=False,path=s.C.HNSW,view=True); s.ix.expansion_search=800; assert len(s.ix)==s.N,'HNSW index does not fit the texts'
+        s.db=pathlib.Path(s.C.KEYWORDS).as_uri()+'?mode=ro&immutable=1'; s.lok=threading.local(); s.pool=ThreadPoolExecutor(kerne); s.eigene=os.path.join(s.C.DATA,'extra','my_subjects.json')
+        for k,v in (json.load(open(s.eigene,encoding='utf-8')) if os.path.exists(s.eigene) else {}).items(): s._fach(int(k),v)
+        s.zaehle()
+    def zaehle(s):
+        s.rubriken={}
         for b in s.B: r=s.rubriken.setdefault(b['category_id'],{'id':b['category_id'],'name':b['category_ar'],'buecher':0,'eintraege':0}); r['buecher']+=1; r['eintraege']+=b['ende']-b['start']
+    # ── subjects chosen by the user, kept in a file of their own (extra/my_subjects.json) ──
+    def _fach(s,book_id,cid):
+        """cid None: back to what the database says. Books with a subject from the library itself are never changed."""
+        b=next((b for b in s.B if b['book_id']==book_id),None)
+        if not b or b.get('category_source') in (None,'openiti') or cid is not None and cid not in NAMEN: return None
+        o=b.setdefault('_orig',(b['category_id'],b['category_ar'],b['category_source'])); b['category_id'],b['category_ar'],b['category_source']=o if cid is None else (cid,NAMEN[cid],'hand'); return b
+    def setze(s,book_id,cid):
+        b=s._fach(book_id,cid)
+        if b:
+            d={str(x['book_id']):x['category_id'] for x in s.B if x.get('category_source')=='hand'}; os.makedirs(os.path.dirname(s.eigene),exist_ok=True)
+            with open(s.eigene+'.new','w',encoding='utf-8') as f: json.dump(d,f)
+            os.replace(s.eigene+'.new',s.eigene); s.zaehle()
+        return b
     def con(s):
         if not hasattr(s.lok,'c'): s.lok.c=sqlite3.connect(s.db,uri=True); s.lok.c.execute('pragma mmap_size=60000000000'); s.lok.c.execute("create virtual table temp.v using fts5vocab('main','t','col')")
         return s.lok.c
     # ── filter -> ranges of running numbers ──
-    def bereiche(s,rubriken=None,epochen=None,buecher=None,koran=True):
+    def bereiche(s,rubriken=None,epochen=None,buecher=None,koran=True,bibliothek=None):
         if not(rubriken or epochen or buecher): return None if koran else [(N_KORAN,s.N)]
-        L=[(0,N_KORAN)] if koran else []
+        L=[(0,N_KORAN)] if koran else []; buecher=set(buecher) if buecher else None
         for b in s.B:
             if (not rubriken or b['category_id'] in rubriken) and (not epochen or b['era'] in epochen) and (not buecher or b['book_id'] in buecher):
                 if L and L[-1][1]==b['start']: L[-1]=(L[-1][0],b['ende'])
@@ -79,9 +97,11 @@ class Suche:
         return sorted(P.items(),key=lambda x:-x[1])
     # ── texts ──
     @lru_cache(64)
-    def tafel(s,d): return pq.read_table(C.text_file(s.D[d]['datei']),memory_map=True)
+    def tafel(s,d): return pq.read_table(s.C.text_file(s.D[d]['datei']),memory_map=True)
     def lies(s,n):
-        d=int(np.searchsorted(s.dstart,n,side='right'))-1; r=s.tafel(d).slice(int(n)-int(s.dstart[d]),1).to_pylist()[0]; r['n']=int(n); b=s.buch(n); r['era']=b['era'] if b else 'quran'; return r
+        d=int(np.searchsorted(s.dstart,n,side='right'))-1; r=s.tafel(d).slice(int(n)-int(s.dstart[d]),1).to_pylist()[0]; r['n']=int(n); b=s.buch(n); r['era']=b['era'] if b else 'quran'
+        if b and b.get('category_source') is not None: r['category_ar'],r['category_id'],r['category_source']=b['category_ar'] if b['category_id']!=41 else '',b['category_id'],b['category_source']      # openiti, shamela (same book there), modell (language model), hand (the user) or empty
+        return r
     @lru_cache(400)
     def seiten(s,start,ende):
         """Page numbers of a book. Footnotes are stored at the end of each book, so they are matched by page."""
@@ -95,9 +115,9 @@ class Suche:
         b=s.buch(r['n'])
         if not b or r['page_id_start'] is None: return []
         n,f,a,e=s.seiten(b['start'],b['ende']); m=(f!=(r['kind']=='footnote'))&(a>=0)&(a<=r['page_id_end'])&(e>=r['page_id_start']); return [s.lies(int(i))['text'] for i in n[m][:grenze]]
-    def suche(s,frage,vektor=None,rubriken=None,epochen=None,buecher=None,koran=True,bonus='aus',mit_stichwort=True,stichfrage=None,anzahl=10):
+    def suche(s,frage,vektor=None,rubriken=None,epochen=None,buecher=None,koran=True,bonus='aus',mit_stichwort=True,stichfrage=None,anzahl=10,bibliothek=None):
         """frage: question; vektor: question vector (2048) or a list of them; stichfrage: Arabic wording for the keyword search."""
-        t=time.time(); ber=s.bereiche(rubriken,epochen,buecher,koran); L=[]; V=[] if vektor is None else vektor if isinstance(vektor,list) else [vektor]; sim={}
+        t=time.time(); ber=s.bereiche(rubriken,epochen,buecher,koran,bibliothek); L=[]; V=[] if vektor is None else vektor if isinstance(vektor,list) else [vektor]; sim={}
         for v in V: I,z=s.bedeutung(v,ber); L.append(I); [sim.__setitem__(int(a),max(float(b),sim.get(int(a),-1))) for a,b in zip(I,z)]
         for x in ([] if not mit_stichwort else [frage] if stichfrage is None else stichfrage if isinstance(stichfrage,list) else [stichfrage]): L.append(s.stichworte(x,ber))
         T=[]; gleich={}

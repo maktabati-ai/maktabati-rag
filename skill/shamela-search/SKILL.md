@@ -1,6 +1,6 @@
 ---
 name: shamela-search
-description: Search 8,587 classical and modern Arabic Islamic books (al-Maktaba al-Shamela) and the Quran offline on the user's own computer, and answer questions from the original passages with book, author, volume and page. Use it for questions about Islamic sources such as tafsir, hadith, fiqh, usul, creed, sira or Arabic lexicons, for "what did scholar X say about Y", for checking Arabic quotations, and for installing or repairing the Shamela database, its search program or its MCP connection.
+description: Search 8,587 classical and modern Arabic Islamic books (al-Maktaba al-Shamela), optionally 9,507 more works from OpenITI, and the Quran offline on the user's own computer, and answer questions from the original passages with book, author, volume and page. Use it for questions about Islamic sources such as tafsir, hadith, fiqh, usul, creed, sira or Arabic lexicons, for "what did scholar X say about Y", for checking Arabic quotations, and for installing or repairing the Shamela database, its search program or its MCP connection.
 ---
 
 # Shamela search
@@ -12,7 +12,7 @@ The library is a set of files on the user's computer. A small search program fin
 If the tools `search_shamela`, `find_books`, `list_occurrences`, `tafsir`, `hadith_chain`, `narrator`, `read_context` and `check_quotes` are available, go to step 2.
 
 Otherwise run `python scripts/check.py`. It changes nothing and shows what is missing.
-- Something is missing: the easiest way is `python3 start.py --yes` in this folder, after the user has agreed to the download (about 62 GB of space, or `--trial` for a small trial). Details: [references/setup.md](references/setup.md). The download is large. Tell the user the size and ask **before** every download or installation.
+- Something is missing: the easiest way is `python3 start.py --yes` in this folder, after the user has agreed to the download (about 62 GB of space, `--openiti` to add the second library with about 37 GB more, or `--trial` for a small trial). Details: [references/setup.md](references/setup.md). The download is large. Tell the user the size and ask **before** every download or installation.
 - The embedding model must be exactly `nvidia/Nemotron-3-Embed-1B-BF16`. Never replace it with another one: there would be no error, only meaningless results.
 - Only the search program is not running: start `python scripts/server.py` in the background. The first start takes up to a minute.
 - You cannot run commands on the user's computer (for example in a chat in the browser): say so. This skill alone contains no books. Never answer from memory as if you had searched.
@@ -25,6 +25,7 @@ Otherwise run `python scripts/check.py`. It changes nothing and shows what is mi
 python scripts/shamela.py search "شروط العمل بالمصلحة المرسلة"
 python scripts/shamela.py books --author الغزالي
 python scripts/shamela.py search "الاستصلاح" --books 1866 1734
+python scripts/shamela.py search "حكم التأمين" --collection "NAME"
 python scripts/shamela.py occurrences "المصلحة المرسلة" "الاستصلاح" --books 1866 1734
 python scripts/shamela.py tafsir 77 1 --question "ARABIC QUESTION"
 python scripts/shamela.py chain PASSAGE_ID
@@ -43,6 +44,8 @@ Search in Arabic, whatever language the user writes in. Translate the question y
 | the meaning of a verse or of a word in the Quran | `tafsir` with surah and ayah, then `search_shamela` |
 | who transmitted a hadith, or where else it stands | `hadith_chain` for a passage marked "chain available" |
 | what critics said about a narrator | `narrator` |
+| to search only in their own collection of books | `search_shamela` with `collection` and its name |
+| for Persian, Shia, Zaydi or Ibadi works | they are in OpenITI, if installed (`library`: `openiti`) |
 | for one school or period | set the school or period filter |
 | a clear question without such limits | search the whole library, ignore results that do not fit |
 

@@ -1,12 +1,12 @@
 # shamela-search
 
-A skill that lets an AI assistant search 8,587 Arabic Islamic books and the Quran on your own computer and answer with references. Non-commercial, صدقة جارية.
+A skill that lets an AI assistant search 8,587 Arabic Islamic books (optionally 9,507 more works from OpenITI) and the Quran on your own computer and answer with references. Non-commercial, صدقة جارية.
 
 The assistant reads `SKILL.md` and helps with installing, searching and answering. The books are not in this folder. They have to be downloaded once (small version about 42 GB in total, 57 GB with the fast index, see `references/setup.md`).
 
 **Required: the embedding model [`nvidia/Nemotron-3-Embed-1B-BF16`](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) (2.2 GB, separate download).** With any other embedding model the results are meaningless.
 
-**Start:** double-click `start-windows.bat` or `start-mac.command`, on Linux run `bash start-linux.sh`. It asks once, installs everything and opens the search page.
+**Start:** double-click `start-windows.bat` or `start-mac.command`, on Linux run `bash start-linux.sh`. It asks once, installs everything and opens the search page. `python3 start.py --openiti` adds the second library.
 
 - `SKILL.md`: instructions for the assistant
 - `references/`: setup, connecting chat programs, answer rules, honest limits

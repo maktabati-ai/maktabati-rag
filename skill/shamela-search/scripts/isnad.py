@@ -9,12 +9,13 @@ BOOKS={1458:1418445,683:629823,797:739426,630:593044,2859:2590731,1298:1269427,6
 COMMON=set('ابن ابي ابو ابا عبد الله بنت مولي رسول النبي صلي عليه وسلم ام بن قال حدثنا عن'.split())
 words=lambda t:W.findall(stichwort(t or ''))
 class Isnad:
-    def __init__(s,S):
-        s.S=S; s.ok=os.path.exists(DB)
+    def __init__(s,S,db=None):
+        s.S=S; s.db=db or DB; s.books=set(BOOKS); s.ok=os.path.exists(s.db)
         if s.ok:
             s.ok=s.q('SELECT v FROM info WHERE k="entries"')==[(S.N,)]
+            if s.q('SELECT 1 FROM sqlite_master WHERE name="books"'): s.books={i for i, in s.q('SELECT id FROM books')}      # chains carried over to another library
     def q(s,sql,a=()):
-        d=sqlite3.connect('file:'+DB.replace('?','%3f')+'?mode=ro',uri=True)
+        d=sqlite3.connect('file:'+s.db.replace('?','%3f')+'?mode=ro',uri=True)
         try: return d.execute(sql,a).fetchall()
         finally: d.close()
     def first(s,n):
@@ -25,7 +26,8 @@ class Isnad:
             if v['kind']!=r['kind'] or v['book_id']!=r['book_id'] or v['hadith_no']!=r['hadith_no']: break
             a-=1
         return a
-    def has(s,r): return bool(s.ok and r['kind']!='ayah' and r['kind']!='footnote' and r['book_id'] in BOOKS and s.q('SELECT 1 FROM chain WHERE n=? LIMIT 1',(s.first(r['n']),)))
+    def has(s,r): return bool(s.ok and r['kind']!='ayah' and r['kind']!='footnote' and r['book_id'] in s.books and s.q('SELECT 1 FROM chain WHERE n=? LIMIT 1',(s.first(r['n']),)))
+    def keys(s,n): return [k for k, in s.q('SELECT DISTINCT key FROM chain WHERE n=?',(s.first(n),))]
     def look(s,n):
         """Chains of one passage and the same hadith elsewhere."""
         n=s.first(n); K=s.q('SELECT key,ids FROM chain WHERE n=? ORDER BY id',(n,)); keys=list(dict.fromkeys(k for k,_ in K)); P={}

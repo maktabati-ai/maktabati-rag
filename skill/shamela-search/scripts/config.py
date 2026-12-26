@@ -6,6 +6,13 @@ idx=lambda n:os.path.join(INDEX,n)
 FILES,FLAT1,FLAT2,HNSW,KEYWORDS=idx('files.json'),idx('vectors_1024.npy'),idx('vectors_2048.npy'),idx('hnsw_1024.usearch'),idx('keywords.db')
 def text_file(n): return os.path.join(DATA,'text',n+'.parquet')
 OWN=os.path.join(DATA,'books.json'); BOOKS=OWN if os.path.exists(OWN) else os.path.join(HERE,'books.json')      # the small selection brings its own list of books
+class Place:
+    """The same files in another data folder, for a second library (environment variable SECOND_DATA)."""
+    def __init__(s,data):
+        s.DATA=os.path.abspath(os.path.expanduser(data)); i=lambda n:os.path.join(s.DATA,'index',n)
+        s.FILES,s.FLAT1,s.FLAT2,s.HNSW,s.KEYWORDS,s.BOOKS=i('files.json'),i('vectors_1024.npy'),i('vectors_2048.npy'),i('hnsw_1024.usearch'),i('keywords.db'),os.path.join(s.DATA,'books.json')
+    def text_file(s,n): return os.path.join(s.DATA,'text',n+'.parquet')
+SECOND=os.environ.get('SECOND_DATA')
 def names(limit=None):
     if os.path.exists(OWN): return ['quran']+sorted(f[:-8] for f in os.listdir(os.path.join(DATA,'text')) if f.startswith('part-') and f.endswith('.parquet'))
     return ['quran']+[f'part-{i:05d}' for i in range(486 if limit is None else limit)]

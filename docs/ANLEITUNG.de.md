@@ -12,11 +12,11 @@
 
 Stand: 25.12.2026, erste Fassung. Getestet nur auf einem Linux-Rechner mit dem lokalen Modell Glimmer.
 
-Die Daten liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2).
+Die Daten liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2) und als freiwillige zweite Bibliothek [Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2).
 
 ## Was es ist und was es bringt
 
-### Stell es dirwie einen Bibliothekar vor
+### Stell es dir wie einen Bibliothekar vor
 
 Du stellst eine Frage, der Bibliothekar geht an die Regale und bringt dir die passenden Seiten, jede mit Buch, Verfasser, Band und Seite. Lesen und beurteilen musst du selbst. Es ist **keine allwissende Maschine und gibt keine Fatwas**. Es ist ein Werkzeug zum Recherchieren und Nachschlagen.
 
@@ -28,7 +28,7 @@ Du stellst eine Frage, der Bibliothekar geht an die Regale und bringt dir die pa
 | Du musst den arabischen Fachbegriff kennen | Du kannst in deiner Sprache fragen, ein Sprachmodell überträgt die Frage ins Arabische |
 | Du öffnest ein Buch nach dem anderen | 8.587 Bücher auf einmal, in Sekunden |
 | Du musst selbst herausfinden, woher eine Stelle stammt | Jeder Treffer nennt Verfasser, Todesjahr, Band und Seite, soweit die Quelle sie angibt |
-| Eingrenzen ist mühsam | Eingrenzen nach Gebiet, Rechtsschule, Epoche, Verfasser oder einzelnem Buch |
+| Eingrenzen ist mühsam | Eingrenzen nach Gebiet, Rechtsschule, Epoche, Verfasser, einzelnem Buch oder eigener Büchersammlung |
 | Zu groß, als dass ein KI-Assistent alles lesen könnte | Der Assistent bekommt nur die passenden Stellen und kann mit Fundstellen antworten statt aus dem Gedächtnis |
 
 Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. Dafür das Buch selbst öffnen.
@@ -93,7 +93,8 @@ Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10, etwa 62
 Das Programm zeigt, wie viel Platz es braucht, und fragt einmal nach. Danach installiert es alles, **auch das Suchmodell**, lädt die Bibliothek, bereitet sie vor und öffnet die Suchseite. Bricht der Download ab, einfach noch einmal starten, dann geht es weiter. Beim nächsten Mal öffnet derselbe Klick die Bibliothek ohne neuen Download.
 
 - **Nur ausprobieren?** `python3 start.py --trial` nimmt den Koran und 59 bekannte Werke (0,5 GB Bibliotheksdaten).
-- **Weniger Platz?** `python3 start.py --no-fast` spart 14,6 GB, dafür dauert die Suche in der ganzen Bibliothek länger.
+- **Auch die zweite Bibliothek?** `python3 start.py --openiti` holt OpenITI mit 9.507 Werken dazu (etwa 29 GB Download, 37 GB auf der Platte). Das ist nur einmal nötig, spätere Starts finden sie von selbst.
+- **Weniger Platz?** `python3 start.py --no-fast` spart 14,6 GB (mit OpenITI weitere 9,7 GB), dafür dauert die Suche in der ganzen Bibliothek länger.
 - **Andere Festplatte?** Vorher die Variable `SHAMELA_DATA` auf einen Ordner dort setzen.
 
 Alles liegt in einem Ordner (`shamela-data` in deinem Benutzerordner). Zum Entfernen diesen Ordner löschen. Jeden Schritt von Hand beschreibt [setup.md](../skill/shamela-search/references/setup.md) (Englisch).
@@ -114,7 +115,7 @@ Such dir **einen** Weg aus. Das Suchprogramm aus Schritt 1 muss dabei auf demsel
 
 ### Weg 1: Nur die Browserseite
 
-http://127.0.0.1:8600 öffnen, fragen, lesen. Die Seite gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen oder unter „Einzelne Werke auswählen“ nur in bestimmten Büchern suchen. Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
+http://127.0.0.1:8600 öffnen, fragen, lesen. Die Seite gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen unter „Einzelne Werke auswählen“ nur in bestimmten Büchern suchen oder eigene Sammlungen anlegen (siehe unten). Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
 
 Ohne Sprachmodell geht das auch, dann am besten auf Arabisch fragen. Mit einem lokalen Sprachmodell (Einstellung `LLM_URL`, siehe [setup.md](../skill/shamela-search/references/setup.md)) versteht die Seite Fragen in anderen Sprachen besser und kann eine Antwort mit Fundstellen schreiben. Rückfragen kann sie noch nicht, dafür Weg 2 oder 3 nehmen.
 
@@ -215,7 +216,27 @@ Die wichtigsten Regeln darin:
 | nur einen Gelehrten befragen | „Einzelne Werke auswählen“ und den Namen eintippen | „Was sagt al-Ghazali zu …? Such nur in seinen Büchern“ |
 | jede Fundstelle eines Fachworts | geht dort noch nicht | „Liste alle Stellen auf, an denen الاستصلاح in al-Mustasfa steht“ |
 | ein Zitat prüfen | geht dort noch nicht | „Steht dieser Satz genau so im Buch?“ |
+| nur in **deiner eigenen Sammlung** suchen | die Sammlung über der Suche antippen | „Such nur in meiner Sammlung Neue Rechtsfragen“ |
 | weiterlesen | Knopf „Davor und danach lesen“ | „Zeig, was davor und danach steht“ |
+
+### Eigene Sammlungen
+
+Du kannst Bücher unter einem eigenen Namen zusammenstellen, zum Beispiel „Neue Rechtsfragen“, und dann nur darin suchen.
+
+1. Auf der Suchseite **„Eigene Sammlungen anlegen und bearbeiten“** antippen.
+2. Einen Namen eingeben und „Anlegen“ antippen.
+3. Darunter nach Titel, Verfasser oder Fachgebiet suchen und auf **+** tippen. „Alle gezeigten hinzufügen“ nimmt die ganze Liste, zum Beispiel alle Bücher eines Gelehrten.
+4. Zurück auf der Suchseite die Sammlung antippen. Dann wird nur in ihren Büchern gesucht. Mehrere Sammlungen auf einmal gehen auch. Die anderen Filter gelten dann nicht.
+
+Noch schneller: unter „Einzelne Werke auswählen“ Bücher antippen und „Auswahl als Sammlung speichern“ wählen. Ein Buch darf in mehreren Sammlungen stehen, auch aus beiden Bibliotheken. Nichts wird neu gerechnet, und die Bücher bleiben unverändert. Die Sammlungen liegen nur auf deinem Rechner, in `extra/my_collections.json` im Datenordner. In der kleinen Probe gibt es diese Funktion nicht.
+
+### Mit OpenITI als zweiter Bibliothek
+
+- Über der Suche wählst du **Beide, Shamela oder OpenITI**. Beide findet am meisten. Weißt du, wo das Buch steht, ist die einzelne Bibliothek genauer.
+- Vielen OpenITI-Werken fehlt in der Quelle das Fachgebiet. Das Zeichen dahinter zeigt, woher unseres stammt: **S** = vom gleichen Buch in Shamela übernommen, **\*** = vom Sprachmodell vermutet (etwa jedes vierte falsch), **✎** = von dir gewählt. 812 Werke haben keines und fehlen, sobald du ein Gebiet wählst.
+- **„Bücher selbst einordnen“** zeigt diese Werke als Liste. Fachgebiet wählen, es wird sofort gespeichert. Du kannst es zurücknehmen.
+- 1.878 OpenITI-Werke haben schon in der Quelle keine Seitenzahlen. Dann nennt die Fundstelle Kapitel oder Nummer und den Hinweis بلا رقم صفحة (ohne Seitenzahl).
+- Werke mit dem Hinweis auf Texterkennung enthalten viele Lesefehler.
 
 ### Überlieferketten, Schritt für Schritt
 
@@ -225,7 +246,7 @@ Die wichtigsten Regeln darin:
 4. Einen Namen antippen: Dann erscheinen die Urteile der Hadithkritiker, jedes mit Buch und Seite.
 5. Unter der Kette stehen andere Stellen mit demselben Hadith. Antippen zum Lesen.
 
-**Gut zu wissen:** Den Knopf gibt es nur bei zehn Ausgaben: al-Buchari, Muslim, Abu Dawud, at-Tirmidhi (Sunan und Ilal), an-Nasai, Muwatta Malik, at-Tayalisi und zwei Ausgaben von Ibn al-Dscharud. Fehlt der Knopf, such den Hadith in einem dieser Bücher. Für Ibn Madscha und Musnad Ahmad hat die Quelle keine Ketten. Die Ketten wurden automatisch zugeordnet und können Fehler enthalten. Eine Kette ist keine Einstufung des Hadith. Die Datei mit den Ketten (57 MB) kommt bei der Einrichtung mit.
+**Gut zu wissen:** Den Knopf gibt es nur bei zehn Ausgaben: al-Buchari, Muslim, Abu Dawud, at-Tirmidhi (Sunan und Ilal), an-Nasai, Muwatta Malik, at-Tayalisi und zwei Ausgaben von Ibn al-Dscharud. Fehlt der Knopf, such den Hadith in einem dieser Bücher. Mit OpenITI haben auch acht seiner Hadith-Werke den Knopf. Für Ibn Madscha und Musnad Ahmad hat die Quelle keine Ketten. Die Ketten wurden automatisch zugeordnet und können Fehler enthalten. Eine Kette ist keine Einstufung des Hadith. Die Datei mit den Ketten (57 MB) kommt bei der Einrichtung mit.
 
 ## Empfohlene Einstellungen
 

@@ -6,7 +6,7 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 
 **Ziel:** Eine offene, nicht kommerzielle Bibliothek islamischer Texte, die jeder offline auf dem eigenen Rechner durchsuchen kann. صدقة جارية
 
-**Stand 25.12.2026:** Shamela ist fertig und geprüft (11.773.526 Einträge, gerechnet in 13,5 Stunden auf zwei AMD R9700). Suchprogramm und KI-Skill gibt es in einer ersten Fassung, getestet nur auf einem Linux-Rechner. OpenITI folgt danach. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
+**Stand 26.12.2026:** Beide Bibliotheken sind fertig und geprüft: Shamela (8.587 Bücher, 11.773.526 Einträge, gerechnet in 13,5 Stunden auf zwei AMD R9700) und OpenITI (9.507 Werke, 7.852.978 Einträge, 9 Stunden 14 Minuten). Das Suchprogramm kann beide zusammen durchsuchen. Suchprogramm und KI-Skill gibt es in einer ersten Fassung, getestet nur auf einem Linux-Rechner. Wie alles getestet wurde, mit Grenzen und Fehlern: **[METHODS.de.md](METHODS.de.md)**.
 
 > ## ⚠️ Du brauchst genau dieses Suchmodell (Embedding-Modell)
 >
@@ -16,7 +16,7 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 >
 > Nicht verwechseln mit dem *Sprachmodell*, das Antworten schreibt. Das ist freiwillig und frei wählbar.
 
-## Stell es dirwie einen Bibliothekar vor
+## Stell es dir wie einen Bibliothekar vor
 
 Du stellst eine Frage, der Bibliothekar geht an die Regale und bringt dir die passenden Seiten, jede mit Buch, Verfasser, Band und Seite. Lesen und beurteilen musst du selbst. Es ist **keine allwissende Maschine und gibt keine Fatwas**. Es ist ein Werkzeug zum Recherchieren und Nachschlagen.
 
@@ -28,14 +28,14 @@ Du stellst eine Frage, der Bibliothekar geht an die Regale und bringt dir die pa
 | Du musst den arabischen Fachbegriff kennen | Du kannst in deiner Sprache fragen, ein Sprachmodell überträgt die Frage ins Arabische |
 | Du öffnest ein Buch nach dem anderen | 8.587 Bücher auf einmal, in Sekunden |
 | Du musst selbst herausfinden, woher eine Stelle stammt | Jeder Treffer nennt Verfasser, Todesjahr, Band und Seite, soweit die Quelle sie angibt |
-| Eingrenzen ist mühsam | Eingrenzen nach Gebiet, Rechtsschule, Epoche, Verfasser oder einzelnem Buch |
+| Eingrenzen ist mühsam | Eingrenzen nach Gebiet, Rechtsschule, Epoche, Verfasser, einzelnem Buch oder eigener Büchersammlung |
 | Zu groß, als dass ein KI-Assistent alles lesen könnte | Der Assistent bekommt nur die passenden Stellen und kann mit Fundstellen antworten statt aus dem Gedächtnis |
 
 Um ein Buch von Anfang bis Ende zu lesen, ist der reine Text weiterhin besser. Dafür das Buch selbst öffnen.
 
 ## Loslegen
 
-**Einrichten:** ZIP entpacken, `skill/shamela-search` öffnen und `start-windows.bat` oder `start-mac.command` doppelklicken (Linux: `bash start-linux.sh`). Es fragt einmal nach und macht den Rest.
+**Einrichten:** ZIP entpacken, `skill/shamela-search` öffnen und `start-windows.bat` oder `start-mac.command` doppelklicken (Linux: `bash start-linux.sh`). Es fragt einmal nach und macht den Rest. Die zweite Bibliothek kommt mit `python3 start.py --openiti` dazu.
 
 **[Schritt-für-Schritt-Anleitung](docs/ANLEITUNG.de.md)**: einrichten, gut suchen und einen lokalen oder Cloud-Assistenten verbinden (Browserseite, MCP, Skill).
 
@@ -52,10 +52,10 @@ Alles läuft offline zu Hause, ohne Cloud-Dienst. Die Browserseite gibt es auf D
 | Überlappung | nur wenn mitten im Satz geschnitten wird | sonst unnötige Wiederholung |
 | Buch und Kapitel | als Angabe gespeichert, nicht im Suchtext | im Suchtext brachte es keinen Nutzen |
 | Fußnoten | eigene, gekennzeichnete Einträge | fehlten in Version 1 |
-| Shamela und OpenITI | getrennte Datenbanken | jeder soll wählen können |
+| Shamela und OpenITI | getrennte Datenbanken, eine Suche | jeder kann eine wählen oder beide durchsuchen |
 | Versionen | 2048 Dimensionen int8 (Standard), 1024 int8 (klein) | Standard ohne messbaren Verlust |
 
-Die Regeln für Hadithe und Abschnitte sind bisher nur für Shamela festgelegt. OpenITI wird gesondert entschieden.
+Für OpenITI gelten dieselben Regeln: in 1.150 Werken ein Eintrag je Hadith und in 235 biografischen Werken ein Eintrag je Person.
 
 ## Was man erwarten kann
 
@@ -91,13 +91,26 @@ Außerdem haben wir etwa 120 bekannte Verfasser gesucht. **Kein eigenes Buch** f
 
 Manche kommen nur in Büchern über sie oder gegen sie vor. Die Namen haben wir selbst ausgesucht, und andere Schreibweisen können übersehen worden sein. Das ist eine Zählung und kein Urteil über einen Verfasser oder eine Richtung.
 
-**Eine zweite Datenbank mit Texten aus [OpenITI](https://openiti.org) ist geplant und wird später hochgeladen**, getrennt von dieser. Ihr Verzeichnis nennt 9.539 Dateien, viele davon ebenfalls aus Shamela. Es enthält schiitische, zaiditische und ibaditische Sammlungen, Ibn Arabi, asch-Scharani und Sayyid Qutbs *Fi Zilal al-Quran*. Auch dort bleiben Lücken: al-Banna, al-Qaradawi und Taqi ad-Din an-Nabhani haben wir darin nicht gefunden.
+### Die zweite Bibliothek: OpenITI
+
+[Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2) enthält 9.507 Werke aus [OpenITI](https://openiti.org). Etwa 2.189 davon stehen auch in Shamela. Dazu kommen 690 persische Werke, schiitische, zaiditische und ibaditische Sammlungen, Ibn Arabi, asch-Scharani und Sayyid Qutbs *Fi Zilal al-Quran*. Lücken bleiben: al-Banna, al-Qaradawi und Taqi ad-Din an-Nabhani haben wir darin nicht gefunden.
+
+**Hilft es, beide zu durchsuchen?** Wir haben 760 gleiche Fragen zu Stellen aus beiden Bibliotheken gestellt, mit Stichwortsuche. So oft stand die gesuchte Stelle unter den ersten zehn:
+
+| Frage auf | Nur Shamela | Nur OpenITI | Beide |
+|---|---|---|---|
+| Arabisch | 31 % | 36 % | 41 % |
+| Deutsch | 19 % | 23 % | 24 % |
+
+Bei Deutsch ist der Vorsprung vor OpenITI allein zu klein, um sicher zu sein. Weißt du, in welcher Bibliothek ein Buch steht, such nur dort: Stellen aus Shamela wurden in Shamela allein zu 40 % gefunden, in beiden zusammen zu 36 %, Stellen aus OpenITI zu 52 % und 46 %. Diese Fragen waren schwerer als die oben, die beiden Tabellen sind also nicht vergleichbar.
+
+**Fachgebiete in OpenITI:** Bei vielen Werken fehlen sie in der Quelle. Wir haben die Lücken gefüllt und alles gekennzeichnet: **S** = vom gleichen Buch in Shamela übernommen (3.930 Werke), **\*** = von einem Sprachmodell vermutet (2.935 Werke, etwa jedes vierte falsch), **✎** = von dir gewählt. 812 Werke haben weiterhin keines.
 
 ## Benutzen
 
-[`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet. Es kann auch einen Vers in fünf Tafsiren nachschlagen, nur in einzelnen Werken suchen und für zehn Hadith-Ausgaben Überlieferketten und Parallelstellen zeigen.
+[`skill/shamela-search/`](skill/shamela-search) enthält das Suchprogramm mit Browserseite, einen Anschluss für Chatprogramme (MCP) und eine Anleitung, die ein KI-Assistent selbst lesen kann. Bisher nur auf einem Linux-Rechner getestet. Es kann auch einen Vers in fünf Tafsiren nachschlagen, nur in einzelnen Werken oder in **deinen eigenen Sammlungen** suchen und für zehn Hadith-Ausgaben in Shamela und acht in OpenITI Überlieferketten und Parallelstellen zeigen. OpenITI-Werke ohne Fachgebiet kannst du selbst einordnen.
 
-Die Daten (Texte, Vektoren, Indexe) liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2). Anleitung für Nutzer: [docs/ANLEITUNG.de.md](docs/ANLEITUNG.de.md).
+Die Daten (Texte, Vektoren, Indexe) liegen auf Hugging Face: [Maktabati/shamela-v2](https://huggingface.co/datasets/Maktabati/shamela-v2) und [Maktabati/openiti-v2](https://huggingface.co/datasets/Maktabati/openiti-v2). Anleitung für Nutzer: [docs/ANLEITUNG.de.md](docs/ANLEITUNG.de.md).
 
 ## Hardware
 
