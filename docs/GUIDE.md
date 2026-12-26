@@ -76,12 +76,12 @@ The program also builds a search file on your computer, so plan about 42 GB for 
 
 ## Choose your books by clicking
 
-You do not need the whole library. At the first start a page opens in your browser. It is reachable only from your own computer, and nothing is downloaded before you press the button.
+You do not need the whole library. At the first start a page opens in your browser. It is reachable only from your own computer, and nothing is downloaded before you press the button. At the beginning nothing is chosen. Exactly what has a tick is downloaded, and the bar at the bottom always shows how many books you have chosen and how large they are.
 
 ![The page for choosing books](choose-books.jpg)
 
-1. **Switch between the two libraries at the top** and choose from Shamela, from OpenITI or from both. Many works are in both libraries.
-2. **Take a ready-made collection:**
+1. **Switch between the two libraries at the top.** Your ticks in the other library stay. Many works are in both.
+2. **Tick whole groups:** ready-made collections or subjects. Another click takes the group out again. A dash in the box means that only some of its books are chosen.
 
 | Collection | Shamela: books | Download | Disk | OpenITI: works | Download | Disk |
 |---|---|---|---|---|---|---|
@@ -90,8 +90,8 @@ You do not need the whole library. At the first start a page opens in your brows
 | Early works, authors up to 600 AH | 2,306 | 17 GB | 16 GB | 3,272 | 6 GB | 15 GB |
 | Hadith and tafsir of all periods | 1,779 | 9 GB | 20 GB | 2,155 | 16 GB | 16 GB |
 
-3. **Or put together your own:** narrow the list to a period or subject, search for a title or author in Arabic (in OpenITI also in Latin letters), and tick single books or all books in the list.
-4. **Books without a year of death** have a list of their own (2,428 books in Shamela, 1,008 works in OpenITI, many by authors of today). They are not part of the collections up to 600 and up to 1300.
+3. **Or look for single books:** narrow the list to a period or subject, search for a title or author in Arabic (in OpenITI also in Latin letters), and tick single books or all books in the list. Search and filters only change what you see, not your choice.
+4. **Books without a year of death** are a group of their own (2,428 books in Shamela, 1,008 works in OpenITI, many by authors of today). They are not part of the collections up to 600 and up to 1300.
 
 The figures are for one library alone and include the embedding model; the space also includes the program. With both libraries these come only once. In OpenITI some subjects were guessed by a language model (marked *) and 812 works have none. The program packages are downloaded in addition. The Quran is always included.
 

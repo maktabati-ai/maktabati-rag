@@ -82,12 +82,12 @@ Gerechnet wurde die Datenbank auf zwei AMD Radeon AI PRO R9700 (je 32 GB) in 13,
 
 ## Bücher per Klick auswählen
 
-Du brauchst nicht die ganze Bibliothek. Beim ersten Start öffnet sich eine Seite im Browser. Sie ist nur von deinem eigenen Rechner aus erreichbar, und vor dem Klick auf „Herunterladen“ wird nichts geladen.
+Du brauchst nicht die ganze Bibliothek. Beim ersten Start öffnet sich eine Seite im Browser. Sie ist nur von deinem eigenen Rechner aus erreichbar, und vor dem Klick auf „Herunterladen“ wird nichts geladen. Am Anfang ist nichts ausgewählt. Geladen wird genau das, was ein Häkchen hat, und die Leiste unten zeigt immer, wie viele Bücher du gewählt hast und wie groß sie sind.
 
 ![Die Auswahlseite](choose-books.de.jpg)
 
-1. **Wechsle oben zwischen den beiden Bibliotheken** und wähle aus Shamela, aus OpenITI oder aus beiden. Viele Werke stehen in beiden.
-2. **Nimm eine fertige Zusammenstellung:**
+1. **Wechsle oben zwischen den beiden Bibliotheken.** Deine Häkchen in der anderen Bibliothek bleiben erhalten. Viele Werke stehen in beiden.
+2. **Kreuze ganze Gruppen an:** fertige Zusammenstellungen oder Fachgebiete. Noch ein Klick nimmt die Gruppe wieder heraus. Ein Strich im Kästchen heißt, dass nur ein Teil der Bücher gewählt ist.
 
 | Zusammenstellung | Shamela: Bücher | Download | Platte | OpenITI: Werke | Download | Platte |
 |---|---|---|---|---|---|---|
@@ -96,8 +96,8 @@ Du brauchst nicht die ganze Bibliothek. Beim ersten Start öffnet sich eine Seit
 | Frühe Werke, Verfasser bis 600 n. H. | 2.306 | 17 GB | 16 GB | 3.272 | 6 GB | 15 GB |
 | Hadith und Tafsir aus allen Epochen | 1.779 | 9 GB | 20 GB | 2.155 | 16 GB | 16 GB |
 
-3. **Oder stell dir selbst etwas zusammen:** Grenze die Liste nach Epoche oder Fachgebiet ein, suche auf Arabisch nach Titel oder Verfasser (in OpenITI auch in lateinischer Schrift) und hake einzelne Bücher oder die ganze Liste an.
-4. **Bücher ohne Todesjahr** haben eine eigene Liste (2.428 Bücher in Shamela, 1.008 Werke in OpenITI, viele von heutigen Autoren). In den Zusammenstellungen bis 600 und bis 1300 sind sie nicht enthalten.
+3. **Oder suche einzelne Bücher:** Grenze die Liste nach Epoche oder Fachgebiet ein, suche auf Arabisch nach Titel oder Verfasser (in OpenITI auch in lateinischer Schrift) und hake einzelne Bücher oder die ganze Liste an. Suche und Filter ändern nur, was du siehst, nicht deine Auswahl.
+4. **Bücher ohne Todesjahr** sind eine eigene Gruppe (2.428 Bücher in Shamela, 1.008 Werke in OpenITI, viele von heutigen Autoren). In den Zusammenstellungen bis 600 und bis 1300 sind sie nicht enthalten.
 
 Die Zahlen gelten für eine Bibliothek allein und enthalten das Suchmodell, der Platz auch das Programm. Bei beiden Bibliotheken kommt das nur einmal dazu. In OpenITI hat ein Sprachmodell einige Fachgebiete vermutet (mit * markiert), 812 Werke haben keines. Die Programmpakete werden zusätzlich geladen. Der Koran ist immer dabei.
 
