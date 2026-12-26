@@ -40,4 +40,4 @@ W={
 'keyword index: {a} of {n}':('Wortsuche: {a} von {n}','kelime dizini: {a} / {n}'),
 }
 def num(n,k=0): x=f'{n:,.{k}f}'; return x if I is None else x.translate({44:'.',46:','})
-def say(x,**k): return (W[x][I] if I is not None and x in W else x).format(**k)
+def say(x,/,**k): return (W[x][I] if I is not None and x in W else x).format(**k)

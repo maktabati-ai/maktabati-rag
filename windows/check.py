@@ -1,5 +1,6 @@
 """Checks the installed Windows program: demo library, search, then a small choice from both libraries through the page for choosing books.
-    python check.py <folder of the installed program>"""
+    python check.py <folder of the installed program>
+    Always run it with an empty SHAMELA_DATA too: only then the search files are built from the beginning."""
 import json,os,re,signal,subprocess,sys,time,urllib.request as u
 A=os.path.abspath(sys.argv[1]); START=[os.path.join(A,'python','python.exe'),os.path.join(A,'app','start.py')] if os.name=='nt' else [sys.executable,os.path.join(A,'start.py')]
 env=dict(os.environ,PYTHONUTF8='1',PYTHONUNBUFFERED='1',MAKTABATI_APP='1',PYTHONNOUSERSITE='1'); env.setdefault('SHAMELA_PYTHON',START[0]); PORT=env.get('PORT','8600')
