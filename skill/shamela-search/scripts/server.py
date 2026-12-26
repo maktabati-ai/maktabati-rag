@@ -6,7 +6,7 @@ HOST=[h.strip() for h in os.environ.get('HOST','127.0.0.1').split(',') if h.stri
 ERLAUBT={f'{h}:{PORT}' for h in ('127.0.0.1','localhost',*HOST,*os.environ.get('EXTRA_HOSTS','').split(',')) if h}|{h.strip() for h in os.environ.get('EXTRA_HOSTS','').split(',') if h.strip()}
 def modell():
     p=C.model_path() or sys.exit('Embedding model not found. Run check.py'); g=os.environ.get('DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
-    return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16 if g!='cpu' else torch.float32,'attn_implementation':'sdpa'},local_files_only=True)
+    return SentenceTransformer(p,device=g,model_kwargs={'dtype':torch.bfloat16,'attn_implementation':'sdpa'},local_files_only=True)
 from tafsir import Tafsir; from verse import Verses; from isnad import Isnad
 KERNE=int(os.environ.get('THREADS') or min(8,os.cpu_count() or 4)); S=S1=Suche(kerne=KERNE); ZWEI=None
 if C.SECOND:
