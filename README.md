@@ -80,7 +80,7 @@ Plain text is still better for reading a whole book from beginning to end. For t
 
 ## Get started
 
-**Install:** download `shamela-search.zip` from the [latest release](https://github.com/maktabati-ai/maktabati-rag/releases/latest), unpack it and double-click `start-windows.bat` or `start-mac.command` (Linux: `bash start-linux.sh`). A page opens where you choose your books. The program does the rest. The second library, OpenITI, is on the same page.
+**Install on Windows:** download `Maktabati-Setup.exe` from the [latest release](https://github.com/maktabati-ai/maktabati-rag/releases/latest) and double-click it. Python is already inside. **On Linux and Mac:** download `shamela-search.zip` there, unpack it and start `bash start-linux.sh` or double-click `start-mac.command`. A page opens where you choose your books. The program does the rest. The second library, OpenITI, is on the same page.
 
 **Choose your books by clicking.** You do not need everything: choose from Shamela, OpenITI or both. Take the classical heritage up to 1300 AH, the early works up to 600 AH, only hadith and tafsir, or tick single books in the list. The size is shown before you start. [More about it](docs/GUIDE.md#choose-your-books-by-clicking)
 
@@ -93,6 +93,14 @@ The [online demo](https://huggingface.co/spaces/Maktabati/shamela-search) is onl
 **[Step-by-step guide](docs/GUIDE.md)**: install, search well, and connect a local or cloud AI assistant (web page, MCP, skill).
 
 Everything runs offline at home, without a cloud service. The menu of the web page comes in English, Arabic, Turkish and German.
+
+## Take part
+
+The main work of this project is the **databases**: the books, already turned into searchable vectors. So that nobody has to wait for a developer before using them, we add a program that works right away. It is **an example, not the final word**, and everyone is welcome to make it better for all.
+
+- **Something does not work, or you have an idea?** [Open an issue](https://github.com/maktabati-ai/maktabati-rag/issues). You do not need to be a programmer.
+- **You can write Python or HTML?** Change the files in [`skill/shamela-search`](skill/shamela-search) and send a pull request. The search page is one file, [`page.html`](skill/shamela-search/scripts/page.html), the search itself is [`kern.py`](skill/shamela-search/scripts/kern.py). [What to watch for](CONTRIBUTING.md)
+- **You would rather build your own program?** Please do. The databases are on Hugging Face ([Shamela](https://huggingface.co/datasets/Maktabati/shamela-v2), [OpenITI](https://huggingface.co/datasets/Maktabati/openiti-v2)), and [way 5 of the guide](docs/GUIDE.md#way-5-your-own-program) shows how to begin. Free for non-commercial use.
 
 ## Main decisions
 

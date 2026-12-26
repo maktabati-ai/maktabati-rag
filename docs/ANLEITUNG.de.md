@@ -105,7 +105,7 @@ Die Zahlen gelten für eine Bibliothek allein und enthalten das Suchmodell, der 
 
 **Warum ist der Download manchmal größer als die gewählten Bücher?** In einer Datendatei stehen mehrere Bücher. Bei Shamela sind die Dateien nach Fachgebiet sortiert, bei OpenITI nach Todesjahr. Das Programm lädt jede Datei, in der mindestens eines deiner Bücher steht, behält diese Bücher und löscht den Rest sofort. Dateien ohne eines deiner Bücher werden nicht geladen.
 
-**Anders überlegt?** `python3 start.py --choose` öffnet die Seite wieder mit deiner letzten Auswahl. Dateien, deren Bücher gleich bleiben, werden nicht noch einmal geladen. Die neue Auswahl bekommt einen eigenen Ordner; den alten löscht das Programm nicht (zum Beispiel `own-…`, `classical` oder `openiti-own-…` in `shamela-data`), das kannst du selbst tun. Ohne Browser: `python3 start.py --package classical` (oder `early`, `hadith`, `all`); mit `--openiti` bekommst du auch denselben Teil von OpenITI.
+**Anders überlegt?** Klicke auf der Suchseite auf „Andere Bücher auswählen“ oder starte `python3 start.py --choose`. Die Seite öffnet sich wieder mit deiner letzten Auswahl. Dateien, deren Bücher gleich bleiben, werden nicht noch einmal geladen. Die neue Auswahl bekommt einen eigenen Ordner; den alten löscht das Programm nicht (zum Beispiel `own-…`, `classical` oder `openiti-own-…` in `shamela-data`), das kannst du selbst tun. Ohne Browser: `python3 start.py --package classical` (oder `early`, `hadith`, `all`); mit `--openiti` bekommst du auch denselben Teil von OpenITI.
 
 ## Wenig Platz? Mit der kleinen Demo-Bibliothek anfangen
 
@@ -123,7 +123,9 @@ Das nimmt den vollständigen Koran und 59 bekannte Werke, darunter fünf Tafsire
 
 ## Schritt 1: Mit einem Befehl einrichten und starten
 
-Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10, bis zu 62 GB freien Platz (weniger, wenn du nur einen Teil der Bücher auswählst) und Zeit für den Download.
+**Windows:** `Maktabati-Setup.exe` aus der [neuesten Version](https://github.com/maktabati-ai/maktabati-rag/releases/latest) laden und doppelklicken. Python und alle Programmpakete sind enthalten, Administratorrechte sind nicht nötig. Windows warnt vielleicht vor einem unbekannten Programm, weil die Datei keine bezahlte Signatur hat: auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. Danach startest du die Suche mit dem Symbol „Maktabati“ auf dem Desktop. Dabei öffnet sich auch ein schwarzes Fenster, lass es offen, solange du suchst. Entfernen geht über die Windows-Einstellungen; deine Bücher bleiben im Ordner `shamela-data`, bis du ihn löschst.
+
+**Linux und Mac** (und Windows ohne Installationsdatei): Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10, bis zu 62 GB freien Platz (weniger, wenn du nur einen Teil der Bücher auswählst) und Zeit für den Download.
 
 1. `shamela-search.zip` aus der [neuesten Version](https://github.com/maktabati-ai/maktabati-rag/releases/latest) laden und entpacken.
 2. Den Ordner `shamela-search` öffnen. (Wer das ganze Projekt geladen hat, findet ihn unter `skill/shamela-search`.)
@@ -131,7 +133,7 @@ Du brauchst [Python](https://www.python.org/downloads/) ab Version 3.10, bis zu 
 
 | System | So geht es |
 |---|---|
-| Windows | Doppelklick auf `start-windows.bat` |
+| Windows ohne Installationsdatei | Doppelklick auf `start-windows.bat` |
 | Mac | Doppelklick auf `start-mac.command` |
 | Linux | `bash start-linux.sh` |
 
@@ -160,7 +162,7 @@ Such dir **einen** Weg aus. Das Suchprogramm aus Schritt 1 muss dabei auf demsel
 
 ### Weg 1: Nur die Browserseite
 
-http://127.0.0.1:8600 öffnen, fragen, lesen. Das Menü gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Die Bücher bleiben arabisch, sie werden nicht übersetzt. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen unter „Einzelne Werke auswählen“ nur in bestimmten Büchern suchen oder eigene Sammlungen anlegen (siehe unten). Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
+http://127.0.0.1:8600 öffnen, fragen, lesen. Das Menü gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Die Bücher bleiben arabisch, sie werden nicht übersetzt. Oben steht, welche Bücher auf deinem Rechner sind. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen, unter „Liste meiner Bücher“ nur in bestimmten Büchern suchen oder eigene Sammlungen anlegen (siehe unten). Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
 
 Ohne Sprachmodell geht das auch, dann am besten auf Arabisch fragen. Mit einem lokalen Sprachmodell (Einstellung `LLM_URL`, siehe [setup.md](../skill/shamela-search/references/setup.md)) versteht die Seite Fragen in anderen Sprachen besser und kann eine Antwort mit Fundstellen schreiben. Rückfragen kann sie noch nicht, dafür Weg 2 oder 3 nehmen.
 
@@ -258,7 +260,7 @@ Die wichtigsten Regeln darin:
 | die **Überlieferkette (Isnad)** eines Hadith sehen | Knopf „Kette und Parallelstellen“ unter dem Hadith | „Zeig die Kette des Hadith über die Absichten in Sahih Muslim“ |
 | etwas über einen **Überlieferer** lesen | Namen in der Kette antippen | „Was sagten die Kritiker über Yahya ibn Said al-Ansari?“ |
 | **denselben Hadith woanders** finden | steht unter der Kette | „Wo steht dieser Hadith noch?“ |
-| nur einen Gelehrten befragen | „Einzelne Werke auswählen“ und den Namen eintippen | „Was sagt al-Ghazali zu …? Such nur in seinen Büchern“ |
+| nur einen Gelehrten befragen | „Liste meiner Bücher“ und den Namen eintippen | „Was sagt al-Ghazali zu …? Such nur in seinen Büchern“ |
 | jede Fundstelle eines Fachworts | geht dort noch nicht | „Liste alle Stellen auf, an denen الاستصلاح in al-Mustasfa steht“ |
 | ein Zitat prüfen | geht dort noch nicht | „Steht dieser Satz genau so im Buch?“ |
 | nur in **deiner eigenen Sammlung** suchen | die Sammlung über der Suche antippen | „Such nur in meiner Sammlung Neue Rechtsfragen“ |
@@ -273,7 +275,7 @@ Du kannst Bücher unter einem eigenen Namen zusammenstellen, zum Beispiel „Neu
 3. Darunter nach Titel, Verfasser oder Fachgebiet suchen und auf **+** tippen. „Alle gezeigten hinzufügen“ nimmt die ganze Liste, zum Beispiel alle Bücher eines Gelehrten.
 4. Zurück auf der Suchseite die Sammlung antippen. Dann wird nur in ihren Büchern gesucht. Mehrere Sammlungen auf einmal gehen auch. Die anderen Filter gelten dann nicht.
 
-Noch schneller: unter „Einzelne Werke auswählen“ Bücher antippen und „Auswahl als Sammlung speichern“ wählen. Ein Buch darf in mehreren Sammlungen stehen, auch aus beiden Bibliotheken. Nichts wird neu gerechnet, und die Bücher bleiben unverändert. Die Sammlungen liegen nur auf deinem Rechner, in `extra/my_collections.json` im Datenordner. In der kleinen Probe gibt es diese Funktion nicht.
+Noch schneller: unter „Liste meiner Bücher“ Bücher antippen und „Auswahl als Sammlung speichern“ wählen. Ein Buch darf in mehreren Sammlungen stehen, auch aus beiden Bibliotheken. Nichts wird neu gerechnet, und die Bücher bleiben unverändert. Die Sammlungen liegen nur auf deinem Rechner, in `extra/my_collections.json` im Datenordner. In der kleinen Probe gibt es diese Funktion nicht.
 
 ### Mit OpenITI als zweiter Bibliothek
 
@@ -333,7 +335,7 @@ In einem zweiten Test mit 100 neuen Fragen fanden drei Sprachmodelle (12B bis 31
 
 - **Gelehrten oder Buch nennen.** Beispiel al-Ghazali und Masalih al-Mursala: Sechs Suchen in der ganzen Bibliothek fanden keine der 31 Stellen, an denen das Fachwort in drei seiner Bücher steht. Nur in seinen Büchern gesucht: 18. Mit der Fundstellenliste: alle 31. (Ein einzelnes Beispiel.)
 - **Nach einem Vers oder Koranwort fragen:** Das Programm schlägt den Vers zusätzlich in fünf festen Tafsiren nach (at-Tabari, al-Baghawi, ar-Razi, al-Qurtubi, Ibn Kathir) und sucht dort auch das eigene Ergebnis des Verfassers. Die Liste steht in `scripts/tafsirs.json` und lässt sich ändern. Der Block erscheint nicht, wenn du ein Gebiet, eine Epoche oder einzelne Werke gewählt hast.
-- **Einzelne Werke auswählen:** Auf der Seite unter „Einzelne Werke auswählen“ nach Titel oder Verfasser suchen, auch ungefähr in lateinischer Schrift (Tabari, Buchari), oder eine Rubrik durchblättern. Dann wird nur in diesen Werken gesucht.
+- **Nur bestimmte Bücher:** Auf der Seite unter „Liste meiner Bücher“ nach Titel oder Verfasser suchen, auch ungefähr in lateinischer Schrift (Tabari, Buchari), oder eine Rubrik durchblättern. Dann wird nur in diesen Werken gesucht.
 - **Rechtsschule, Zeit oder Lage nennen**, wenn sie wichtig ist.
 - Bei sehr allgemeinen Fragen fragt das Sprachmodell zurück.
 
