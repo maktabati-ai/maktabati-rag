@@ -4,7 +4,7 @@ python prepare.py --large    also uses the 2048 vectors
 python prepare.py --hnsw     also builds the fast index for the whole library (needs about 15 GB more disk space; 33 minutes with 30 threads on our machine)
 python prepare.py --parts 3  trial with the Quran and the first 3 files
 Finished steps are kept, so it can be started again after an interruption."""
-import argparse,json,os,sqlite3,sys,time
+import argparse,json,os,signal,sqlite3,sys,time
 import numpy as np, pyarrow.parquet as pq
 from concurrent.futures import ProcessPoolExecutor
 from textnorm import stichwort
@@ -26,7 +26,7 @@ def keywords(F,N,threads):
     tmp=C.KEYWORDS+'.tmp'
     if os.path.exists(tmp): os.remove(tmp)
     c=sqlite3.connect(tmp,isolation_level=None); c.executescript("pragma page_size=8192; pragma journal_mode=off; pragma synchronous=off; pragma cache_size=-1000000; create virtual table t using fts5(x,b,content='',tokenize='unicode61'); insert into t(t,rank) values('hashsize',500000000);"); n0=0; t0=time.time()
-    with ProcessPoolExecutor(threads) as e:
+    with ProcessPoolExecutor(threads,initializer=signal.signal,initargs=(signal.SIGINT,signal.SIG_DFL)) as e:      # Ctrl+C ends the helpers without a long error text
         for a in range(0,len(F),2*threads):                       # small groups keep memory low
             for n,x,b in e.map(words,[d['datei'] for d in F[a:a+2*threads]]):
                 c.execute('begin'); c.executemany('insert into t(rowid,x,b) values(?,?,?)',zip(range(n0,n0+len(x)),x,b)); c.execute('commit'); n0+=len(x)
@@ -39,6 +39,7 @@ def hnsw(N,threads):
     for a in range(0,N,200000): b=min(N,a+200000); i.add(np.arange(a,b,dtype=np.uint64),np.array(M[a:b]),threads=threads); print(f'index {b:,} of {N:,} ({time.time()-t:.0f} s)',flush=True)
     i.save(C.HNSW+'.tmp'); os.replace(C.HNSW+'.tmp',C.HNSW); print(say('finished: {x}',x=os.path.basename(C.HNSW)),flush=True)
 if __name__=='__main__':
+    sys.excepthook=lambda t,v,b:None if t is KeyboardInterrupt else sys.__excepthook__(t,v,b)
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--large',action='store_true'); p.add_argument('--hnsw',action='store_true'); p.add_argument('--parts',type=int); p.add_argument('--threads',type=int,default=max(1,(os.cpu_count() or 4)-2)); a=p.parse_args()
     L=C.names(a.parts); need=['vectors_1024_int8']+(['vectors_2048_int8'] if a.large else []); miss=[f'{o}/{n}.parquet' for o in ['text']+need for n in L if not os.path.exists(os.path.join(C.DATA,o,n+'.parquet'))]
     if miss: sys.exit(f'{len(miss)} files are missing in {C.DATA}, for example {miss[:3]}')
