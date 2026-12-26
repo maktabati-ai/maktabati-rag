@@ -1,0 +1,16 @@
+de
+  glimmer  Platz1  18  Top10  44  Gebiet dabei  78 %  Fehler 0
+  gemma31  Platz1  17  Top10  39  Gebiet dabei  73 %  Fehler 0   gegen Glimmer -5 [-10; +2]
+  gemma12  Platz1  13  Top10  34  Gebiet dabei  76 %  Fehler 0   gegen Glimmer -10 [-17; -3]
+
+WARUM de
+  glimmer  Suchwoerter 13.2, davon in der gesuchten Stelle 22 % | nur Bedeutung 41, nur Stichwort 23, beides 44, beides mit Filtern des Modells 37
+           Gebiete je Frage 1.8, richtiges dabei 78 %, zuerst 66 % | Rechtsschule gesetzt 12, Verfasser 28, Vers 12, zerlegt 156, zu allgemein 0 | Filter: 5 gewonnen, 17 verloren | haeufigste [('fiqh', 83), ('hadith', 74), ('history', 53), ('quran', 28)]
+  gemma31  Suchwoerter 13.7, davon in der gesuchten Stelle 22 % | nur Bedeutung 43, nur Stichwort 24, beides 39, beides mit Filtern des Modells 29
+           Gebiete je Frage 1.6, richtiges dabei 73 %, zuerst 63 % | Rechtsschule gesetzt 16, Verfasser 27, Vers 14, zerlegt 142, zu allgemein 3 | Filter: 3 gewonnen, 20 verloren | haeufigste [('fiqh', 76), ('hadith', 59), ('history', 48), ('quran', 27)]
+  gemma12  Suchwoerter 12.3, davon in der gesuchten Stelle 20 % | nur Bedeutung 39, nur Stichwort 18, beides 34, beides mit Filtern des Modells 28
+           Gebiete je Frage 1.9, richtiges dabei 76 %, zuerst 59 % | Rechtsschule gesetzt 13, Verfasser 29, Vers 9, zerlegt 31, zu allgemein 65 | Filter: 3 gewonnen, 13 verloren | haeufigste [('fiqh', 96), ('hadith', 74), ('history', 53), ('aqida', 33)]
+  gemma31 gegen glimmer: gleiche Suchwoerter 43 %, gleiche Gebiete 54 %, nur gemma31 findet 11, nur glimmer 19
+  gemma12 gegen glimmer: gleiche Suchwoerter 37 %, gleiche Gebiete 57 %, nur gemma12 findet 12, nur glimmer 29
+fertig 731 s
+

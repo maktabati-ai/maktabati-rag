@@ -1,0 +1,7 @@
+SPRACHE de, 100 Fragen, Prozent
+  direkt       beides Platz1   6 Top10  22 | nur Bedeutung  22 nur Stichwort   0 | nur Bedeutung, Fachgebiet  31 Buch  80 | gegen glimmer +3 [-4; +10]
+  glimmer_mit  beides Platz1   6 Top10  23 | nur Bedeutung  20 nur Stichwort   8 | nur Bedeutung, Fachgebiet  37 Buch  83 | Gebiet richtig 79 Suchwoerter 8.0 davon in Stelle 22 zu allgemein 0 Fehler 0 | gegen glimmer +4 [+1; +8]
+  glimmer      beides Platz1   6 Top10  19 | nur Bedeutung  21 nur Stichwort   9 | nur Bedeutung, Fachgebiet  36 Buch  87 | Gebiet richtig 80 Suchwoerter 7.8 davon in Stelle 22 zu allgemein 2 Fehler 0
+  gemma31      beides Platz1   9 Top10  21 | nur Bedeutung  20 nur Stichwort   7 | nur Bedeutung, Fachgebiet  41 Buch  85 | Gebiet richtig 76 Suchwoerter 8.6 davon in Stelle 20 zu allgemein 2 Fehler 0 | gegen glimmer +2 [-4; +8]
+  gemma12      beides Platz1   5 Top10  18 | nur Bedeutung  16 nur Stichwort   4 | nur Bedeutung, Fachgebiet  37 Buch  80 | Gebiet richtig 78 Suchwoerter 7.8 davon in Stelle 19 zu allgemein 22 Fehler 0 | gegen glimmer -1 [-9; +7]
+fertig 341 s

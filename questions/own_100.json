@@ -1,0 +1,1057 @@
+{
+ "about": "100 questions written by an AI assistant (Claude) for randomly drawn passages (seed 2612, at most one per book). n = row number of the target passage in the order of index/files.json, zitat = volume/page, buch = book title. left_out = drawn passages without a question: only indexes, footnotes, manuscript lists or word-by-word grammar. Not checked by a scholar.",
+ "questions": [
+  {
+   "stelle": 0,
+   "n": 5926743,
+   "buch": "المجموع شرح المهذب - ط المنيرية",
+   "zitat": "1/337",
+   "de": "Ist die Gebetswaschung gültig, wenn man sie mit der Absicht für ein Gebet macht, das noch gar nicht ansteht, zum Beispiel im Radschab für das Festgebet?",
+   "tr": "Henüz vakti gelmemiş bir namaz için, mesela Recep ayında bayram namazı niyetiyle alınan abdest geçerli midir?",
+   "ar": "هل يصح وضوء من نوى به صلاة لا يدركها كمن توضأ في رجب بنية صلاة العيد؟"
+  },
+  {
+   "stelle": 2,
+   "n": 4473571,
+   "buch": "الفتح الرباني لترتيب مسند الإمام أحمد بن حنبل الشيباني",
+   "zitat": "13/24-25",
+   "de": "Was wird Besuchern Medinas für den Friedhof al-Baqi empfohlen, und wessen Gräber besucht man dort?",
+   "tr": "Medine'yi ziyaret eden kişiye Baki mezarlığı için ne tavsiye edilir ve orada kimlerin kabirleri ziyaret edilir?",
+   "ar": "ما الذي يستحب لزائر المدينة في البقيع ومن الذين تزار قبورهم فيه؟"
+  },
+  {
+   "stelle": 3,
+   "n": 1714555,
+   "buch": "الكتاب الفريد في إعراب القرآن المجيد",
+   "zitat": "2/325-326",
+   "de": "Kann der Vers über die vorsätzliche Tötung eines Gläubigen so verstanden werden, dass jemand ihn wegen seines Glaubens tötet?",
+   "tr": "Bir mümini kasten öldürmekle ilgili ayet, onu imanı sebebiyle öldürmek şeklinde anlaşılabilir mi?",
+   "ar": "هل يحمل الوعيد في آية قتل المؤمن عمدا على من قتله لأجل إيمانه؟"
+  },
+  {
+   "stelle": 4,
+   "n": 3935370,
+   "buch": "ذخيرة العقبى في شرح المجتبى",
+   "zitat": "14/180-181",
+   "de": "Welcher Prophetengefährte litt an Lepra und wurde auf Anordnung Umars mit Koloquinte behandelt?",
+   "tr": "Cüzzam hastalığına yakalanan ve Hz. Ömer'in emriyle ebucehil karpuzuyla tedavi edilen sahabi kimdir?",
+   "ar": "من الصحابي الذي أصابه الجذام فعالجه عمر بالحنظل؟"
+  },
+  {
+   "stelle": 5,
+   "n": 3030126,
+   "buch": "مسند الموطأ للجوهري",
+   "zitat": "245-246",
+   "de": "Was riefen die Gefährten auf dem Weg von Mina nach Arafat, die Talbiya oder den Takbir?",
+   "tr": "Sahabeler Mina'dan Arafat'a giderken telbiye mi yoksa tekbir mi getirirlerdi?",
+   "ar": "ماذا كان الصحابة يقولون في غدوهم من منى إلى عرفة، التلبية أم التكبير؟"
+  },
+  {
+   "stelle": 6,
+   "n": 3197870,
+   "buch": "جامع الأصول",
+   "zitat": "7/244",
+   "de": "Was ist das Tor der Reue im Westen, wie breit ist es und wann wird es geschlossen?",
+   "tr": "Batıdaki tövbe kapısı nedir, genişliği ne kadardır ve ne zaman kapanacaktır?",
+   "ar": "ما هو باب التوبة الذي في جهة المغرب وكم عرضه ومتى يغلق؟"
+  },
+  {
+   "stelle": 7,
+   "n": 3007978,
+   "buch": "السراج المنير في ترتيب أحاديث صحيح الجامع الصغير",
+   "zitat": "2/673-674",
+   "de": "Wie schwer wiegt es, die Gefährten des Propheten zu beschimpfen, und was heißt es, sich an die große Mehrheit zu halten?",
+   "tr": "Sahabeye sövmenin hükmü nedir ve sevâd-ı a'zama uymak ne demektir?",
+   "ar": "ما حكم سب الصحابة وما معنى لزوم السواد الأعظم؟"
+  },
+  {
+   "stelle": 9,
+   "n": 5212259,
+   "buch": "رفع النقاب عن تنقيح الشهاب",
+   "zitat": "4/513-514",
+   "de": "Was meinte asch-Schafii damit, dass die Sunna nicht durch den Koran aufgehoben wird?",
+   "tr": "İmam Şafiî'nin sünnetin Kur'an ile neshedilemeyeceği görüşü nasıl açıklanmıştır?",
+   "ar": "ما مراد الشافعي بمنع نسخ السنة بالقرآن وكيف وجه الأصوليون كلامه؟"
+  },
+  {
+   "stelle": 10,
+   "n": 10328649,
+   "buch": "معجم متن اللغة",
+   "zitat": "3/634",
+   "de": "Woher kommt das arabische Wort für Tomate, und was bedeutet tumtum ursprünglich?",
+   "tr": "Arapçadaki domates (tamatim) kelimesi nereden gelir ve tımtım ne demektir?",
+   "ar": "ما أصل كلمة الطماطم وما معنى الطمطم في اللغة؟"
+  },
+  {
+   "stelle": 12,
+   "n": 7247296,
+   "buch": "فتاوى اللجنة الدائمة - المجموعة الأولى",
+   "zitat": "14/23-24",
+   "de": "Ich habe vor Jahren jemandem Geld nicht zurückgegeben und ihn bedroht. Jetzt bereue ich es, kenne aber weder Namen noch Adresse. Was soll ich tun?",
+   "tr": "Yıllar önce birinin parasını geri vermedim ve onu tehdit ettim. Şimdi pişmanım ama adamı da adresini de bilmiyorum, ne yapmalıyım?",
+   "ar": "أكلت مال رجل وهددته ثم ندمت ولا أعرف اسمه ولا عنوانه فكيف أبرئ ذمتي؟"
+  },
+  {
+   "stelle": 13,
+   "n": 704081,
+   "buch": "تفسير الراغب الأصفهاني",
+   "zitat": "1/70",
+   "de": "Hat das arabische Alphabet 28 oder 29 Buchstaben, und zählt das Alif mit?",
+   "tr": "Arap alfabesinde 28 harf mi 29 harf mi vardır, elif sayılır mı?",
+   "ar": "هل حروف الهجاء ثمانية وعشرون أم تسعة وعشرون وهل تعد الألف منها؟"
+  },
+  {
+   "stelle": 14,
+   "n": 10816752,
+   "buch": "مجلة الرسالة",
+   "zitat": "234/20",
+   "de": "Wie haben Landschaft und Klima des Nildeltas die Menschen im alten Ägypten geprägt?",
+   "tr": "Nil deltasının coğrafyası ve iklimi eski Mısır halkını nasıl etkilemiştir?",
+   "ar": "كيف أثرت طبيعة الدلتا ومناخها في سكان مصر القديمة؟"
+  },
+  {
+   "stelle": 15,
+   "n": 4377750,
+   "buch": "شرح الأربعين النووية - العباد",
+   "zitat": "33/20",
+   "de": "Stimmt es, dass nur bestimmte auserwählte Menschen Freunde Gottes (Wali) sein können, wie manche Sufis sagen?",
+   "tr": "Bazı sufilerin dediği gibi velilik sadece belirli kişilere mi mahsustur?",
+   "ar": "هل الولاية خاصة بأناس معينين كما تقول الصوفية؟"
+  },
+  {
+   "stelle": 16,
+   "n": 401292,
+   "buch": "الصواعق المرسلة على الجهمية والمعطلة - ط العاصمة",
+   "zitat": "3/885-888",
+   "de": "Welche Wunder werden vom Propheten berichtet, etwa mit Wasser, wenig Essen, dem Baumstamm und den Steinen?",
+   "tr": "Hz. Peygamber'in su, az yemek, hurma kütüğü ve taşlarla ilgili hangi mucizeleri nakledilir?",
+   "ar": "ما المعجزات المنقولة عن النبي في تكثير الماء والطعام وحنين الجذع وتسبيح الحصى؟"
+  },
+  {
+   "stelle": 17,
+   "n": 8968162,
+   "buch": "عيون الأنباء في طبقات الأطباء",
+   "zitat": "41-42",
+   "de": "In welche Schulen teilten sich die griechischen Ärzte zwischen Parmenides und dem Arzt Platon?",
+   "tr": "Parmenides ile hekim Eflatun arasındaki dönemde Yunan hekimleri hangi ekollere ayrılmıştı?",
+   "ar": "إلى كم فرقة انقسم الأطباء بين برمانيدس وأفلاطن الطبيب؟"
+  },
+  {
+   "stelle": 18,
+   "n": 7729755,
+   "buch": "حسن التنبه لما ورد في التشبه",
+   "zitat": "5/197-198",
+   "de": "Welche drei Arten von Geduld gibt es, und welche Propheten sind dafür Vorbilder?",
+   "tr": "Sabrın üç çeşidi nedir ve hangi peygamberler bu konuda örnek gösterilir?",
+   "ar": "ما أقسام الصبر الثلاثة وكيف تحلى بها الأنبياء؟"
+  },
+  {
+   "stelle": 19,
+   "n": 2364657,
+   "buch": "سنن الترمذي - ت بشار",
+   "zitat": "4/86",
+   "de": "Wie lange wird der Mahdi leben, und wie großzügig wird er Geld verteilen?",
+   "tr": "Mehdi kaç yıl yaşayacak ve isteyenlere nasıl mal dağıtacak?",
+   "ar": "كم سنة يعيش المهدي وكيف يعطي من يسأله المال؟"
+  },
+  {
+   "stelle": 20,
+   "n": 8569882,
+   "buch": "الموسوعة التاريخية",
+   "zitat": "1/291-292",
+   "de": "Wie kam der Charidschitenführer Schabib ibn Yazid ums Leben?",
+   "tr": "Haricilerin lideri Şebib bin Yezid nasıl öldü?",
+   "ar": "كيف مات شبيب بن يزيد الخارجي؟"
+  },
+  {
+   "stelle": 21,
+   "n": 6084886,
+   "buch": "العزيز شرح الوجيز = الشرح الكبير للرافعي - ط العلمية",
+   "zitat": "9/177-178",
+   "de": "Wer verteidigte die Frau, die sechs Monate nach der Hochzeit ein Kind bekam und gesteinigt werden sollte?",
+   "tr": "Evlendikten altı ay sonra doğum yapan ve recmedilmek istenen kadını kim savundu?",
+   "ar": "من الذي رد على عثمان لما أراد رجم المرأة التي ولدت لستة أشهر؟"
+  },
+  {
+   "stelle": 22,
+   "n": 710949,
+   "buch": "لباب التفاسير للكرماني (ناقص)",
+   "zitat": "2972-2974",
+   "de": "Wer sind der Treiber und der Zeuge, die am Jüngsten Tag mit jeder Seele kommen?",
+   "tr": "Kıyamet günü her nefisle beraber gelecek olan sürücü ve şahit kimdir?",
+   "ar": "من هما السائق والشهيد اللذان يأتيان مع كل نفس يوم القيامة؟"
+  },
+  {
+   "stelle": 23,
+   "n": 4413916,
+   "buch": "فيض الباري على صحيح البخاري",
+   "zitat": "3/221-222",
+   "de": "Meinte Ibn Abbas, dass der Hadsch-Pilger allein durch den Anblick der Kaaba aus dem Weihezustand für den Hadsch kommt?",
+   "tr": "İbn Abbas'a göre hacı Kâbe'yi görünce hac ihramı kendiliğinden bozulur mu?",
+   "ar": "هل كان ابن عباس يرى أن الحاج ينفسخ إحرامه بمجرد رؤية البيت؟"
+  },
+  {
+   "stelle": 24,
+   "n": 7843860,
+   "buch": "حياة التابعين",
+   "zitat": "1792-1795",
+   "de": "Wie kam ein armer Gelehrter dazu, den Sohn des Wesirs zu unterrichten, und warum gab er die Geschenke der Dienerinnen zurück?",
+   "tr": "Fakir bir âlim vezirin oğluna nasıl hoca oldu ve cariyelerin hediyelerini neden geri verdi?",
+   "ar": "من العالم الفقير الذي أدب ابن الوزير فرد هدايا الجواري لأنه شورط على أجر معلوم؟"
+  },
+  {
+   "stelle": 26,
+   "n": 11237960,
+   "buch": "مجلة البحوث الإسلامية",
+   "zitat": "46/114-115",
+   "de": "Darf man gute Datteln direkt gegen eine größere Menge schlechter Datteln tauschen?",
+   "tr": "Kaliteli hurmayı daha fazla miktarda kalitesiz hurmayla değiştirmek caiz midir?",
+   "ar": "هل يجوز مبادلة صاع من التمر الجيد بصاعين من التمر الرديء؟"
+  },
+  {
+   "stelle": 27,
+   "n": 86504,
+   "buch": "شرح كشف الشبهات لخالد المصلح",
+   "zitat": "6/2",
+   "de": "Haben die Götzendiener zur Zeit des Propheten nur Statuen angerufen oder auch fromme Menschen und Jesus?",
+   "tr": "Peygamber dönemindeki müşrikler sadece putlara mı dua ederdi, yoksa velilere ve Hz. İsa'ya da mı?",
+   "ar": "هل كان المشركون يدعون الأصنام فقط أم كانوا يدعون الصالحين وعيسى أيضا؟"
+  },
+  {
+   "stelle": 28,
+   "n": 6616271,
+   "buch": "الشرح الصوتي لزاد المستقنع - ابن عثيمين",
+   "zitat": "1/8385-8386",
+   "de": "Unter welchen Bedingungen wird jemand durch Anerkennung rechtlich als Sohn oder Verwandter bestätigt?",
+   "tr": "Bir kimsenin nesebi ikrar ile hangi şartlarda sabit olur?",
+   "ar": "ما شروط ثبوت النسب بالإقرار؟"
+  },
+  {
+   "stelle": 29,
+   "n": 5963943,
+   "buch": "الحاوي الكبير",
+   "zitat": "1/134",
+   "de": "Darf mir bei der Gebetswaschung jemand das Wasser über die Hände gießen?",
+   "tr": "Abdest alırken başkasının su dökmesi caiz midir?",
+   "ar": "ما حكم الاستعانة بمن يصب الماء في الوضوء؟"
+  },
+  {
+   "stelle": 30,
+   "n": 9323076,
+   "buch": "تكملة إكمال الإكمال - ابن الصابوني - ط العلمية",
+   "zitat": "50",
+   "de": "Wer war der Muezzin al-Chuzaimi, der im Viertel Nairab wirkte und 637 starb?",
+   "tr": "Neyreb camiinde müezzinlik yapan ve 637 yılında vefat eden Huzeymî kimdir?",
+   "ar": "من هو الخزيمي المؤذن بجامع النيرب المتوفى سنة سبع وثلاثين وستمائة؟"
+  },
+  {
+   "stelle": 31,
+   "n": 6031633,
+   "buch": "نهاية المطلب في دراية المذهب",
+   "zitat": "17/391",
+   "de": "Wer band sich aus Reue an eine Säule der Prophetenmoschee, und bei welcher Gelegenheit geschah das?",
+   "tr": "Tövbe için kendini Mescid-i Nebevî'nin direğine bağlayan sahabi kimdir ve bu hangi olayda oldu?",
+   "ar": "من الذي ربط نفسه بسارية المسجد تائبا وهل كان ذلك في تبوك أم في بني قريظة؟"
+  },
+  {
+   "stelle": 33,
+   "n": 5660294,
+   "buch": "التهذيب في اختصار المدونة",
+   "zitat": "3/287-288",
+   "de": "Ist ein Kauf gültig mit der Bedingung, dass der Käufer die Ware nicht weiterverkaufen oder verschenken darf?",
+   "tr": "Alıcının malı satmaması ve hibe etmemesi şartıyla yapılan satış geçerli midir?",
+   "ar": "ما حكم من باع جارية بشرط ألا يبيعها المشتري ولا يهبها؟"
+  },
+  {
+   "stelle": 34,
+   "n": 3315607,
+   "buch": "صحيح البخاري - ت البغا",
+   "zitat": "3/1353",
+   "de": "Was geschah mit Umar, nachdem er niedergestochen worden war, als man ihm Dattelwein und Milch zu trinken gab?",
+   "tr": "Hz. Ömer hançerlendikten sonra kendisine nebiz ve süt içirilince ne oldu?",
+   "ar": "ماذا حدث لعمر بعد طعنه حين سقوه النبيذ واللبن؟"
+  },
+  {
+   "stelle": 35,
+   "n": 11368830,
+   "buch": "دروس الشيخ عبد الكريم الخضير",
+   "zitat": "29/15-16",
+   "de": "Warum haben Studenten heute scheinbar keine Baraka mehr in ihrer Zeit, anders als die frühen Gelehrten?",
+   "tr": "Günümüz ilim talebeleri neden vakitlerinde bereket bulamıyor, selef gibi değiller?",
+   "ar": "لماذا لا يجد طلاب العلم اليوم بركة في أوقاتهم كما كان السلف؟"
+  },
+  {
+   "stelle": 36,
+   "n": 2014904,
+   "buch": "أخبار الدجال لعبد الغني المقدسي",
+   "zitat": "42",
+   "de": "Was sagte der Prophet über den Dadschal, das kein Prophet vor ihm gesagt hatte?",
+   "tr": "Hz. Peygamber Deccal hakkında önceki peygamberlerin söylemediği neyi söyledi?",
+   "ar": "ما الذي قاله النبي عن الدجال ولم يقله نبي قبله لقومه؟"
+  },
+  {
+   "stelle": 37,
+   "n": 9368691,
+   "buch": "تاريخ بغداد - ط العلمية",
+   "zitat": "8/119-120",
+   "de": "Warum verfluchte Amr ibn Uthman al-Makki den Halladsch?",
+   "tr": "Amr bin Osman el-Mekkî Hallâc-ı Mansur'a neden lanet etti?",
+   "ar": "لماذا كان عمرو بن عثمان المكي يلعن الحلاج؟"
+  },
+  {
+   "stelle": 38,
+   "n": 6048819,
+   "buch": "أسنى المطالب في شرح روض الطالب - ط الميمنية",
+   "zitat": "3/79",
+   "de": "Muss man anvertraute Wollkleidung lüften, damit sie keine Motten bekommt, und haftet man sonst dafür?",
+   "tr": "Emanet bırakılan yünlü elbiseyi güve yemesin diye havalandırmak gerekir mi, yapılmazsa tazmin edilir mi?",
+   "ar": "هل يجب على المودع نشر الثياب الصوف خوفا من الدود وهل يضمن إن تركه؟"
+  },
+  {
+   "stelle": 39,
+   "n": 7056341,
+   "buch": "أحكام عقود التمويل في الفقه الإسلامي",
+   "zitat": "200",
+   "de": "Darf man Sukuk handeln, wenn das Vermögen dahinter nur aus Schulden besteht?",
+   "tr": "Varlıkları sadece alacaklardan oluşan sukukların alım satımı caiz midir?",
+   "ar": "ما حكم تداول الصكوك إذا كانت موجوداتها ديونا؟"
+  },
+  {
+   "stelle": 40,
+   "n": 5038164,
+   "buch": "تدريب الراوي في شرح تقريب النواوي",
+   "zitat": "1/132-133",
+   "de": "Wo stehen mutawatir und maschhur in der Rangfolge der authentischen Hadithe nach Buchari und Muslim?",
+   "tr": "Sahih hadislerin derecelendirmesinde mütevatir ve meşhur hadisin yeri nedir?",
+   "ar": "أين يقع المتواتر والمشهور في مراتب الحديث الصحيح؟"
+  },
+  {
+   "stelle": 43,
+   "n": 1285153,
+   "buch": "تفسير الرازي = مفاتيح الغيب أو التفسير الكبير",
+   "zitat": "17/280-281",
+   "de": "Wer behauptete nach dem Koran, Gott habe einen Sohn, und wie wird das in Sure Yunus widerlegt?",
+   "tr": "Yunus suresinde Allah çocuk edindi diyenler kimlerdir ve bu iddia nasıl reddedilir?",
+   "ar": "من الذين قالوا اتخذ الله ولدا في سورة يونس وكيف أبطل الله قولهم؟"
+  },
+  {
+   "stelle": 45,
+   "n": 4974238,
+   "buch": "الجد الحثيث في بيان ما ليس بحديث",
+   "zitat": "157-160",
+   "de": "Ist der Hadith echt, dass siebzig Propheten die Linsen gelobt haben?",
+   "tr": "Yetmiş peygamberin mercimeği övdüğüne dair hadis sahih midir?",
+   "ar": "هل صح حديث تقديس العدس على لسان سبعين نبيا؟"
+  },
+  {
+   "stelle": 46,
+   "n": 1809681,
+   "buch": "الحجة للقراء السبعة",
+   "zitat": "2/456-457",
+   "de": "Welche Bedeutungen hat das Verb kataba (schreiben) im Koran, zum Beispiel vorschreiben?",
+   "tr": "Kur'an'da ketebe fiili hangi anlamlarda kullanılır, farz kılmak anlamı var mı?",
+   "ar": "ما المعاني التي جاء عليها لفظ كتب في القرآن؟"
+  },
+  {
+   "stelle": 47,
+   "n": 408929,
+   "buch": "التنكيل بما في تأنيب الكوثري من الأباطيل - ضمن «آثار المعلمي»",
+   "zitat": "10/772-773",
+   "de": "Wer war Hamdan al-Warraq, der Schüler Ahmads, und war er als Überlieferer zuverlässig?",
+   "tr": "Ahmed bin Hanbel'in öğrencisi Hamdan el-Verrak kimdir ve güvenilir bir ravi midir?",
+   "ar": "من هو حمدان الوراق صاحب أحمد وما منزلته في الرواية؟"
+  },
+  {
+   "stelle": 48,
+   "n": 7122361,
+   "buch": "المفصل في أحكام العقيقة",
+   "zitat": "155-156",
+   "de": "Wie zuverlässig ist Abdullah ibn al-Muthanna, wenn er einen Hadith allein von seinem Onkel überliefert?",
+   "tr": "Abdullah bin el-Müsennâ'nın amcasından tek başına rivayet ettiği hadis delil olur mu?",
+   "ar": "هل يحتج بما انفرد به عبد الله بن المثنى وما الفرق بين روايته عن عمه وعن غيره؟"
+  },
+  {
+   "stelle": 49,
+   "n": 2251615,
+   "buch": "مسند أبي يعلى - ت السناري",
+   "zitat": "7/216-217",
+   "de": "Was sah der Prophet auf dem Ritt mit dem Buraq, als er durch stinkendes und dann durch duftendes Land kam?",
+   "tr": "Hz. Peygamber Burak'la giderken geçtiği kötü kokulu ve güzel kokulu yerler neresiydi?",
+   "ar": "ما الأرض المنتنة والأرض الطيبة التي مر بها النبي وهو على البراق؟"
+  },
+  {
+   "stelle": 50,
+   "n": 5813666,
+   "buch": "العجالة في شرح الرسالة",
+   "zitat": "3/57-58",
+   "de": "Wer bekommt einen Anteil an der Kriegsbeute, auch Kranke und solche, die mit anderen Aufgaben betraut waren?",
+   "tr": "Ganimetten kimlere pay verilir, hastalara ve başka görevde olanlara da verilir mi?",
+   "ar": "من يسهم له من الغنيمة وهل يسهم للمريض ومن تخلف في شغل المسلمين؟"
+  },
+  {
+   "stelle": 51,
+   "n": 5627824,
+   "buch": "بغية المقتصد شرح بداية المجتهد",
+   "zitat": "15/8996-8999",
+   "de": "Haften mehrere Sklaven, die gemeinsam einen Freikaufvertrag schließen, füreinander?",
+   "tr": "Tek akitle mükâtebe yapan köleler birbirlerine kefil olur mu?",
+   "ar": "هل يكون العبيد المكاتبون في عقد واحد حملاء بعضهم عن بعض؟"
+  },
+  {
+   "stelle": 53,
+   "n": 243066,
+   "buch": "المنحة الإلهية في شرح الفتوى الحموية",
+   "zitat": "2/13",
+   "de": "Welche Koranverse nennen Gesicht, Hände, Augen und Selbst Gottes als seine Eigenschaften?",
+   "tr": "Allah'ın yüzü, elleri, gözleri ve nefsinden bahseden ayetler hangileridir?",
+   "ar": "ما الآيات التي تذكر وجه الله ويديه وعينيه ونفسه؟"
+  },
+  {
+   "stelle": 54,
+   "n": 9324240,
+   "buch": "سير السلف الصالحين - إسماعيل الأصبهاني",
+   "zitat": "2/380-381",
+   "de": "Welcher Prophetengefährte aus dem Stamm Daus ist in Isfahan begraben?",
+   "tr": "Devs kabilesinden olup İsfahan'da defnedilen sahabi kimdir?",
+   "ar": "من الصحابي الدوسي الذي قتل ودفن بأصبهان؟"
+  },
+  {
+   "stelle": 55,
+   "n": 8712088,
+   "buch": "تهذيب التهذيب - ط الرسالة",
+   "zitat": "4/242",
+   "de": "Wer überlieferte den Hadith, dass Fasten im Winter leichte Beute sei, und war dieser Überlieferer ein Gefährte?",
+   "tr": "Kışın oruç tutmak zahmetsiz ganimettir hadisini rivayet eden Nümeyr bin Arib sahabi midir?",
+   "ar": "من نمير بن عريب راوي حديث الصوم في الشتاء الغنيمة الباردة وهل له صحبة؟"
+  },
+  {
+   "stelle": 56,
+   "n": 5666532,
+   "buch": "الرسالة لابن أبي زيد القيرواني",
+   "zitat": "100-102",
+   "de": "Wer bekommt nach der Scheidung das Sorgerecht für die Kinder und wie lange, wenn die Mutter stirbt oder wieder heiratet?",
+   "tr": "Boşanmadan sonra çocuğun velayeti kime aittir, anne ölürse veya evlenirse kime geçer?",
+   "ar": "لمن الحضانة بعد الطلاق وإلى متى ومن يستحقها إن ماتت الأم أو تزوجت؟"
+  },
+  {
+   "stelle": 57,
+   "n": 8930195,
+   "buch": "سيرة عمر بن عبد العزيز",
+   "zitat": "148",
+   "de": "Wie half Umar ibn Abd al-Aziz einem muslimischen Gefangenen, den die Byzantiner geblendet hatten?",
+   "tr": "Ömer bin Abdülaziz, Bizanslıların gözlerini kör ettiği Müslüman esiri nasıl kurtardı?",
+   "ar": "ما قصة الأسير المسلم الذي سملت الروم عينيه وماذا فعل عمر بن عبد العزيز؟"
+  },
+  {
+   "stelle": 58,
+   "n": 8579144,
+   "buch": "المستخرج من كتب الناس للتذكرة والمستطرف من أحوال الرجال للمعرفة",
+   "zitat": "1/375-377",
+   "de": "Welche Gefährten fielen bei ar-Radschi als Märtyrer?",
+   "tr": "Recî vakasında hangi sahabiler şehit düştü?",
+   "ar": "من الذين استشهدوا يوم الرجيع من الصحابة؟"
+  },
+  {
+   "stelle": 60,
+   "n": 376596,
+   "buch": "منهاج السنة النبوية",
+   "zitat": "7/473-474",
+   "de": "Wie widerlegt man das Argument, Ali hätte vor den ersten drei Kalifen das Anrecht auf die Führung gehabt?",
+   "tr": "Hz. Ali'nin ilk üç halifeden önce imamete layık olduğu iddiasına nasıl cevap verilir?",
+   "ar": "كيف يرد على من قال إن عليا كان أحق بالإمامة من الخلفاء الثلاثة؟"
+  },
+  {
+   "stelle": 61,
+   "n": 2081135,
+   "buch": "صحيح مسلم - ت عبد الباقي",
+   "zitat": "2/708",
+   "de": "Was bedeutet das Gleichnis vom Geizigen und vom Spender mit den zwei Panzerhemden?",
+   "tr": "Cimri ile cömerdin iki zırh giymiş adama benzetildiği hadis ne anlatır?",
+   "ar": "ما معنى مثل البخيل والمتصدق اللذين عليهما جبتان من حديد؟"
+  },
+  {
+   "stelle": 62,
+   "n": 2811946,
+   "buch": "الجامع الصحيح للسنن والمسانيد",
+   "zitat": "19/5",
+   "de": "Wer ist im Hadith über die drei erlaubten Todesstrafen mit dem gemeint, der sich von der Gemeinschaft trennt?",
+   "tr": "Müslümanın kanının helal olduğu üç durum hadisinde cemaatten ayrılan kimse kimdir?",
+   "ar": "من المقصود بالمفارق للجماعة في حديث لا يحل دم امرئ مسلم؟"
+  },
+  {
+   "stelle": 63,
+   "n": 11338921,
+   "buch": "كتاب الفنون لابن عقيل",
+   "zitat": "2/693-694",
+   "de": "Warum wünschten sich fromme Altvordere, ein Baum oder ein Vogel zu sein?",
+   "tr": "Seleften bazıları neden keşke bir ağaç veya kuş olsaydım demiştir?",
+   "ar": "لماذا تمنى بعض السلف أن يكون شجرة أو طائرا؟"
+  },
+  {
+   "stelle": 65,
+   "n": 7271970,
+   "buch": "فتاوى د حسام عفانة",
+   "zitat": "12/114",
+   "de": "Ist eine Vertragsstrafe erlaubt, und was gilt, wenn jemand den Vertrag aus gutem Grund nicht einhält oder die Strafe überhöht ist?",
+   "tr": "Sözleşmedeki cezai şart geçerli midir, mazeret varsa veya ceza çok yüksekse ne olur?",
+   "ar": "متى يسقط الشرط الجزائي وما الحكم إذا كان مبالغا فيه؟"
+  },
+  {
+   "stelle": 67,
+   "n": 10734451,
+   "buch": "شرح الشواهد الشعرية في أمات الكتب النحوية",
+   "zitat": "3/198",
+   "de": "Warum fehlt in dem Vers „huma l-lata“ das Nun des Relativpronomens?",
+   "tr": "Ahtal'a nispet edilen \"hümellata\" beytinde ism-i mevsulün nunu neden düşmüştür?",
+   "ar": "لماذا حذفت نون اللتان في قول الشاعر هما اللتا لو ولدت تميم؟"
+  },
+  {
+   "stelle": 69,
+   "n": 693758,
+   "buch": "اللباب في علوم الكتاب",
+   "zitat": "9/496-497",
+   "de": "Aus welchem Anlass kam der Vers herab, Gott und den Gesandten nicht zu verraten?",
+   "tr": "Allah'a ve Resulüne hıyanet etmeyin ayeti hangi olay üzerine indi?",
+   "ar": "ما سبب نزول آية لا تخونوا الله والرسول؟"
+  },
+  {
+   "stelle": 70,
+   "n": 1371986,
+   "buch": "الأمالي الشارحة لمفردات الفاتحة",
+   "zitat": "225-226",
+   "de": "Warum gilt die Aussage „wer länger lebt, wird viel Uneinigkeit sehen“ als Zeichen des Prophetentums?",
+   "tr": "Sizden yaşayan çok ihtilaf görecek hadisi neden peygamberlik delili sayılır?",
+   "ar": "لماذا عد قول النبي من يعش منكم فسيرى اختلافا كثيرا من دلائل النبوة؟"
+  },
+  {
+   "stelle": 72,
+   "n": 4865445,
+   "buch": "المقاصد الحسنة في بيان كثير من الأحاديث المشتهرة على الألسنة - ت الخشت",
+   "zitat": "83-84",
+   "de": "Stimmt der Hadith, man solle Überlieferungen am Koran messen und nur annehmen, was mit ihm übereinstimmt?",
+   "tr": "Hadislerin Kur'an'a arz edilmesini söyleyen rivayet sahih midir?",
+   "ar": "ما صحة حديث عرض السنة على القرآن وقبول ما وافقه فقط؟"
+  },
+  {
+   "stelle": 74,
+   "n": 11698901,
+   "buch": "حصان طروادة الغارة الفكرية على الديار السنية",
+   "zitat": "405-406",
+   "de": "Was berichteten Teilnehmer über den Angriff auf die Gaza-Freiheitsflottille 2010?",
+   "tr": "2010 Özgürlük Filosu'na yapılan saldırıyı katılımcılar nasıl anlattı?",
+   "ar": "ماذا روى المشاركون في أسطول الحرية عن الهجوم عليه سنة 2010؟"
+  },
+  {
+   "stelle": 75,
+   "n": 7952720,
+   "buch": "شرح بهجة المحافل وبغية الأماثل",
+   "zitat": "1/108-109",
+   "de": "Wie wurde der Boykott gegen die Banu Haschim beendet, und was hatten die Termiten von der Urkunde übrig gelassen?",
+   "tr": "Haşimoğullarına uygulanan boykot nasıl sona erdi ve güve sahifeden neyi bıraktı?",
+   "ar": "كيف نقضت صحيفة مقاطعة بني هاشم وماذا أبقت الأرضة منها؟"
+  },
+  {
+   "stelle": 76,
+   "n": 4404397,
+   "buch": "شرح سنن أبي داود للعباد",
+   "zitat": "495/5",
+   "de": "Ab welchem Wert wird bei Diebstahl die Hand abgeschlagen?",
+   "tr": "Hırsızın elinin kesilmesi için çalınan malın değeri en az ne kadar olmalıdır?",
+   "ar": "ما مقدار المسروق الذي تقطع فيه يد السارق؟"
+  },
+  {
+   "stelle": 77,
+   "n": 7569227,
+   "buch": "فتاوى الشبكة الإسلامية",
+   "zitat": "13/15521",
+   "de": "Verliert eine Mutter das Sorgerecht, wenn sie wieder heiratet oder schwer krank ist?",
+   "tr": "Anne yeniden evlenirse veya ağır hasta olursa çocuğun velayetini kaybeder mi?",
+   "ar": "هل يسقط حق الأم في الحضانة إذا تزوجت أو كانت مريضة مرضا دائما؟"
+  },
+  {
+   "stelle": 78,
+   "n": 7633683,
+   "buch": "مفتاح الأفكار للتأهب لدار القرار",
+   "zitat": "3/23-24",
+   "de": "Welche Weisheitssprüche gibt es darüber, was das beste Vermögen und der Anfang der Frömmigkeit ist?",
+   "tr": "En hayırlı mal ve iyiliğin başı hakkında hangi hikmetli sözler vardır?",
+   "ar": "ما الحكم المأثورة في خير المال ورأس البر ورأس العلم؟"
+  },
+  {
+   "stelle": 79,
+   "n": 10762819,
+   "buch": "الشعر والشعراء",
+   "zitat": "1/38-39",
+   "de": "Warum beschäftigt sich ein Hadithgelehrter mit der Herausgabe eines alten Buches über Dichtung?",
+   "tr": "Bir hadis âlimi neden eski bir şiir kitabını tahkik edip yayımlar?",
+   "ar": "لماذا اعتنى محقق مشتغل بالحديث بإخراج كتاب في الشعر والأدب وما نسخه المخطوطة؟"
+  },
+  {
+   "stelle": 80,
+   "n": 1760236,
+   "buch": "إتحاف فضلاء البشر في القراءات الأربعة عشر",
+   "zitat": "506",
+   "de": "Wie liest Ibn Kathir das Wort asin im Vers über das Wasser im Paradies, und was ist der Unterschied?",
+   "tr": "Cennetteki sudan bahseden ayette İbn Kesir \"âsin\" kelimesini nasıl okur?",
+   "ar": "كيف قرأ ابن كثير كلمة آسن في سورة محمد وما وجه قراءته؟"
+  },
+  {
+   "stelle": 81,
+   "n": 7704698,
+   "buch": "تلبيس ابليس - ط الكتاب العربي",
+   "zitat": "90-91",
+   "de": "Welcher Jude in Medina kündigte vor der Offenbarung einen Propheten an und glaubte dann doch nicht an ihn?",
+   "tr": "Medine'de peygamberin geleceğini haber veren ama sonra ona inanmayan Yahudi hakkında ne anlatılır?",
+   "ar": "ما قصة اليهودي الذي بشر بالنبي وذكر البعث ثم كفر به كما رواها سلمة؟"
+  },
+  {
+   "stelle": 82,
+   "n": 5381661,
+   "buch": "المغالطات المنطقية",
+   "zitat": "40-42",
+   "de": "Was ist ein Zirkelschluss, und warum fällt man selbst leichter darauf herein als andere?",
+   "tr": "Döngüsel mantık hatası nedir ve insan neden kendisi buna daha kolay kanar?",
+   "ar": "لماذا تخدع مغالطة المصادرة على المطلوب قائلها أكثر من سامعها؟"
+  },
+  {
+   "stelle": 85,
+   "n": 10662188,
+   "buch": "العمدة في محاسن الشعر وآدابه",
+   "zitat": "1/168-169",
+   "de": "Was versteht man in der arabischen Reimlehre unter Sinad?",
+   "tr": "Arap şiirinde kafiye kusurlarından sinad nedir?",
+   "ar": "ما هو السناد في عيوب القافية وما اختلاف العلماء في تعريفه؟"
+  },
+  {
+   "stelle": 86,
+   "n": 5911646,
+   "buch": "شرح الخرشي على مختصر خليل - ومعه حاشية العدوي",
+   "zitat": "7/193",
+   "de": "Warum ist Bestechung eines Richters verboten, und gilt das für Geber und Nehmer?",
+   "tr": "Hâkime rüşvet vermek ve almak neden haramdır, veren de günahkâr olur mu?",
+   "ar": "ما تعريف الرشوة في القضاء وهل يحرم دفعها كما يحرم أخذها؟"
+  },
+  {
+   "stelle": 88,
+   "n": 460485,
+   "buch": "البراهين المعتبرة في هدم قواعد المبتدعة",
+   "zitat": "391-392",
+   "de": "Ist der Hadith authentisch, dass der Glaube vollkommen ist, wenn man für Gott liebt und für Gott hasst?",
+   "tr": "Allah için seven, Allah için buğzeden imanını kemale erdirmiştir hadisi sahih midir?",
+   "ar": "ما درجة حديث من أحب لله وأبغض لله فقد استكمل الإيمان؟"
+  },
+  {
+   "stelle": 89,
+   "n": 11079039,
+   "buch": "مجلة الجامعة الإسلامية بالمدينة المنورة",
+   "zitat": "39/191",
+   "de": "Welche kleine Schrift von Ibn Malik über Wortableitung wurde herausgegeben?",
+   "tr": "İbn Malik'in iştikak konusundaki hangi risalesi tahkik edilmiştir?",
+   "ar": "ما رسالة ابن مالك في الاشتقاق ومن حققها؟"
+  },
+  {
+   "stelle": 90,
+   "n": 3772129,
+   "buch": "عمدة القاري شرح صحيح البخاري",
+   "zitat": "10/283",
+   "de": "Warum blieb der Prophet neunundzwanzig Tage in einem Obergemach, und was war mit seinem Fuß?",
+   "tr": "Hz. Peygamber neden yirmi dokuz gün bir çardakta kaldı ve ayağına ne olmuştu?",
+   "ar": "ما معنى انفكت رجله وما المشربة التي أقام فيها النبي تسعا وعشرين؟"
+  },
+  {
+   "stelle": 93,
+   "n": 9020975,
+   "buch": "مطلع الأنوار ونزهة البصائر والأبصار",
+   "zitat": "183-184",
+   "de": "Wie bat man in al-Andalus brieflich beim Wesir um Gnade für einen eingesperrten Nachbarn, mit Verweis auf Abu Hanifa?",
+   "tr": "Hapisteki komşusu için Ebu Hanife'nin kıssasını anarak vezirden şefaat isteyen mektup nasıldır?",
+   "ar": "رسالة شفاعة إلى الوزير في جار مسجون يذكر فيها كاتبها قصة أبي حنيفة مع جاره"
+  },
+  {
+   "stelle": 94,
+   "n": 8615149,
+   "buch": "أسد الغابة في معرفة الصحابة - ط العلمية",
+   "zitat": "1/276",
+   "de": "Welcher Imru al-Qais war ein Gefährte des Propheten und blieb beim Abfall der Stämme standhaft?",
+   "tr": "Peygamberin Kelb kabilesine görevli gönderdiği ve irtidat olaylarında sebat eden İmruülkays kimdir?",
+   "ar": "من امرؤ القيس الصحابي الذي بعثه النبي عاملا على كلب وثبت في الردة؟"
+  },
+  {
+   "stelle": 95,
+   "n": 73536,
+   "buch": "البحث الصريح في أيما هو الدين الصحيح",
+   "zitat": "139-141",
+   "de": "Wird Muhammad im fünften Buch Mose angekündigt, wo von einem Propheten wie Mose die Rede ist?",
+   "tr": "Tevrat'ın Tesniye kitabında Musa gibi bir peygamber geleceği sözü Hz. Muhammed'i mi haber verir?",
+   "ar": "هل بشرت التوراة في سفر التثنية بالنبي محمد في قولها نبيا مثلي؟"
+  },
+  {
+   "stelle": 96,
+   "n": 5746478,
+   "buch": "المدونة",
+   "zitat": "1/170",
+   "de": "Darf man sich bei Hitze oder Kälte auf einem ausgebreiteten Tuch niederwerfen, und wohin gehören dabei die Hände?",
+   "tr": "Sıcakta veya soğukta secdede elbise üzerine kapanmak caiz midir, eller nereye konur?",
+   "ar": "ما رأي مالك في السجود على ثوب يبسطه المصلي من الحر أو البرد وأين يضع كفيه؟"
+  },
+  {
+   "stelle": 97,
+   "n": 8100788,
+   "buch": "الفضل المأثور من سيرة السلطان الملك المنصور",
+   "zitat": "33-34",
+   "de": "Wie wird Sultan as-Said Nasir ad-Din als Thronfolger in einer Schrift über seine Hochzeit gepriesen?",
+   "tr": "Veliaht Melik Said Nasırüddin'in evliliği vesilesiyle babası sultan nasıl övülmüştür?",
+   "ar": "كيف زوج السلطان ولي عهده الملك السعيد ناصر الدين بابنة كبير أمرائه؟"
+  },
+  {
+   "stelle": 98,
+   "n": 3980795,
+   "buch": "التوضيح لشرح الجامع الصحيح",
+   "zitat": "29/606",
+   "de": "Was sagte der Prophet in seinen letzten Augenblicken, als er die Hände ins Wasser tauchte?",
+   "tr": "Hz. Peygamber vefat anında ellerini suya batırıp yüzüne sürerken ne söyledi?",
+   "ar": "ماذا كان النبي يقول عند موته وهو يمسح وجهه بالماء؟"
+  },
+  {
+   "stelle": 99,
+   "n": 4052210,
+   "buch": "فتح المنعم شرح صحيح مسلم",
+   "zitat": "2/566-567",
+   "de": "Kann man während des Gebets den Imam wechseln, so wie Abu Bakr, als der Prophet krank hinzukam?",
+   "tr": "Hz. Ebu Bekir namaz kıldırırken Peygamberin gelmesinden, namaz içinde imam değiştirmenin caiz olduğu çıkarılır mı?",
+   "ar": "هل يجوز للإمام أن يقطع الإمامة ويقتدي بغيره في أثناء الصلاة استدلالا بقصة أبي بكر؟"
+  },
+  {
+   "stelle": 100,
+   "n": 6098601,
+   "buch": "كفاية النبيه في شرح التنبيه",
+   "zitat": "9/50-51",
+   "de": "Darf man bei den Schafiiten etwas verkaufen, das der Käufer nicht gesehen hat, obwohl es vor Ort ist?",
+   "tr": "Şafiîlere göre mecliste hazır olup müşterinin görmediği malın satışı caiz midir?",
+   "ar": "ما حكم بيع العين الحاضرة التي لم يرها المشتري عند الشافعية؟"
+  },
+  {
+   "stelle": 101,
+   "n": 5985129,
+   "buch": "الفقه المنهجي على مذهب الإمام الشافعي",
+   "zitat": "3/127",
+   "de": "Welche Frau stritt mit dem Propheten über den Zihar ihres Mannes, und welche Verse kamen dazu herab?",
+   "tr": "Kocasının zıharı hakkında Peygamberle tartışan kadın kimdir ve hangi ayetler indi?",
+   "ar": "ما قصة امرأة أوس بن الصامت ودليل وجوب كفارة الظهار؟"
+  },
+  {
+   "stelle": 102,
+   "n": 8847174,
+   "buch": "تهذيب الكمال في أسماء الرجال",
+   "zitat": "5/344-345",
+   "de": "Wer war Hibban ibn Musa al-Marwazi, und bei wem lernte er?",
+   "tr": "Hibban bin Musa el-Mervezî kimdir ve kimlerden hadis rivayet etmiştir?",
+   "ar": "من شيوخ حبان بن موسى المروزي ومن روى عنه؟"
+  },
+  {
+   "stelle": 104,
+   "n": 4087826,
+   "buch": "بذل المجهود في حل سنن أبي داود",
+   "zitat": "11/287",
+   "de": "Hat sich der Prophet Waffen von Safwan geliehen, und musste er sie bei Verlust ersetzen?",
+   "tr": "Hz. Peygamber Safvan'dan silah ödünç aldı mı, kaybolursa tazmin edecek miydi?",
+   "ar": "هل استعار النبي السلاح من صفوان وهل العارية مضمونة؟"
+  },
+  {
+   "stelle": 106,
+   "n": 3892802,
+   "buch": "منار القاري شرح مختصر صحيح البخاري",
+   "zitat": "3/340-341",
+   "de": "Welche drei Menschen wird Gott am Jüngsten Tag nicht ansehen, darunter ein Händler, der nach dem Asr-Gebet falsch schwört?",
+   "tr": "İkindiden sonra yalan yere yemin ederek mal satan kişi ve Allah'ın kıyamette bakmayacağı diğer kişiler kimlerdir?",
+   "ar": "من الثلاثة الذين لا ينظر الله إليهم ومنهم من حلف كاذبا على سلعته بعد العصر؟"
+  },
+  {
+   "stelle": 107,
+   "n": 9905897,
+   "buch": "تحقيق ما للهند من مقولة مقبولة في العقل أو مرذولة",
+   "zitat": "326",
+   "de": "Wie gleichen die Inder ihr Mondjahr mit einem Schaltmonat an das Sonnenjahr an?",
+   "tr": "Hintliler ay yılını artık ay ekleyerek güneş yılına nasıl uydururlar?",
+   "ar": "كيف يكبس الهند سنتهم القمرية بشهر زائد وماذا يسمونه؟"
+  },
+  {
+   "stelle": 109,
+   "n": 9238909,
+   "buch": "طبقات الشافعيين",
+   "zitat": "950",
+   "de": "Wer war der schafiitische Koranexeget Alam ad-Din al-Iraqi, dessen Familie aus der Gegend von Granada kam?",
+   "tr": "Ailesi Gırnata yakınlarından gelen Şafiî müfessir Alemüddin el-Irakî kimdir?",
+   "ar": "من هو علم الدين العراقي عبد الكريم بن علي الأنصاري ولماذا نسب إلى العراق؟"
+  },
+  {
+   "stelle": 110,
+   "n": 5432636,
+   "buch": "العناية شرح الهداية - بهامش فتح القدير ط الحلبي",
+   "zitat": "8/122-123",
+   "de": "Verliert ein Bevollmächtigter seine Vollmacht, wenn er außerhalb des Gerichts gegen seinen Auftraggeber etwas zugibt?",
+   "tr": "Vekil, mahkeme dışında müvekkili aleyhine ikrarda bulunursa vekâletten çıkar mı?",
+   "ar": "هل يخرج الوكيل بالخصومة من الوكالة إذا أقر على موكله في غير مجلس القضاء؟"
+  },
+  {
+   "stelle": 111,
+   "n": 2608367,
+   "buch": "الجامع الكامل في الحديث الصحيح الشامل المرتب على أبواب الفقه",
+   "zitat": "4/574",
+   "de": "Wie half der Prophet einem armen Mann, der bettelte, indem er dessen Sachen versteigerte?",
+   "tr": "Hz. Peygamber dilenen fakir ensarînin eşyalarını açık artırmayla satarak ona nasıl yardım etti?",
+   "ar": "ما قصة الأنصاري الذي باع له النبي الحلس والقعب بدرهمين؟"
+  },
+  {
+   "stelle": 112,
+   "n": 9322580,
+   "buch": "قلائد الجمان في فرائد شعراء هذا الزمان",
+   "zitat": "7/273-274",
+   "de": "Welcher Dichter schrieb Verse an den Emir Scharaf ad-Din Yaqub, der ihn mit einem Versprechen hinhielt?",
+   "tr": "Emir Şerefeddin Yakub'a, sözünü geciktirince \"sabr-ı cemil\" diyen şair kimdir?",
+   "ar": "من الشاعر الذي أنشد الأمير شرف الدين يعقوب وقد ماطله بوعد؟"
+  },
+  {
+   "stelle": 113,
+   "n": 5238002,
+   "buch": "الفروق للسامري جـ 1 ط الصميعي",
+   "zitat": "138-139",
+   "de": "Darf man das Pflichtgebet mit einem Tayammum verrichten, den man für ein freiwilliges Gebet gemacht hat?",
+   "tr": "Nafile namaz için alınan teyemmümle farz namaz kılınabilir mi?",
+   "ar": "هل تجوز صلاة الفريضة بتيمم النافلة وما خلاف المذاهب فيها؟"
+  },
+  {
+   "stelle": 114,
+   "n": 7809796,
+   "buch": "سلسلة الآداب - المنجد",
+   "zitat": "3/4",
+   "de": "Warum heißt Abraham Vater der Propheten, und was geschah, als er die Frauen Ismaels besuchte?",
+   "tr": "Hz. İbrahim'e neden peygamberlerin babası denir ve İsmail'in eşlerini ziyaret edince ne oldu?",
+   "ar": "لماذا سمي إبراهيم أبا الأنبياء وما قصته مع زوجتي إسماعيل؟"
+  },
+  {
+   "stelle": 115,
+   "n": 6035843,
+   "buch": "مغني المحتاج إلى معرفة معاني ألفاظ المنهاج",
+   "zitat": "2/226-227",
+   "de": "Was gilt, wenn jemand den Miqat ohne Pilgerabsicht überschreitet und sich erst danach zur Pilgerfahrt entschließt?",
+   "tr": "Hac niyeti olmadan mikatı geçen kişi sonradan niyet ederse nerede ihrama girer?",
+   "ar": "من جاوز الميقات غير مريد للنسك ثم أراده فمن أين يحرم؟"
+  },
+  {
+   "stelle": 116,
+   "n": 10388443,
+   "buch": "شرح ابن عقيل على ألفية ابن مالك",
+   "zitat": "2/79-80",
+   "de": "Warum sagen manche arabische Stämme das Verb im Plural vor einem pluralischen Subjekt?",
+   "tr": "Bazı Arap kabileleri fail çoğul olunca fiile neden çoğul alameti getirir?",
+   "ar": "ما الفرق بين علامة التأنيث وعلامة التثنية والجمع في الفعل على لغة طيئ وأزد شنوءة؟"
+  },
+  {
+   "stelle": 118,
+   "n": 10576211,
+   "buch": "نثر الدر في المحاضرات",
+   "zitat": "7/133-134",
+   "de": "Woran erkannte der Richter Iyas ibn Muawiya den Salm ibn Qutaiba, den er nie gesehen hatte?",
+   "tr": "İyas bin Muaviye hiç görmediği Selm bin Kuteybe'yi nasıl tanıdı?",
+   "ar": "كيف عرف إياس بن معاوية سلم بن قتيبة وهو لم يره من قبل؟"
+  },
+  {
+   "stelle": 119,
+   "n": 1104755,
+   "buch": "التفسير الوسيط لطنطاوي",
+   "zitat": "7/38",
+   "de": "Was bedeutet es, dass Gott die Menschen zu Nachfolgern auf der Erde machte, um zu sehen, wie sie handeln?",
+   "tr": "Allah'ın insanları nasıl davranacaklarını görmek için yeryüzünde halifeler kılması ne demektir?",
+   "ar": "ما معنى ثم جعلناكم خلائف في الأرض لننظر كيف تعملون؟"
+  },
+  {
+   "stelle": 121,
+   "n": 6537907,
+   "buch": "شرح زاد المستقنع - عبد الكريم الخضير",
+   "zitat": "8/30",
+   "de": "Kann man während der Pilgerfahrt die Absicht von Umra auf Hadsch erweitern oder umgekehrt?",
+   "tr": "İhramlıyken umreye hac niyeti eklemek veya hacca umre eklemek caiz midir?",
+   "ar": "هل يجوز إدخال الحج على العمرة وإدخال العمرة على الحج؟"
+  },
+  {
+   "stelle": 122,
+   "n": 5228047,
+   "buch": "إعلام الموقعين عن رب العالمين - ت مشهور",
+   "zitat": "6/139-140",
+   "de": "Darf ein Richter auch Fatwas geben, etwa in Fragen, die er später entscheiden muss?",
+   "tr": "Kadının fetva vermesi caiz midir, ileride bakacağı davalar hakkında da mı?",
+   "ar": "هل يجوز للقاضي أن يفتي في مسائل الأحكام؟"
+  },
+  {
+   "stelle": 123,
+   "n": 8965503,
+   "buch": "خلاصة الأثر في أعيان القرن الحادي عشر",
+   "zitat": "2/265",
+   "de": "Welcher Gelehrte aus Sanaa las bei Bahran in Saada Hadith und wurde unter Imam al-Qasim Richter?",
+   "tr": "Sa'de'de Behran'dan hadis okuyan ve İmam Kasım döneminde kadılık yapan âlim kimdir?",
+   "ar": "من القاضي الذي قرأ الحديث على بهران بصعدة وصحب الإمام القاسم المنصور وولي له القضاء؟"
+  },
+  {
+   "stelle": 124,
+   "n": 5837186,
+   "buch": "النوادر والزيادات على ما في المدونة من غيرها من الأمهات",
+   "zitat": "4/238",
+   "de": "Bricht ein Mann seinen Eid, wenn er schwor, sich über ein Grundstück nicht zu einigen, und dem anderen dann alles überlässt?",
+   "tr": "Bir arazi konusunda sulh yapmayacağına yemin eden kişi, karşı tarafa istediğinin tamamını verirse yemini bozulur mu?",
+   "ar": "من حلف ألا يصالح رجلا في أرض فأعطاه كل ما ادعى هل يحنث؟"
+  }
+ ],
+ "left_out": [
+  {
+   "stelle": 1,
+   "n": 125006,
+   "buch": "الصفات الإلهية في الكتاب والسنة النبوية في ضوء الإثبات والتنزيه",
+   "zitat": "430-431"
+  },
+  {
+   "stelle": 8,
+   "n": 12372,
+   "buch": "الدعاء ومنزلته من العقيدة الإسلامية",
+   "zitat": "2/909-910"
+  },
+  {
+   "stelle": 11,
+   "n": 2267168,
+   "buch": "زوائد تاريخ بغداد على الكتب الستة",
+   "zitat": "6/537-538"
+  },
+  {
+   "stelle": 25,
+   "n": 1617461,
+   "buch": "دراسات لأسلوب القرآن الكريم",
+   "zitat": "7/538-539"
+  },
+  {
+   "stelle": 32,
+   "n": 9955916,
+   "buch": "معجم البلدان",
+   "zitat": "6/312-313"
+  },
+  {
+   "stelle": 41,
+   "n": 10726803,
+   "buch": "المقاصد النحوية في شرح شواهد شروح الألفية",
+   "zitat": "4/1704-1705"
+  },
+  {
+   "stelle": 42,
+   "n": 9427996,
+   "buch": "تاريخ دمشق لابن عساكر",
+   "zitat": "35/137"
+  },
+  {
+   "stelle": 44,
+   "n": 941065,
+   "buch": "تفسير الثعلبي = الكشف والبيان عن تفسير القرآن ط دار التفسير",
+   "zitat": "6/381-382"
+  },
+  {
+   "stelle": 52,
+   "n": 1370349,
+   "buch": "تفسير القرآن الكريم وإعرابه وبيانه - الدرة",
+   "zitat": "10/753"
+  },
+  {
+   "stelle": 59,
+   "n": 9176219,
+   "buch": "لسان الميزان - ط الهندية",
+   "zitat": "1/66"
+  },
+  {
+   "stelle": 64,
+   "n": 9608528,
+   "buch": "البدور المضية في تراجم الحنفية",
+   "zitat": "8/189-190"
+  },
+  {
+   "stelle": 66,
+   "n": 11583263,
+   "buch": "جهود العلماء في تصنيف السيرة النبوية في القرنين الثامن والتاسع الهجريين",
+   "zitat": "28-29"
+  },
+  {
+   "stelle": 68,
+   "n": 6001711,
+   "buch": "تحفة المحتاج في شرح المنهاج وحواشي الشرواني والعبادي",
+   "zitat": "5/345"
+  },
+  {
+   "stelle": 71,
+   "n": 9346723,
+   "buch": "سير أعلام النبلاء - ط الحديث",
+   "zitat": "5/215"
+  },
+  {
+   "stelle": 73,
+   "n": 7184100,
+   "buch": "التراتيب الإدارية = نظام الحكومة النبوية",
+   "zitat": "1/31"
+  },
+  {
+   "stelle": 83,
+   "n": 11578338,
+   "buch": "المعجم المفهرس = تجريد أسانيد الكتب المشهورة والأجزاء المنثورة",
+   "zitat": "156-157"
+  },
+  {
+   "stelle": 84,
+   "n": 10672402,
+   "buch": "في الأدب الحديث",
+   "zitat": "2/251-252"
+  },
+  {
+   "stelle": 87,
+   "n": 1646945,
+   "buch": "إعراب القرآن للدعاس",
+   "zitat": "3/25"
+  },
+  {
+   "stelle": 91,
+   "n": 1765426,
+   "buch": "الوجيز في شرح قراءات القرأة الثمانية أئمة الأمصار الخمسة",
+   "zitat": "362-363"
+  },
+  {
+   "stelle": 92,
+   "n": 4276401,
+   "buch": "إرشاد الساري لشرح صحيح البخاري - ط عطاءات العلم",
+   "zitat": "20/234-235"
+  },
+  {
+   "stelle": 103,
+   "n": 105991,
+   "buch": "نقض الدارمي على المريسي - ت الألمعي",
+   "zitat": "1/118-119"
+  },
+  {
+   "stelle": 105,
+   "n": 5087646,
+   "buch": "الشاذ والمنكر وزيادة الثقة - موازنة بين المتقدمين والمتأخرين",
+   "zitat": "212-213"
+  },
+  {
+   "stelle": 108,
+   "n": 11701555,
+   "buch": "دراسات في تميز الأمة الإسلامية وموقف المستشرقين منه",
+   "zitat": "1/200-201"
+  },
+  {
+   "stelle": 117,
+   "n": 530678,
+   "buch": "تفسير ابن كثير - ط أولاد الشيخ",
+   "zitat": "14/89-90"
+  },
+  {
+   "stelle": 120,
+   "n": 10409905,
+   "buch": "حاشية الصبان على شرح الأشمونى لألفية ابن مالك",
+   "zitat": "2/318"
+  }
+ ]
+}

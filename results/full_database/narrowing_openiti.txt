@@ -1,0 +1,53 @@
+openiti 417 Fragen, Stichwort fertig 363 s
+alles 379 s
+Epoche 439 s
+Fachgebiet 505 s
+Fachgebiet+Epoche 534 s
+Verfasser 546 s
+Buch 554 s
+
+openiti, ar: 360 Fragen, Platz1 / Top10 (ohne Fachgebiet: 11, zaehlen als Fehler)
+  orig+St alles               24 /  51   Gewinn +0 [+0; +0]   Median Eintraege 7,852,978
+  orig+St Epoche              32 /  66   Gewinn +14 [+11; +18]   Median Eintraege 1,752,825
+  orig+St Fachgebiet          33 /  67   Gewinn +16 [+12; +20]   Median Eintraege 465,084
+  orig+St Fachgebiet+Epoche   42 /  76   Gewinn +25 [+20; +30]   Median Eintraege 79,797
+  orig+St Verfasser           62 /  87   Gewinn +35 [+30; +41]   Median Eintraege 6,962
+  orig+St Buch                65 /  89   Gewinn +38 [+32; +43]   Median Eintraege 3,803
+  orig    alles               21 /  49   Gewinn +0 [+0; +0]   Median Eintraege 7,852,978
+  orig    Epoche              31 /  61   Gewinn +12 [+8; +15]   Median Eintraege 1,752,825
+  orig    Fachgebiet          32 /  60   Gewinn +11 [+7; +15]   Median Eintraege 465,084
+  orig    Fachgebiet+Epoche   43 /  69   Gewinn +21 [+16; +25]   Median Eintraege 79,797
+  orig    Verfasser           62 /  86   Gewinn +37 [+32; +42]   Median Eintraege 6,962
+  orig    Buch                64 /  89   Gewinn +40 [+34; +45]   Median Eintraege 3,803
+  de      alles               14 /  35   Gewinn +0 [+0; +0]   Median Eintraege 7,852,978
+  de      Epoche              23 /  46   Gewinn +11 [+7; +14]   Median Eintraege 1,752,825
+  de      Fachgebiet          24 /  49   Gewinn +14 [+11; +19]   Median Eintraege 465,084
+  de      Fachgebiet+Epoche   32 /  60   Gewinn +25 [+20; +30]   Median Eintraege 79,797
+  de      Verfasser           52 /  77   Gewinn +42 [+37; +47]   Median Eintraege 6,962
+  de      Buch                54 /  80   Gewinn +45 [+40; +50]   Median Eintraege 3,803
+
+openiti, fa: 57 Fragen, Platz1 / Top10 (ohne Fachgebiet: 4, zaehlen als Fehler)
+  orig+St alles               11 /  40   Gewinn +0 [+0; +0]   Median Eintraege 7,852,978
+  orig+St Epoche              16 /  53   Gewinn +12 [+4; +23]   Median Eintraege 1,752,825
+  orig+St Fachgebiet          21 /  44   Gewinn +4 [-9; +16]   Median Eintraege 465,084
+  orig+St Fachgebiet+Epoche   23 /  53   Gewinn +12 [+0; +25]   Median Eintraege 79,797
+  orig+St Verfasser           30 /  60   Gewinn +19 [+7; +33]   Median Eintraege 6,962
+  orig+St Buch                33 /  61   Gewinn +21 [+9; +33]   Median Eintraege 3,803
+  orig    alles               11 /  12   Gewinn +0 [+0; +0]   Median Eintraege 7,852,978
+  orig    Epoche              16 /  21   Gewinn +9 [+2; +18]   Median Eintraege 1,752,825
+  orig    Fachgebiet          16 /  25   Gewinn +12 [+5; +21]   Median Eintraege 465,084
+  orig    Fachgebiet+Epoche   16 /  35   Gewinn +23 [+12; +35]   Median Eintraege 79,797
+  orig    Verfasser           30 /  54   Gewinn +42 [+30; +56]   Median Eintraege 6,962
+  orig    Buch                33 /  60   Gewinn +47 [+35; +60]   Median Eintraege 3,803
+  de      alles                4 /  11   Gewinn +0 [+0; +0]   Median Eintraege 7,852,978
+  de      Epoche              11 /  18   Gewinn +7 [+2; +14]   Median Eintraege 1,752,825
+  de      Fachgebiet          12 /  18   Gewinn +7 [+2; +14]   Median Eintraege 465,084
+  de      Fachgebiet+Epoche   12 /  23   Gewinn +12 [+5; +21]   Median Eintraege 79,797
+  de      Verfasser           23 /  56   Gewinn +46 [+33; +58]   Median Eintraege 6,962
+  de      Buch                28 /  58   Gewinn +47 [+35; +61]   Median Eintraege 3,803
+
+Fachgebiet nach Herkunft, arabisch orig+St
+  openiti 83: alles 51 Fachgebiet 66
+  shamela 217: alles 49 Fachgebiet 69
+  modell 49: alles 63 Fachgebiet 78
+fertig 564 s

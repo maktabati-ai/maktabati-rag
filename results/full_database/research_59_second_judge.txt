@@ -1,0 +1,6 @@
+glimmer: 1814 Stellen, 'beantwortet' 50 %, gleich wie Glimmer 100 %, gleich wie Claude 27 von 29
+  alles  Top10 irgendein Buch 92, gefragte Quelle 53, 21 Gelehrte/Werke eigene Buecher 10
+  eng    Top10 irgendein Buch 93, gefragte Quelle 93, 21 Gelehrte/Werke eigene Buecher 81
+gemma12: 1814 Stellen, 'beantwortet' 63 %, gleich wie Glimmer 84 %, gleich wie Claude 26 von 29
+  alles  Top10 irgendein Buch 98, gefragte Quelle 54, 21 Gelehrte/Werke eigene Buecher 10
+  eng    Top10 irgendein Buch 98, gefragte Quelle 98, 21 Gelehrte/Werke eigene Buecher 95

@@ -39,14 +39,14 @@ After downloading, everything runs **offline on your own computer**: no subscrip
 
 ### How to search well
 
-**The more precisely you narrow the search, the more likely you are to find what you want.** In the whole library, one particular passage was among the first ten results in only about half of our test questions.
+**Use both ways together: first the whole library, then a narrowed search.** The whole library gives you an overview of who wrote about your question. Then narrow the search to read a certain scholar, school of law, period or book itself. In the whole library, one particular passage was among the first ten results for 51 % of our test questions, in the right book for 90 %.
 
 1. **Name the scholar or the book.** Example: al-Ghazali on *al-masalih al-mursala*. Searching the whole library found none of 31 known passages, searching only his books found 18, and the list of occurrences found all 31. This is a single example.
-2. **Choose the subject if you are sure of it.** With the correct category, Arabic questions reached 69 % instead of 53 % in the first ten. A wrong category hides the right passage.
+2. **Choose the subject if you are sure of it.** With the correct category, Arabic questions reached 69 % instead of 51 % in the first ten, with subject and period 80 %. A wrong category hides the right passage.
 3. **Choose the period.** For a classical tafsir, select the category Tafsir and authors who died up to 600 AH: 47 books, including al-Tabari (d. 310).
 4. **The early generations.** The period 1–300 AH contains works from the time of the Tabi'un and those after them, for example the tafsirs of Mujahid (d. 104), Muqatil (d. 150) and Sufyan al-Thawri (d. 161). Many of their sayings are preserved only in later collections such as al-Tabari's, so select 301–600 as well.
 5. **Prefer early works.** This setting moves older authors up instead of hiding later ones. It helps if you want early sources first. In our test it did not clearly increase the number of correct results, and earlier does not mean more correct.
-6. **Ask one thing at a time, preferably in Arabic**, or let a language model translate. For Turkish, translation is essential.
+6. **Ask precisely, one thing at a time, preferably in Arabic**, or let a language model translate. Name the term, the verse or the case you mean. For Turkish, translation is essential. If you have already limited the search to one scholar's books, leave his name out of the question: this found slightly more in a small test (19 instead of 17 of 21 questions), which can be chance.
 7. **Nothing found?** Rephrase and search again. "Not found" never means "does not exist".
 
 ## How the parts fit together
@@ -258,6 +258,8 @@ A shortcut: pick books under “Choose single works” and tap “Save selection
 ## Limits
 
 - One particular passage was among the first ten results for 53 % of Arabic, 45 % of German and 40 % of Turkish questions, translated into Arabic by a language model. Turkish without translation: 5 %. Other good passages count as misses. All numbers: [METHODS.md](../METHODS.md).
+- Three language models (12B to 31B) found passages about equally well in a second test. Searching in the right book, author or subject helped far more than changing the model. Turkish must be translated into Arabic first.
+- The numbers are a sign that the basic search works, not an absolute measure. A passage was picked first, then a question was written for it, only that passage counts, the filters were always correct, and no scholar has checked the questions or results.
 - The collection is Shamela's selection. Some authors and schools of thought are missing. A majority among the results is not a majority among scholars.
 - A language model can draw wrong conclusions even from good passages. The check confirms only the wording of a quotation, not its translation or interpretation.
 - Notes by modern editors can stand in the main text.

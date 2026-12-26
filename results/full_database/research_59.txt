@@ -1,0 +1,59 @@
+alle 59
+  alles ar Bedeutung   Platz1  78  Top3  92  Top5  93             brauchbar unter ersten 5:  69 %
+  alles ar Stichwort   Platz1  41  Top3  66  Top5  71             brauchbar unter ersten 5:  41 %
+  alles ar beides      Platz1  59  Top3  86  Top5  92  Top10  92  brauchbar unter ersten 5:  68 %
+  alles de Bedeutung   Platz1  49  Top3  80  Top5  88             brauchbar unter ersten 5:  53 %
+  eng   ar Bedeutung   Platz1  78  Top3  88  Top5  92             brauchbar unter ersten 5:  63 %
+  eng   ar Stichwort   Platz1  42  Top3  63  Top5  76             brauchbar unter ersten 5:  41 %
+  eng   ar beides      Platz1  63  Top3  85  Top5  88  Top10  93  brauchbar unter ersten 5:  60 %
+  eng   de Bedeutung   Platz1  58  Top3  69  Top5  76             brauchbar unter ersten 5:  46 %
+  eng gegen alles, beides, Top1: +3 [-8; +15]
+  eng gegen alles, beides, Top3: -2 [-14; +10]
+  eng gegen alles, beides, Top5: -3 [-14; +5]
+  brauchbare Stellen unter 10: [6.1 5.6] Unterschied -0.5 [-1.1  0.1]
+Rechtsschule 16
+  alles ar Bedeutung   Platz1  81  Top3 100  Top5 100             brauchbar unter ersten 5:  75 %
+  alles ar Stichwort   Platz1  62  Top3  94  Top5  94             brauchbar unter ersten 5:  60 %
+  alles ar beides      Platz1  81  Top3 100  Top5 100  Top10 100  brauchbar unter ersten 5:  86 %
+  alles de Bedeutung   Platz1  50  Top3  88  Top5 100             brauchbar unter ersten 5:  60 %
+  eng   ar Bedeutung   Platz1  94  Top3  94  Top5 100             brauchbar unter ersten 5:  78 %
+  eng   ar Stichwort   Platz1  69  Top3  94  Top5 100             brauchbar unter ersten 5:  65 %
+  eng   ar beides      Platz1  88  Top3  94  Top5  94  Top10 100  brauchbar unter ersten 5:  71 %
+  eng   de Bedeutung   Platz1  69  Top3  88  Top5  88             brauchbar unter ersten 5:  64 %
+Verfasser 13
+  alles ar Bedeutung   Platz1  85  Top3  92  Top5 100             brauchbar unter ersten 5:  69 %
+  alles ar Stichwort   Platz1  31  Top3  54  Top5  54             brauchbar unter ersten 5:  28 %
+  alles ar beides      Platz1  62  Top3  85  Top5  92  Top10  92  brauchbar unter ersten 5:  55 %
+  alles de Bedeutung   Platz1  54  Top3  85  Top5  92             brauchbar unter ersten 5:  51 %
+  eng   ar Bedeutung   Platz1  62  Top3  77  Top5  77             brauchbar unter ersten 5:  38 %
+  eng   ar Stichwort   Platz1  23  Top3  38  Top5  46             brauchbar unter ersten 5:  18 %
+  eng   ar beides      Platz1  46  Top3  54  Top5  69  Top10  77  brauchbar unter ersten 5:  32 %
+  eng   de Bedeutung   Platz1  46  Top3  62  Top5  77             brauchbar unter ersten 5:  38 %
+Epoche 8
+  alles ar Bedeutung   Platz1 100  Top3 100  Top5 100             brauchbar unter ersten 5:  85 %
+  alles ar Stichwort   Platz1  25  Top3  75  Top5  88             brauchbar unter ersten 5:  40 %
+  alles ar beides      Platz1  62  Top3 100  Top5 100  Top10 100  brauchbar unter ersten 5:  82 %
+  alles de Bedeutung   Platz1  50  Top3  75  Top5  88             brauchbar unter ersten 5:  58 %
+  eng   ar Bedeutung   Platz1 100  Top3 100  Top5 100             brauchbar unter ersten 5:  88 %
+  eng   ar Stichwort   Platz1  25  Top3  50  Top5  75             brauchbar unter ersten 5:  35 %
+  eng   ar beides      Platz1  75  Top3 100  Top5 100  Top10 100  brauchbar unter ersten 5:  90 %
+  eng   de Bedeutung   Platz1  62  Top3  62  Top5  62             brauchbar unter ersten 5:  50 %
+Fachgebiet 14
+  alles ar Bedeutung   Platz1  79  Top3 100  Top5 100             brauchbar unter ersten 5:  81 %
+  alles ar Stichwort   Platz1  57  Top3  71  Top5  86             brauchbar unter ersten 5:  53 %
+  alles ar beides      Platz1  64  Top3  93  Top5 100  Top10 100  brauchbar unter ersten 5:  76 %
+  alles de Bedeutung   Platz1  50  Top3  79  Top5  86             brauchbar unter ersten 5:  60 %
+  eng   ar Bedeutung   Platz1  71  Top3  93  Top5 100             brauchbar unter ersten 5:  77 %
+  eng   ar Stichwort   Platz1  50  Top3  64  Top5  86             brauchbar unter ersten 5:  49 %
+  eng   ar beides      Platz1  57  Top3 100  Top5 100  Top10 100  brauchbar unter ersten 5:  73 %
+  eng   de Bedeutung   Platz1  64  Top3  71  Top5  86             brauchbar unter ersten 5:  49 %
+Einzelwerk 8
+  alles ar Bedeutung   Platz1  38  Top3  50  Top5  50             brauchbar unter ersten 5:  22 %
+  alles ar Stichwort   Platz1   0  Top3  12  Top5  12             brauchbar unter ersten 5:   2 %
+  alles ar beides      Platz1   0  Top3  38  Top5  50  Top10  50  brauchbar unter ersten 5:  23 %
+  alles de Bedeutung   Platz1  38  Top3  62  Top5  62             brauchbar unter ersten 5:  28 %
+  eng   ar Bedeutung   Platz1  62  Top3  75  Top5  75             brauchbar unter ersten 5:  28 %
+  eng   ar Stichwort   Platz1  25  Top3  50  Top5  62             brauchbar unter ersten 5:  20 %
+  eng   ar beides      Platz1  38  Top3  75  Top5  75  Top10  88  brauchbar unter ersten 5:  28 %
+  eng   de Bedeutung   Platz1  38  Top3  50  Top5  50             brauchbar unter ersten 5:  12 %
+nichts unter 10, eng: ['Was versteht asch-Schatibi unter einer Neuerung (bidʿa)?', 'Welche Ziele der Scharia nennt asch-Schatibi?', 'Welche Eigenschaften muss ein Kalif nach al-Mawardi haben?', 'Wie urteilt adh-Dhahabi in Mizan al-Iʿtidal über Ibn Ishaq?']

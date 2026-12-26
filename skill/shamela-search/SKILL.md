@@ -48,6 +48,9 @@ Search in Arabic, whatever language the user writes in. Translate the question y
 | for Persian, Shia, Zaydi or Ibadi works | they are in OpenITI, if installed (`library`: `openiti`) |
 | for one school or period | set the school or period filter |
 | a clear question without such limits | search the whole library, ignore results that do not fit |
+| an overview and then the details | whole library first, then again limited to the scholars, school or period that matter |
+
+**Why both:** in our tests the whole library had a passage that answers the question among the first ten for 92 % of 59 research questions. But for questions about a certain scholar or work, the scholar's own books appeared there for only 10 % of 21 questions, and for 81 % after limiting the search. **Narrowing matters more than the language model.** With 100 other questions three models of 12B to 31B found the target passage about equally often (whole library 18 to 24 % for German and Turkish, 38 to 42 % for Arabic), but 80 to 91 % in the right book. So spend your effort on finding the right book, author or subject, not on guessing: a wrong filter hides the passage, and subjects guessed by a model made results worse. If you are not sure, search the whole library or ask the user. Do not judge the library by one unlimited search. These numbers are a sign that the search works, not a measure of quality: each strict question had one fixed passage, and no scholar checked them. Details and limits of these numbers: [references/limits.md](references/limits.md).
 
 ## 3. Answer
 

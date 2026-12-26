@@ -74,6 +74,29 @@ Die kleine Version reicht, wenn man auf Arabisch fragt oder die Frage übersetze
 | Englisch | 17 / 36 % | 21 / 43 % | 24 / 50 % |
 | Persisch | 18 / 37 % | 22 / 46 % | 25 / 53 % |
 
+**Eingrenzen auf jede Art, die das Programm bietet (26. Dezember 2026).** Gleicher strenger Test mit dem Suchprogramm selbst, richtiger Filter vorgegeben, arabische Fragen, Platz 1 / Top 10. Diesmal auch für OpenITI:
+
+| Wo gesucht wurde | Shamela, Bedeutung + Stichwort | Shamela, nur Bedeutung | Shamela, deutsche Frage | OpenITI, Bedeutung + Stichwort |
+|---|---|---|---|---|
+| ganze Bibliothek | 27 / 51 % | 23 / 49 % | 16 / 36 % | 24 / 51 % |
+| Epoche | 36 / 66 % | 33 / 61 % | 23 / 50 % | 32 / 66 % |
+| Fachgebiet | 35 / 69 % | 33 / 62 % | 25 / 50 % | 33 / 67 % |
+| Fachgebiet und Epoche | 47 / 80 % | 41 / 75 % | 31 / 64 % | 42 / 76 % |
+| Bücher des Verfassers | 60 / 89 % | 56 / 85 % | 46 / 78 % | 62 / 87 % |
+| das Buch | 68 / 90 % | 63 / 88 % | 55 / 82 % | 65 / 89 % |
+
+348 Fragen für Shamela, 360 für arabische Werke in OpenITI (11 dieser Fragen betreffen Bücher ohne Fachgebiet und zählen dort als Fehler). Bei persischen Werken (57 Fragen, fast nur Gedichte) stieg der Wert für die ersten zehn im richtigen Buch von 40 auf 61 %.
+
+**Recherchefragen statt einer festen Stelle (26. Dezember 2026).** 59 Fragen, wie sie ein Leser stellen würde: 16 zu einer Rechtsschule, 13 zu einem Gelehrten, 8 zu einer Epoche, 14 zu einem Fachgebiet, 8 zu einem einzelnen Werk. Fragen und Filter hat ein KI-Assistent (Claude) vor der Suche geschrieben und danach nicht geändert. Glimmer hat jede Stelle benotet, ohne zu sehen, wie sie gefunden wurde: 2 = beantwortet die Frage, 1 = gleiches Thema, 0 = passt nicht. 40 davon hat Claude vorher getrennt benotet; bei „beantwortet oder nicht“ stimmten beide in 37 überein. Anteil der Fragen mit einer Stelle, die sie beantwortet, arabisch, Bedeutung und Stichwort, Platz 1 / Top 3 / Top 10:
+
+| | ganze Bibliothek | eingegrenzt |
+|---|---|---|
+| aus irgendeinem Buch | 59 / 86 / 92 % | 63 / 85 / 93 % |
+| aus der gefragten Quelle | 10 / 31 / 53 % | 63 / 85 / 93 % |
+| 21 Fragen zu einem Gelehrten oder Werk, aus seinen eigenen Büchern | 0 / 0 / 10 % | 43 / 62 / 81 % |
+
+Für einen Überblick brachte das Eingrenzen also keinen messbaren Gewinn. Der Gewinn liegt darin, die Quelle selbst zu lesen. Die zweite Zeile haben wir nach dem ersten Ergebnis hinzugenommen, weil ein modernes Buch über die Ansicht eines Gelehrten nicht sein eigener Text ist. Die Suche nur nach Bedeutung brachte öfter eine Antwort auf Platz 1 (78 statt 59 % in der ganzen Bibliothek); im strengen Test half die Stichwortsuche. Die Fragen betreffen meist bekannte Themen, geprüft hat ein Sprachmodell, und 59 Fragen sind wenige.
+
 **Das Gebiet zu raten schadet aber.** Ein lokales Sprachmodell (Glimmer 1.5 30B) hat die Frage übersetzt und die Fachgruppen selbst gewählt. Bei 20 bis 24 % der Fragen fehlte die richtige Gruppe. 174 Fragen, große Vektoren, Platz 1 / Top 10:
 
 | Art der Suche | Arabisch | Deutsch | Türkisch |
@@ -95,6 +118,51 @@ Auch ein kleiner Bonus für die gewählten Gruppen statt eines harten Filters br
 **Längen- und Hadithtest wiederholt.** Beleg in den ersten 2.000 Token, Arabisch mit Stichwortsuche: 44 % bei den 714 Fragen aus zufälligen Stellen, 38 % bei den 485 Hadithfragen. Mit richtiger Rubrik 58 % und 48 %.
 
 **Zitate des Sprachmodells.** In einem unserer Versuche standen 2 von 5 arabischen Zitaten nicht so in der Quelle. Deshalb vergleicht jetzt ein Werkzeug jedes Zitat mit dem Text. Im nächsten Versuch waren alle 6 wörtlich. Das sind Einzelversuche, und geprüft wird nur der Wortlaut.
+
+**Wie wichtig ist das Sprachmodell? (26. Dezember 2026)** Es übersetzt die Frage und wählt Suchwörter. Wir haben drei Modelle in zwei strengen Tests in der ganzen Bibliothek verglichen, Bedeutung plus Stichwort. Für den zweiten Test hat ein KI-Assistent (Claude) 100 neue Fragen in je drei Sprachen geschrieben, zu zufällig gezogenen Stellen, höchstens eine je Buch. 125 wurden gezogen, 25 ausgelassen, weil sie nur aus Registern, Fußnoten, Handschriftenlisten oder Wort-für-Wort-Grammatik bestanden. Alle Fragen standen vor der Suche fest. Platz 1 / Top 10:
+
+| | Glimmer 1.5 30B | Gemma 4 31B | Gemma 4 12B | ohne Sprachmodell |
+|---|---|---|---|---|
+| Test A, 174 Fragen, Deutsch | 18 / 44 % | 17 / 39 % | 13 / 34 % | |
+| Test A, Türkisch | 14 / 40 % | 16 / 39 % | 12 / 35 % | |
+| Test A, Arabisch | 26 / 52 % | 25 / 53 % | 23 / 48 % | |
+| Test B, 100 Fragen, Deutsch | 6 / 19 % | 9 / 21 % | 5 / 18 % | 6 / 22 % |
+| Test B, Türkisch | 7 / 19 % | 8 / 24 % | 7 / 20 % | 2 / 4 % |
+| Test B, Arabisch | 17 / 41 % | 18 / 42 % | 16 / 38 % | 18 / 42 % |
+
+Test A war nicht ganz fair: Glimmer hatte diese Fragen selbst geschrieben und durfte vorher nachdenken, die Gemma-Modelle nicht. Seine Werte weichen um einen Punkt von der älteren Tabelle weiter oben ab, weil wir ihn neu gerechnet haben. In Test B hat kein Modell nachgedacht. Glimmer mit Nachdenken fand dort 23 / 22 / 43 % (Deutsch / Türkisch / Arabisch) in den Top 10 statt 19 / 19 / 41 %. In Test A war nur der Abstand zwischen Glimmer und Gemma 4 12B auf Deutsch deutlich (10 Punkte, 95-%-Bereich 3 bis 17). In Test B war kein Unterschied zwischen den Modellen gesichert.
+
+**Eingrenzen machte einen weit größeren Unterschied.** Noch einmal Test B, jetzt nur am richtigen Ort gesucht, nur Bedeutung, Top 10:
+
+| Frage auf | Wo | Glimmer 1.5 30B | Gemma 4 31B | Gemma 4 12B | ohne Sprachmodell |
+|---|---|---|---|---|---|
+| Deutsch | richtiges Fachgebiet | 36 % | 41 % | 37 % | 31 % |
+| Deutsch | richtiges Buch | 87 % | 85 % | 80 % | 80 % |
+| Türkisch | richtiges Fachgebiet | 36 % | 45 % | 39 % | 9 % |
+| Türkisch | richtiges Buch | 85 % | 90 % | 84 % | 33 % |
+| Arabisch | richtiges Fachgebiet | 54 % | 56 % | 55 % | 56 % |
+| Arabisch | richtiges Buch | 91 % | 91 % | 91 % | 91 % |
+
+Welches dieser Modelle man nimmt, war für das Finden von Stellen also wenig wichtig, der richtige Suchort dagegen sehr. Türkisch braucht die Übersetzung. Kleinere Modelle haben wir nicht getestet, und wie gut die Modelle Antworten schreiben, haben wir nicht gemessen.
+
+**Alle drei Modelle raten das Fachgebiet schlecht.** Die richtige Gebietsgruppe war in Test A nur bei 68 bis 78 % unter ihrer Auswahl. Nur in den gewählten Gruppen zu suchen machte die Treffer bei jedem Modell und in jeder Sprache schlechter (zum Beispiel Glimmer, Deutsch: 37 statt 44 %). Filter sollten von dir kommen, nicht geraten werden.
+
+**Ein zweiter Bewerter für die Recherchefragen.** Gemma 4 12B hat dieselben 1.814 Stellen benotet. Bei „beantwortet oder nicht“ stimmte es in 84 % mit Glimmer überein. Es war großzügiger: irgendein Buch 98 % (Glimmer 92 %) in der ganzen Bibliothek, aus der gefragten Quelle 54 % (53 %) in der ganzen Bibliothek und 98 % (93 %) eingegrenzt. Die Höhe der Zahlen hängt also vom Bewerter ab, der Gewinn durch Eingrenzen nicht.
+
+### Schwächen unserer Methode
+
+Bitte lies die Zahlen als Hinweis, dass die Suche in ihrer Grundfunktion zuverlässig arbeitet, nicht als absolutes Maß für die Qualität.
+
+- **Auswahl.** In den strengen Tests wurde zuerst eine Stelle ausgewählt und dann die Frage dazu geschrieben. Wer fragte, kannte die Antwort, und es gibt sicher eine. Echte Fragen sind anders.
+- **Nur eine Stelle zählt.** Eine andere Stelle kann die Frage besser beantworten und zählt trotzdem als Fehler. Wie oft das vorkommt, wissen wir nicht.
+- **Die Filter waren immer richtig.** Im Alltag kann man das falsche Buch oder Gebiet wählen, dann ist die richtige Stelle versteckt.
+- **Sprachmodelle haben die Fragen geschrieben und den Recherchetest bewertet.** Kein Gelehrter hat Fragen, Stellen oder Noten geprüft.
+- **Wenige Fragen.** Bei 100 Fragen beträgt die Unsicherheit bis zu 10 Punkte, bei 59 bis zu 13.
+- **Nicht gemessen:** ob die beste Belegstelle gefunden wurde, ob eine geschriebene Antwort stimmt und wie gut die Suche bei echten Nutzern arbeitet.
+
+Die echte Qualität können nur Menschen beurteilen, die eigene Fragen stellen und die Quellen kennen. Ein besserer Test nähme die Abhandlung eines anerkannten Gelehrten, stellte ihre Fragen und prüfte, ob die Suche dieselben Belegstellen findet. Das haben wir nicht gemacht. Wenn du es tust, teile uns bitte das Ergebnis mit.
+
+Alle Fragen mit ihren Zielstellen, die ausgelassenen Stellen, die Skripte und die Rohergebnisse stehen in [questions/](questions), [tests/full_database/](tests/full_database) und [results/full_database/](results/full_database).
 
 ## Was wir jemandem raten, der jetzt anfängt
 

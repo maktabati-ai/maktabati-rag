@@ -11,6 +11,38 @@
 
 **What the numbers do not mean.** 53 % does not mean that 53 % of the answers are right. Many topics are treated in hundreds of books. Another good passage on the same topic counts as a miss here. They do mean that one single search is not enough to be sure.
 
+**With the correct filter** (same kind of strict test, 348 questions in Arabic, search by meaning plus keywords, target passage among the first 10):
+
+| Where you search | Shamela | OpenITI (360 questions) |
+|---|---|---|
+| Whole library | 51 % | 51 % |
+| Correct period | 66 % | 66 % |
+| Correct subject | 69 % | 67 % |
+| Correct subject and period | 80 % | 76 % |
+| Books of the right author | 89 % | 87 % |
+| The right book | 90 % | 89 % |
+
+**Research questions** (59, Shamela, at least one of the first 10 passages answers the question): 92 % in the whole library, 93 % narrowed. From the source asked for, such as that school or scholar: 53 % and 93 %. The 21 questions about a scholar or work, from his own books: 10 % and 81 %. The questions were written by an AI assistant (Claude) and cover mostly well-known topics, a local language model (Glimmer) judged the passages, and no scholar has checked them.
+
+**Which language model?** 100 new questions written by an AI assistant (Claude) for randomly drawn passages, target passage among the first 10:
+
+| Question in | Whole library, three models | Whole library, no model | Right book, three models | Right book, no model |
+|---|---|---|---|---|
+| German | 18 to 21 % | 22 % | 80 to 87 % | 80 % |
+| Turkish | 19 to 24 % | 4 % | 84 to 90 % | 33 % |
+| Arabic | 38 to 42 % | 42 % | 91 % | 91 % |
+
+The models were Muse Glimmer 1.5 30B, Gemma 4 31B and Gemma 4 12B. No difference between them was certain here. Narrowing to the right place helped far more than changing the model. Turkish must be translated into Arabic first. Smaller models and the quality of written answers were not tested.
+
+**Weak points of these tests.** Read the numbers as a sign that the basic search works reliably, not as an absolute measure.
+- A passage was picked first and the question was written for it. Real questions are different.
+- Only that passage counts, although another one may answer the question better.
+- Filters were always correct. A wrong filter hides the right passage.
+- Language models wrote the questions and judged the research questions. A second judge (Gemma 4 12B) gave 98 instead of 92 %. No scholar has checked anything.
+- With 100 questions the uncertainty is up to 10 points, with 59 up to 13.
+
+Only people who ask their own questions and know the sources can judge the real quality.
+
 **What helps**
 - Naming the scholar or book. In one example ("al-Masalih al-Mursala", three books by al-Ghazali) six searches in the whole library found none of the 31 passages that use the term, six searches limited to his books found 18, and `list_occurrences` found all 31. This is a single example.
 - A known, correct category. A guessed one makes results worse: the right subject was missing in about one of five questions.

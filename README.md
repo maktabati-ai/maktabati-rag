@@ -16,6 +16,47 @@ How the vector databases of [maktabati.ai](https://maktabati.ai) are built (vers
 >
 > Do not confuse it with the *language model* that writes answers. That one is optional and you can choose it freely.
 
+## Search quality in short: read this before you judge it
+
+**Downloading the database is only the first step.** How good the results are also depends on how you search and which language model you use.
+
+**How to read these numbers.** They are a sign that the basic search works reliably. They are **not** an absolute measure of quality. In the strict tests a passage was picked first and a question was then written for it. Only that passage counts, even if another one answers the question better. Real quality can only be judged by people who ask their own questions and know the sources.
+
+**1. Finding one particular passage (strict test).** Share of questions whose target passage was among the first ten results (Recall@10). 348 questions to Shamela, 360 to Arabic works in OpenITI, asked in Arabic, search by meaning plus keywords:
+
+| Where you search | Shamela | OpenITI |
+|---|---|---|
+| Whole library | 51 % | 51 % |
+| Correct period | 66 % | 66 % |
+| Correct subject | 69 % | 67 % |
+| Correct subject and period | 80 % | 76 % |
+| Books of the right author | 89 % | 87 % |
+| The right book | 90 % | 89 % |
+
+**2. Answering a research question (Shamela, 59 questions).** Here every fitting passage counts. Share of questions with at least one passage in the first ten that answers them:
+
+| | Whole library | Correctly narrowed |
+|---|---|---|
+| Any book answers the question | 92 % | 93 % |
+| The answer comes from the source asked for, such as that school of law, period or scholar | 53 % | 93 % |
+| Only the 21 questions about a certain scholar or work: in his own books | 10 % | 81 % |
+
+**3. Does the language model matter? (Shamela, 100 new questions, strict test)** The questions are shorter and more general than in test 1, so the numbers are lower. Target passage among the first ten:
+
+| Question in | Glimmer 1.5 30B | Gemma 4 31B | Gemma 4 12B | No language model | In the right book, all three models |
+|---|---|---|---|---|---|
+| German | 19 % | 21 % | 18 % | 22 % | 80–87 % |
+| Turkish | 19 % | 24 % | 20 % | **4 %** | 84–90 % |
+| Arabic | 41 % | 42 % | 38 % | 42 % | 91 % |
+
+The three models were close together, and none of these differences between them is certain. Turkish questions must be translated into Arabic first.
+
+**What this means:** Narrowing the search to the right book, author or subject helps far more than changing the language model. Search the whole library for an overview, then narrow it to read a certain scholar, school of law, period or book. A wrong filter hides the right passage.
+
+**Weak points of these tests:** The filters were always correct, so this is the best case. The questions of test 1 were written by a language model (Glimmer), those of tests 2 and 3 by an AI assistant (Claude), which knew the passage in test 3. Glimmer judged test 2. A second judge, Gemma 4 12B, was more generous (98 % instead of 92 % in the first row). Differences of a few points can be chance. No scholar has checked questions or results. The quality of written answers was not measured.
+
+**Your results will differ.** Expect to adjust the model, prompts and settings to your own computer and your own questions. All questions and results are on [GitHub](https://github.com/maktabati-ai/maktabati-rag/tree/main/results/full_database).
+
 ## Think of it as a librarian
 
 You ask a question, and the librarian walks to the shelves and comes back with the pages that fit, each with book, author, volume and page. You do the reading and judging yourself. It is **not an all-knowing machine and does not issue fatwas**. It is a tool for research and for looking things up.
@@ -56,20 +97,6 @@ Everything runs offline at home, without a cloud service. The web page comes in 
 | Packages | 2048 dimensions int8 (standard), 1024 int8 (small) | Standard has no measurable loss |
 
 OpenITI follows the same rules: one entry per hadith in 1,150 works, and one entry per person in 235 biographical works.
-
-## What to expect
-
-Complete library, question translated into Arabic by a local language model, plus keyword search. How often one particular passage, known in advance, was found:
-
-| Question in | First | Top 10 |
-|---|---|---|
-| Arabic | 25 % | 53 % |
-| German | 19 % | 45 % |
-| Turkish | 15 % | 40 % |
-
-Other good passages count as misses. If the correct category is known, Arabic questions reach 69 % in the top 10. All numbers and what we learned: [METHODS.md](METHODS.md).
-
-**Keep in mind:** The collection is Shamela's selection. Some authors and schools of thought are missing. A majority among the search results is not a majority among scholars.
 
 ## What the collection covers, and what is missing
 

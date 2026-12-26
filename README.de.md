@@ -16,6 +16,47 @@ Wie die Vektordatenbanken von [maktabati.ai](https://maktabati.ai) gebaut werden
 >
 > Nicht verwechseln mit dem *Sprachmodell*, das Antworten schreibt. Das ist freiwillig und frei wählbar.
 
+## Suchqualität kurz erklärt: bitte vor dem Urteil lesen
+
+**Die Datenbank herunterzuladen ist nur der erste Schritt.** Wie gut die Treffer sind, hängt auch davon ab, wie du suchst und welches Sprachmodell du benutzt.
+
+**So sind die Zahlen zu lesen.** Sie sind ein Hinweis, dass die Suche in ihrer Grundfunktion zuverlässig arbeitet. Sie sind **kein** absolutes Maß für die Qualität. In den strengen Tests wurde zuerst eine Stelle ausgewählt und dann eine Frage dazu geschrieben. Nur diese Stelle zählt, auch wenn eine andere die Frage besser beantwortet. Die echte Qualität können nur Menschen beurteilen, die eigene Fragen stellen und die Quellen kennen.
+
+**1. Eine ganz bestimmte Stelle finden (strenger Test).** Anteil der Fragen, bei denen die gesuchte Stelle unter den ersten zehn Treffern stand (Recall@10). 348 Fragen an Shamela, 360 an arabische Werke in OpenITI, auf Arabisch gestellt, Suche nach Bedeutung und Stichwort:
+
+| Wo gesucht wird | Shamela | OpenITI |
+|---|---|---|
+| ganze Bibliothek | 51 % | 51 % |
+| richtige Epoche | 66 % | 66 % |
+| richtiges Fachgebiet | 69 % | 67 % |
+| richtiges Fachgebiet und richtige Epoche | 80 % | 76 % |
+| Bücher des richtigen Verfassers | 89 % | 87 % |
+| das richtige Buch | 90 % | 89 % |
+
+**2. Eine Recherchefrage beantworten (Shamela, 59 Fragen).** Hier zählt jede passende Stelle. Anteil der Fragen, bei denen mindestens eine der ersten zehn Stellen die Frage beantwortet:
+
+| | ganze Bibliothek | richtig eingegrenzt |
+|---|---|---|
+| irgendein Buch beantwortet die Frage | 92 % | 93 % |
+| die Antwort stammt aus der gefragten Quelle, etwa dieser Rechtsschule, Epoche oder diesem Gelehrten | 53 % | 93 % |
+| nur die 21 Fragen nach einem bestimmten Gelehrten oder Werk: in seinen eigenen Büchern | 10 % | 81 % |
+
+**3. Wie wichtig ist das Sprachmodell? (Shamela, 100 neue Fragen, strenger Test)** Die Fragen sind kürzer und allgemeiner als in Test 1, deshalb sind die Zahlen niedriger. Gesuchte Stelle unter den ersten zehn:
+
+| Frage auf | Glimmer 1.5 30B | Gemma 4 31B | Gemma 4 12B | ohne Sprachmodell | im richtigen Buch, alle drei Modelle |
+|---|---|---|---|---|---|
+| Deutsch | 19 % | 21 % | 18 % | 22 % | 80–87 % |
+| Türkisch | 19 % | 24 % | 20 % | **4 %** | 84–90 % |
+| Arabisch | 41 % | 42 % | 38 % | 42 % | 91 % |
+
+Die drei Modelle lagen nah beieinander, kein Unterschied zwischen ihnen ist hier gesichert. Türkische Fragen müssen zuerst ins Arabische übersetzt werden.
+
+**Was das heißt:** Auf das richtige Buch, den Verfasser oder das Fachgebiet einzugrenzen hilft weit mehr als ein anderes Sprachmodell. Für einen Überblick die ganze Bibliothek durchsuchen, danach eingrenzen, um einen bestimmten Gelehrten, eine Rechtsschule, eine Epoche oder ein Buch zu lesen. Ein falscher Filter versteckt die richtige Stelle.
+
+**Schwächen dieser Tests:** Die Eingrenzung war immer richtig, es ist also der beste Fall. Die Fragen von Test 1 hat ein Sprachmodell geschrieben (Glimmer), die von Test 2 und 3 ein KI-Assistent (Claude), der in Test 3 die Stelle kannte. Test 2 hat Glimmer bewertet. Ein zweiter Bewerter, Gemma 4 12B, war großzügiger (98 % statt 92 % in der ersten Zeile). Unterschiede von wenigen Punkten können Zufall sein. Kein Gelehrter hat Fragen oder Ergebnisse geprüft. Die Qualität geschriebener Antworten wurde nicht gemessen.
+
+**Bei dir wird es anders sein.** Rechne damit, Modell, Anweisungen und Einstellungen an deinen Rechner und deine Fragen anzupassen. Alle Fragen und Ergebnisse stehen auf [GitHub](https://github.com/maktabati-ai/maktabati-rag/tree/main/results/full_database).
+
 ## Stell es dir wie einen Bibliothekar vor
 
 Du stellst eine Frage, der Bibliothekar geht an die Regale und bringt dir die passenden Seiten, jede mit Buch, Verfasser, Band und Seite. Lesen und beurteilen musst du selbst. Es ist **keine allwissende Maschine und gibt keine Fatwas**. Es ist ein Werkzeug zum Recherchieren und Nachschlagen.
@@ -56,20 +97,6 @@ Alles läuft offline zu Hause, ohne Cloud-Dienst. Die Browserseite gibt es auf D
 | Versionen | 2048 Dimensionen int8 (Standard), 1024 int8 (klein) | Standard ohne messbaren Verlust |
 
 Für OpenITI gelten dieselben Regeln: in 1.150 Werken ein Eintrag je Hadith und in 235 biografischen Werken ein Eintrag je Person.
-
-## Was man erwarten kann
-
-Ganze Bibliothek, Frage von einem lokalen Sprachmodell ins Arabische übersetzt, mit Stichwortsuche. So oft wurde eine bestimmte, vorher bekannte Stelle gefunden:
-
-| Frage auf | Platz 1 | Top 10 |
-|---|---|---|
-| Arabisch | 25 % | 53 % |
-| Deutsch | 19 % | 45 % |
-| Türkisch | 15 % | 40 % |
-
-Andere gute Stellen zählen als Fehler. Ist die richtige Rubrik bekannt, sind es bei arabischen Fragen 69 % unter den ersten zehn. Alle Zahlen und was wir gelernt haben: [METHODS.de.md](METHODS.de.md).
-
-**Wichtig:** Die Sammlung ist eine Auswahl von Shamela. Manche Verfasser und Richtungen fehlen. Eine Mehrheit unter den Treffern ist keine Mehrheit unter den Gelehrten.
 
 ## Was enthalten ist und was fehlt
 

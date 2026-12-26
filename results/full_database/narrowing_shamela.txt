@@ -1,0 +1,28 @@
+shamela 348 Fragen, Stichwort fertig 675 s
+alles 689 s
+Epoche 828 s
+Fachgebiet 853 s
+Fachgebiet+Epoche 869 s
+Verfasser 877 s
+Buch 879 s
+
+shamela, ar: 348 Fragen, Platz1 / Top10 (ohne Fachgebiet: 0, zaehlen als Fehler)
+  orig+St alles               27 /  51   Gewinn +0 [+0; +0]   Median Eintraege 11,773,526
+  orig+St Epoche              36 /  66   Gewinn +15 [+11; +19]   Median Eintraege 2,100,516
+  orig+St Fachgebiet          35 /  69   Gewinn +18 [+13; +22]   Median Eintraege 404,991
+  orig+St Fachgebiet+Epoche   47 /  80   Gewinn +28 [+23; +33]   Median Eintraege 134,918
+  orig+St Verfasser           60 /  89   Gewinn +37 [+32; +42]   Median Eintraege 15,638
+  orig+St Buch                68 /  90   Gewinn +39 [+34; +44]   Median Eintraege 6,733
+  orig    alles               23 /  49   Gewinn +0 [+0; +0]   Median Eintraege 11,773,526
+  orig    Epoche              33 /  61   Gewinn +12 [+8; +16]   Median Eintraege 2,100,516
+  orig    Fachgebiet          33 /  62   Gewinn +14 [+10; +18]   Median Eintraege 404,991
+  orig    Fachgebiet+Epoche   41 /  75   Gewinn +26 [+21; +31]   Median Eintraege 134,918
+  orig    Verfasser           56 /  85   Gewinn +36 [+31; +42]   Median Eintraege 15,638
+  orig    Buch                63 /  88   Gewinn +39 [+34; +45]   Median Eintraege 6,733
+  de      alles               16 /  36   Gewinn +0 [+0; +0]   Median Eintraege 11,773,526
+  de      Epoche              23 /  50   Gewinn +14 [+10; +18]   Median Eintraege 2,100,516
+  de      Fachgebiet          25 /  50   Gewinn +14 [+10; +18]   Median Eintraege 404,991
+  de      Fachgebiet+Epoche   31 /  64   Gewinn +28 [+23; +32]   Median Eintraege 134,918
+  de      Verfasser           46 /  78   Gewinn +42 [+37; +47]   Median Eintraege 15,638
+  de      Buch                55 /  82   Gewinn +46 [+41; +52]   Median Eintraege 6,733
+fertig 884 s

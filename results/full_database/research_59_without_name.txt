@@ -1,0 +1,51 @@
+alle 59
+  alles ar beides     irgendwer: 59 / 86 / 92   aus der gefragten Quelle selbst: 10 / 31 / 53  (Top (1, 3, 10) )
+  alles ar Bedeutung  irgendwer: 78 / 92 / 93   aus der gefragten Quelle selbst: 24 / 36 / 46  (Top (1, 3, 5) )
+  eng   ar beides     irgendwer: 63 / 85 / 93   aus der gefragten Quelle selbst: 63 / 85 / 93  (Top (1, 3, 10) )
+  eng   ar Bedeutung  irgendwer: 78 / 88 / 92   aus der gefragten Quelle selbst: 78 / 88 / 92  (Top (1, 3, 5) )
+  Gewinn eng, Quelle selbst, Top10: +41 [+29; +53]
+Rechtsschule 16
+  alles ar beides     irgendwer: 81 / 100 / 100   aus der gefragten Quelle selbst: 6 / 19 / 56  (Top (1, 3, 10) )
+  alles ar Bedeutung  irgendwer: 81 / 100 / 100   aus der gefragten Quelle selbst: 12 / 31 / 38  (Top (1, 3, 5) )
+  eng   ar beides     irgendwer: 88 / 94 / 100   aus der gefragten Quelle selbst: 88 / 94 / 100  (Top (1, 3, 10) )
+  eng   ar Bedeutung  irgendwer: 94 / 94 / 100   aus der gefragten Quelle selbst: 94 / 94 / 100  (Top (1, 3, 5) )
+  Gewinn eng, Quelle selbst, Top10: +44 [+19; +69]
+Verfasser 13
+  alles ar beides     irgendwer: 62 / 85 / 92   aus der gefragten Quelle selbst: 0 / 0 / 15  (Top (1, 3, 10) )
+  alles ar Bedeutung  irgendwer: 85 / 92 / 100   aus der gefragten Quelle selbst: 8 / 8 / 8  (Top (1, 3, 5) )
+  eng   ar beides     irgendwer: 46 / 54 / 77   aus der gefragten Quelle selbst: 46 / 54 / 77  (Top (1, 3, 10) )
+  eng   ar Bedeutung  irgendwer: 62 / 77 / 77   aus der gefragten Quelle selbst: 62 / 77 / 77  (Top (1, 3, 5) )
+  ohne  ar beides     irgendwer: 54 / 69 / 85   aus der gefragten Quelle selbst: 54 / 69 / 85  (Top (1, 3, 10) )
+  ohne  ar Bedeutung  irgendwer: 77 / 85 / 92   aus der gefragten Quelle selbst: 77 / 85 / 92  (Top (1, 3, 5) )
+  Gewinn eng, Quelle selbst, Top10: +62 [+38; +85]
+  Gewinn ohne, Quelle selbst, Top10: +69 [+46; +92]
+Epoche 8
+  alles ar beides     irgendwer: 62 / 100 / 100   aus der gefragten Quelle selbst: 38 / 75 / 88  (Top (1, 3, 10) )
+  alles ar Bedeutung  irgendwer: 100 / 100 / 100   aus der gefragten Quelle selbst: 75 / 75 / 75  (Top (1, 3, 5) )
+  eng   ar beides     irgendwer: 75 / 100 / 100   aus der gefragten Quelle selbst: 75 / 100 / 100  (Top (1, 3, 10) )
+  eng   ar Bedeutung  irgendwer: 100 / 100 / 100   aus der gefragten Quelle selbst: 100 / 100 / 100  (Top (1, 3, 5) )
+  Gewinn eng, Quelle selbst, Top10: +12 [+0; +38]
+Fachgebiet 14
+  alles ar beides     irgendwer: 64 / 93 / 100   aus der gefragten Quelle selbst: 14 / 64 / 93  (Top (1, 3, 10) )
+  alles ar Bedeutung  irgendwer: 79 / 100 / 100   aus der gefragten Quelle selbst: 36 / 57 / 93  (Top (1, 3, 5) )
+  eng   ar beides     irgendwer: 57 / 100 / 100   aus der gefragten Quelle selbst: 57 / 100 / 100  (Top (1, 3, 10) )
+  eng   ar Bedeutung  irgendwer: 71 / 93 / 100   aus der gefragten Quelle selbst: 71 / 93 / 100  (Top (1, 3, 5) )
+  Gewinn eng, Quelle selbst, Top10: +7 [+0; +21]
+Einzelwerk 8
+  alles ar beides     irgendwer: 0 / 38 / 50   aus der gefragten Quelle selbst: 0 / 0 / 0  (Top (1, 3, 10) )
+  alles ar Bedeutung  irgendwer: 38 / 50 / 50   aus der gefragten Quelle selbst: 0 / 12 / 12  (Top (1, 3, 5) )
+  eng   ar beides     irgendwer: 38 / 75 / 88   aus der gefragten Quelle selbst: 38 / 75 / 88  (Top (1, 3, 10) )
+  eng   ar Bedeutung  irgendwer: 62 / 75 / 75   aus der gefragten Quelle selbst: 62 / 75 / 75  (Top (1, 3, 5) )
+  ohne  ar beides     irgendwer: 62 / 88 / 100   aus der gefragten Quelle selbst: 62 / 88 / 100  (Top (1, 3, 10) )
+  ohne  ar Bedeutung  irgendwer: 38 / 75 / 88   aus der gefragten Quelle selbst: 38 / 75 / 88  (Top (1, 3, 5) )
+  Gewinn eng, Quelle selbst, Top10: +88 [+62; +100]
+  Gewinn ohne, Quelle selbst, Top10: +100 [+100; +100]
+Verfasser+Einzelwerk 21
+  alles ar beides     irgendwer: 38 / 67 / 76   aus der gefragten Quelle selbst: 0 / 0 / 10  (Top (1, 3, 10) )
+  alles ar Bedeutung  irgendwer: 67 / 76 / 81   aus der gefragten Quelle selbst: 5 / 10 / 10  (Top (1, 3, 5) )
+  eng   ar beides     irgendwer: 43 / 62 / 81   aus der gefragten Quelle selbst: 43 / 62 / 81  (Top (1, 3, 10) )
+  eng   ar Bedeutung  irgendwer: 62 / 76 / 76   aus der gefragten Quelle selbst: 62 / 76 / 76  (Top (1, 3, 5) )
+  ohne  ar beides     irgendwer: 57 / 76 / 90   aus der gefragten Quelle selbst: 57 / 76 / 90  (Top (1, 3, 10) )
+  ohne  ar Bedeutung  irgendwer: 62 / 81 / 90   aus der gefragten Quelle selbst: 62 / 81 / 90  (Top (1, 3, 5) )
+  Gewinn eng, Quelle selbst, Top10: +71 [+52; +90]
+  Gewinn ohne, Quelle selbst, Top10: +81 [+62; +95]

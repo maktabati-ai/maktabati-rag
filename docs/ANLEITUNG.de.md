@@ -39,14 +39,14 @@ Nach dem Herunterladen läuft alles **offline auf deinem eigenen Rechner**: kein
 
 ### So suchst du gut
 
-**Je genauer du die Suche eingrenzt, desto eher findest du, was du suchst.** In der ganzen Bibliothek stand eine bestimmte Stelle nur bei etwa der Hälfte unserer Testfragen unter den ersten zehn Treffern.
+**Nutze beides zusammen: erst die ganze Bibliothek, dann die eingegrenzte Suche.** Die ganze Bibliothek gibt dir einen Überblick, wer zu deiner Frage geschrieben hat. Danach grenzt du ein, um einen bestimmten Gelehrten, eine Rechtsschule, eine Epoche oder ein Buch selbst zu lesen. Eine bestimmte Stelle stand in der ganzen Bibliothek bei 51 % unserer Testfragen unter den ersten zehn Treffern, im richtigen Buch bei 90 %.
 
 1. **Gelehrten oder Buch nennen.** Beispiel: al-Ghazali über *al-Masalih al-Mursala*. Die Suche in der ganzen Bibliothek fand keine von 31 bekannten Stellen, nur in seinen Büchern waren es 18, mit der Fundstellenliste alle 31. Das ist ein einzelnes Beispiel.
-2. **Das Gebiet wählen, wenn du es sicher weißt.** Mit der richtigen Rubrik standen bei arabischen Fragen 69 % statt 53 % der Stellen unter den ersten zehn. Eine falsche Rubrik versteckt die richtige Stelle.
+2. **Das Gebiet wählen, wenn du es sicher weißt.** Mit der richtigen Rubrik standen bei arabischen Fragen 69 % statt 51 % der Stellen unter den ersten zehn, mit Rubrik und Epoche 80 %. Eine falsche Rubrik versteckt die richtige Stelle.
 3. **Die Epoche wählen.** Für einen klassischen Tafsir: Rubrik Tafsir und Verfasser, die bis 600 n. H. gestorben sind. Das sind 47 Bücher, darunter at-Tabari (gest. 310).
 4. **Die frühen Generationen.** Die Epoche 1–300 n. H. enthält Werke aus der Zeit der Tabiun und der Generationen danach, zum Beispiel die Tafsire von Mudschahid (gest. 104), Muqatil (gest. 150) und Sufyan ath-Thauri (gest. 161). Viele ihrer Aussagen sind nur in späteren Sammlungen wie der von at-Tabari erhalten, deshalb 301–600 mit auswählen.
 5. **Frühe Werke bevorzugen.** Diese Einstellung holt ältere Verfasser nach oben, ohne spätere auszublenden. Das hilft, wenn du frühe Quellen zuerst sehen willst. Mehr richtige Treffer brachte sie in unserem Test nicht eindeutig, und früher heißt nicht richtiger.
-6. **Immer nur eine Sache fragen, am besten auf Arabisch**, oder ein Sprachmodell übersetzen lassen. Bei Türkisch ist die Übersetzung unbedingt nötig.
+6. **Genau fragen, immer nur eine Sache, am besten auf Arabisch**, oder ein Sprachmodell übersetzen lassen. Nenne den Begriff, den Vers oder den Fall, den du meinst. Bei Türkisch ist die Übersetzung unbedingt nötig. Hast du schon auf die Bücher eines Gelehrten eingegrenzt, lass seinen Namen in der Frage weg: Das fand in einem kleinen Test etwas mehr (19 statt 17 von 21 Fragen), das kann Zufall sein.
 7. **Nichts gefunden?** Anders formulieren und noch einmal suchen. „Nicht gefunden“ heißt nie „gibt es nicht“.
 
 ## Wie es zusammenhängt
@@ -277,6 +277,12 @@ Gemessen mit je 174 Fragen, zu denen es eine bestimmte richtige Stelle gibt. Ges
 ### Was die Prozente nicht bedeuten
 
 Sie sagen nicht, wie oft die Antwort stimmt. Gezählt wurde nur, ob genau die eine vorher festgelegte Stelle unter 11,8 Millionen Einträgen auftaucht. Eine andere gute Stelle zählt als Fehler.
+
+Sie sind ein Hinweis, dass die Suche in ihrer Grundfunktion zuverlässig arbeitet, kein absolutes Maß. Zuerst wurde eine Stelle ausgewählt, dann eine Frage dazu geschrieben. Beim Eingrenzen war der Filter immer richtig. Kein Gelehrter hat Fragen oder Ergebnisse geprüft.
+
+### Eingrenzen hilft mehr als ein anderes Sprachmodell
+
+In einem zweiten Test mit 100 neuen Fragen fanden drei Sprachmodelle (12B bis 31B) die gesuchte Stelle ähnlich oft: in der ganzen Bibliothek bei 18 bis 24 % der deutschen und türkischen und 38 bis 42 % der arabischen Fragen, im richtigen Buch bei 80 bis 91 %. Such also zuerst den richtigen Ort, bevor du das Modell wechselst. Türkisch muss immer zuerst ins Arabische übersetzt werden. Alle Zahlen und Schwächen: [METHODS.de.md](../METHODS.de.md).
 
 ### So fragst du am besten
 
