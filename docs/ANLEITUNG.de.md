@@ -162,7 +162,7 @@ Such dir **einen** Weg aus. Das Suchprogramm aus Schritt 1 muss dabei auf demsel
 
 ### Weg 1: Nur die Browserseite
 
-http://127.0.0.1:8600 öffnen, fragen, lesen. Das Menü gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Die Bücher bleiben arabisch, sie werden nicht übersetzt. Oben steht, welche Bücher auf deinem Rechner sind. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen, unter „Liste meiner Bücher“ nur in bestimmten Büchern suchen oder eigene Sammlungen anlegen (siehe unten). Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
+http://127.0.0.1:8600 öffnen, fragen, lesen. Das Menü gibt es auf Deutsch, Englisch, Arabisch und Türkisch. Die Bücher bleiben arabisch, sie werden nicht übersetzt. Oben steht, welche Bücher auf deinem Rechner sind. Du kannst nach Gebiet, Rechtsschule und Epoche eingrenzen, unter „Bücherliste“ nur in bestimmten Büchern suchen oder eigene Sammlungen anlegen (siehe unten). Die Seite ist ein Beispiel: Du darfst sie verändern (`skill/shamela-search/scripts/page.html`).
 
 Ohne Sprachmodell geht das auch, dann am besten auf Arabisch fragen. Mit einem lokalen Sprachmodell (Einstellung `LLM_URL`, siehe [setup.md](../skill/shamela-search/references/setup.md)) versteht die Seite Fragen in anderen Sprachen besser und kann eine Antwort mit Fundstellen schreiben. Rückfragen kann sie noch nicht, dafür Weg 2 oder 3 nehmen.
 
@@ -260,7 +260,7 @@ Die wichtigsten Regeln darin:
 | die **Überlieferkette (Isnad)** eines Hadith sehen | Knopf „Kette und Parallelstellen“ unter dem Hadith | „Zeig die Kette des Hadith über die Absichten in Sahih Muslim“ |
 | etwas über einen **Überlieferer** lesen | Namen in der Kette antippen | „Was sagten die Kritiker über Yahya ibn Said al-Ansari?“ |
 | **denselben Hadith woanders** finden | steht unter der Kette | „Wo steht dieser Hadith noch?“ |
-| nur einen Gelehrten befragen | „Liste meiner Bücher“ und den Namen eintippen | „Was sagt al-Ghazali zu …? Such nur in seinen Büchern“ |
+| nur einen Gelehrten befragen | „Bücherliste“ und den Namen eintippen | „Was sagt al-Ghazali zu …? Such nur in seinen Büchern“ |
 | jede Fundstelle eines Fachworts | geht dort noch nicht | „Liste alle Stellen auf, an denen الاستصلاح in al-Mustasfa steht“ |
 | ein Zitat prüfen | geht dort noch nicht | „Steht dieser Satz genau so im Buch?“ |
 | nur in **deiner eigenen Sammlung** suchen | die Sammlung über der Suche antippen | „Such nur in meiner Sammlung Neue Rechtsfragen“ |
@@ -275,7 +275,7 @@ Du kannst Bücher unter einem eigenen Namen zusammenstellen, zum Beispiel „Neu
 3. Darunter nach Titel, Verfasser oder Fachgebiet suchen und auf **+** tippen. „Alle gezeigten hinzufügen“ nimmt die ganze Liste, zum Beispiel alle Bücher eines Gelehrten.
 4. Zurück auf der Suchseite die Sammlung antippen. Dann wird nur in ihren Büchern gesucht. Mehrere Sammlungen auf einmal gehen auch. Die anderen Filter gelten dann nicht.
 
-Noch schneller: unter „Liste meiner Bücher“ Bücher antippen und „Auswahl als Sammlung speichern“ wählen. Ein Buch darf in mehreren Sammlungen stehen, auch aus beiden Bibliotheken. Nichts wird neu gerechnet, und die Bücher bleiben unverändert. Die Sammlungen liegen nur auf deinem Rechner, in `extra/my_collections.json` im Datenordner. In der kleinen Probe gibt es diese Funktion nicht.
+Noch schneller: unter „Bücherliste“ Bücher antippen und „Auswahl als Sammlung speichern“ wählen. Ein Buch darf in mehreren Sammlungen stehen, auch aus beiden Bibliotheken. Nichts wird neu gerechnet, und die Bücher bleiben unverändert. Die Sammlungen liegen nur auf deinem Rechner, in `extra/my_collections.json` im Datenordner. In der kleinen Probe gibt es diese Funktion nicht.
 
 ### Mit OpenITI als zweiter Bibliothek
 
@@ -335,7 +335,7 @@ In einem zweiten Test mit 100 neuen Fragen fanden drei Sprachmodelle (12B bis 31
 
 - **Gelehrten oder Buch nennen.** Beispiel al-Ghazali und Masalih al-Mursala: Sechs Suchen in der ganzen Bibliothek fanden keine der 31 Stellen, an denen das Fachwort in drei seiner Bücher steht. Nur in seinen Büchern gesucht: 18. Mit der Fundstellenliste: alle 31. (Ein einzelnes Beispiel.)
 - **Nach einem Vers oder Koranwort fragen:** Das Programm schlägt den Vers zusätzlich in fünf festen Tafsiren nach (at-Tabari, al-Baghawi, ar-Razi, al-Qurtubi, Ibn Kathir) und sucht dort auch das eigene Ergebnis des Verfassers. Die Liste steht in `scripts/tafsirs.json` und lässt sich ändern. Der Block erscheint nicht, wenn du ein Gebiet, eine Epoche oder einzelne Werke gewählt hast.
-- **Nur bestimmte Bücher:** Auf der Seite unter „Liste meiner Bücher“ nach Titel oder Verfasser suchen, auch ungefähr in lateinischer Schrift (Tabari, Buchari), oder eine Rubrik durchblättern. Dann wird nur in diesen Werken gesucht.
+- **Nur bestimmte Bücher:** Auf der Seite unter „Bücherliste“ nach Titel oder Verfasser suchen, auch ungefähr in lateinischer Schrift (Tabari, Buchari), oder eine Rubrik durchblättern. Dann wird nur in diesen Werken gesucht.
 - **Rechtsschule, Zeit oder Lage nennen**, wenn sie wichtig ist.
 - Bei sehr allgemeinen Fragen fragt das Sprachmodell zurück.
 

@@ -156,7 +156,7 @@ Choose **one** way. The search program from step 1 must be running on the same c
 
 ### Way 1: Only the web page
 
-Open http://127.0.0.1:8600, ask, read. The menu comes in English, Arabic, Turkish and German. The books stay in Arabic, they are not translated. At the top you see which books are on your computer. You can narrow the search by subject, school and period, choose “List of my books” to search only in certain books, or put together your own collections (see below). It is an example: feel free to change it (`skill/shamela-search/scripts/page.html`).
+Open http://127.0.0.1:8600, ask, read. The menu comes in English, Arabic, Turkish and German. The books stay in Arabic, they are not translated. At the top you see which books are on your computer. You can narrow the search by subject, school and period, choose “List of books” to search only in certain books, or put together your own collections (see below). It is an example: feel free to change it (`skill/shamela-search/scripts/page.html`).
 
 It also works without a language model, preferably with questions in Arabic. With a local language model (setting `LLM_URL`, see [setup.md](../skill/shamela-search/references/setup.md)) the page understands questions in other languages better and can write an answer with references. It cannot handle follow-up questions yet. Use way 2 or 3 for that.
 
@@ -256,7 +256,7 @@ The most important rules in it:
 | see the **chain of narrators (isnad)** of a hadith | button “Chain and parallels” under the hadith | “Show the chain of the hadith on intentions in Sahih Muslim” |
 | read about a **narrator** | tap the name in the chain | “What did the critics say about Yahya ibn Said al-Ansari?” |
 | find the **same hadith elsewhere** | listed below the chain | “Where else does this hadith stand?” |
-| ask one scholar only | “List of my books”, then type the name | “What does al-Ghazali say about …? Search only his books” |
+| ask one scholar only | “List of books”, then type the name | “What does al-Ghazali say about …? Search only his books” |
 | find every mention of a term | not available there yet | “List all places where الاستصلاح stands in al-Mustasfa” |
 | check a quotation | not available there yet | “Does this sentence stand like this in the book?” |
 | search only in **your own collection** of books | choose the collection above the search | “Search only in my collection New legal questions” |
@@ -271,7 +271,7 @@ You can put books together under a name of your own, for example “New legal qu
 3. Search below by title, author or subject and tap **+**. “Add all shown” takes the whole list, for example all books of one scholar.
 4. Back on the search page, tap the collection. Then only its books are searched. You can choose several collections at once. Other filters do not apply then.
 
-A shortcut: pick books under “List of my books” and tap “Save selection as a collection”. A book can be in several collections, also from both libraries. Nothing is computed again, and the books are not changed. The collections are stored only on your computer, in `extra/my_collections.json` in the data folder. The small trial does not have this function.
+A shortcut: pick books under “List of books” and tap “Save selection as a collection”. A book can be in several collections, also from both libraries. Nothing is computed again, and the books are not changed. The collections are stored only on your computer, in `extra/my_collections.json` in the data folder. The small trial does not have this function.
 
 ### With OpenITI as the second library
 
