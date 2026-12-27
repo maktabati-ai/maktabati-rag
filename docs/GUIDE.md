@@ -268,7 +268,7 @@ The database itself stays on your computer in both cases. The search address has
 
 ## Step 3: Add the ready-made prompt
 
-It is in [answer_rules.txt](../skill/shamela-search/references/answer_rules.txt). Copy the whole text into the field “system prompt” or “instructions”. Some programs take it over through MCP by themselves, but do not rely on it. With the skill (way 3) this step is not needed.
+It is the section “Rules” in [SKILL.md](../skill/shamela-search/SKILL.md). Copy that whole section into the field “system prompt” or “instructions”. Some programs take it over through MCP by themselves, but do not rely on it. With the skill (way 3) this step is not needed.
 
 The most important rules in it:
 - answer only from passages found, never from memory

@@ -8,8 +8,8 @@ The assistant reads `SKILL.md` and helps with installing, searching and answerin
 
 **Start:** double-click `start-windows.bat` or `start-mac.command`, on Linux run `bash start-linux.sh`. A page opens where you choose the books: the whole library, a period, a subject or single books. Then it installs everything and opens the search page. `python3 start.py --openiti` adds the second library.
 
-- `SKILL.md`: instructions for the assistant
-- `references/`: setup, connecting chat programs, answer rules, honest limits
+- `SKILL.md`: instructions for the assistant, with all rules for answering
+- `references/`: setup, connecting chat programs, honest limits
 - `scripts/`: search program with web page, command line, MCP connection, preparation, check
 
 Not a source of fatwas. License of code and data: CC BY-NC-SA 4.0.

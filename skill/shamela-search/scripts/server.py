@@ -94,6 +94,7 @@ def woertlich(text,zitat):
 def zitat(n,z):
     """Not confirmed only because the first word has "and"/"so" (wa-, fa-) attached in the passage: say how it stands there. It is never confirmed silently: the letter can belong to the word."""
     t=S.lies(n)['text'] if 0<=n<S.N else ''; w=woertlich(t,z); k=re.sub(r'^\W+','',z); r={'n':n,'zitat':z,'woertlich':w}
+    if 0<=n<S.N and S.lies(n)['kind']=='footnote': r['fussnote']=True
     if not w and k: r.update(next(({'dort':b+k} for b in 'وف' if woertlich(t,b+k)),{}))
     return r
 def zitate(d): return {'zitate':[zitat(int(z['n']),str(z['zitat'])) for z in d['zitate'][:30]]}

@@ -19,7 +19,7 @@ codex mcp add shamela -- python3 /FULL/PATH/shamela-search/scripts/mcp_server.py
 
 As a skill, without MCP: copy the whole folder `shamela-search` to `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
 
-If the program does not take over the rules by itself, copy `answer_rules.txt` into its field for the system prompt.
+If the program does not take over the rules by itself, copy the section "Rules" of `SKILL.md` into its field for the system prompt.
 
 **ChatGPT in the browser** cannot start a program on your computer. It needs a server with a public HTTPS address or a secure tunnel, and according to OpenAI's help page (read on 25 December 2026) a Business, Enterprise or Edu plan. This connection does not support that.
 

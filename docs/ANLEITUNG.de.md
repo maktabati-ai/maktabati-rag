@@ -272,7 +272,7 @@ Die Datenbank selbst bleibt in beiden Fällen auf deinem Rechner. Die Adresse de
 
 ## Schritt 3: Den fertigen Prompt eintragen
 
-Er steht in [answer_rules.txt](../skill/shamela-search/references/answer_rules.txt). Den ganzen Text in das Feld „System-Prompt“ oder „Anweisungen“ kopieren. Manche Programme übernehmen ihn über MCP von selbst, darauf solltest du dich aber nicht verlassen.
+Er steht in [SKILL.md](../skill/shamela-search/SKILL.md) im Abschnitt „Rules“. Den ganzen Abschnitt in das Feld „System-Prompt“ oder „Anweisungen“ kopieren. Manche Programme übernehmen ihn über MCP von selbst, darauf solltest du dich aber nicht verlassen.
 
 Die wichtigsten Regeln darin:
 - nur aus gefundenen Stellen antworten, nie aus dem Gedächtnis
