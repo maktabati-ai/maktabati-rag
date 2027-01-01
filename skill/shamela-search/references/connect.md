@@ -23,6 +23,8 @@ If the program does not take over the rules by itself, copy the section "Rules" 
 
 **ChatGPT in the browser** cannot start a program on your computer. It needs a server with a public HTTPS address or a secure tunnel, and according to OpenAI's help page (read on 25 December 2026) a Business, Enterprise or Edu plan. This connection does not support that.
 
+**Over HTTP instead of a started program:** set `MCP_HTTP=1` before starting `server.py`, then the same tools are also at `http://127.0.0.1:8600/mcp` (only answers, no stream). It is off by default and has no password: use it only on your own computer or home network, never open it to the internet with your own collections. The public online demo with its 59 works can be reached this way at `https://maktabati-shamela-search.hf.space/mcp`.
+
 **Privacy:** with a cloud model, your question and the passages found are sent to its provider. With a local model everything stays on your computer.
 
 Hermes Agent:

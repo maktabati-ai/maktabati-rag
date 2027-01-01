@@ -15,7 +15,7 @@ To remove everything, delete that folder. The embedding model is stored there to
 import argparse,glob,json,os,re,shutil,subprocess,sys,threading,time,urllib.request,webbrowser
 HERE=os.path.dirname(os.path.abspath(__file__)); SC=os.path.join(HERE,'scripts'); DATASET='Maktabati/shamela-v2'; DEMO='Maktabati/shamela-demo'; DATASET2='Maktabati/openiti-v2'; MODEL='nvidia/Nemotron-3-Embed-1B-BF16'
 p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--demo','--trial',dest='trial',action='store_true'); p.add_argument('--package'); p.add_argument('--choose',action='store_true'); p.add_argument('--openiti',action='store_true'); p.add_argument('--no-fast',action='store_true'); p.add_argument('--yes',action='store_true'); p.add_argument('--no-browser',action='store_true'); p.add_argument('--inside',action='store_true',help=argparse.SUPPRESS); a=p.parse_args()
-sys.path.insert(0,SC); from words import say,num
+sys.path.insert(0,SC); from words import say,num,head,fit,green,gold,grey,bold
 READY=('classical','early','hadith','all')
 if a.trial and (a.openiti or a.package or a.choose): sys.exit('--demo does not go together with --package, --choose or --openiti.')
 if a.package and a.package not in READY: sys.exit('--package needs classical, early, hadith or all. To choose single books use --choose.')
@@ -23,6 +23,8 @@ if os.name!='posix' and not a.inside and not os.environ.get('MAKTABATI_LOOP'):  
     import signal; e=dict(os.environ,MAKTABATI_LOOP='1'); r=[sys.executable,os.path.abspath(__file__)]+sys.argv[1:]; signal.signal(signal.SIGINT,signal.SIG_IGN)
     while (code:=subprocess.run(r,env=e).returncode)==75: e['MAKTABATI_BACK']='file'; r=r[:2]+['--choose']+['--no-browser']*a.no_browser+['--no-fast']*a.no_fast
     sys.exit(code)
+if not a.inside and not os.environ.get('MAKTABATI_BACK'): head()
+APP=bool(os.environ.get('SHAMELA_PYTHON')); step=lambda n,t:print(f"\n  {green(f'[{n-APP}/{4-APP}]')}  {fit(t,9)}",flush=True)      # the Windows program already contains step 1
 BASE=os.path.abspath(os.path.expanduser(os.environ.get('SHAMELA_DATA','~/shamela-data')))
 def folder(lib,name):
     if name=='all': return BASE if lib=='shamela' else os.path.join(BASE,'openiti')
@@ -65,7 +67,7 @@ if not a.inside:
         if not plan.get('demo') and not plan['shamela']: plan['shamela']='quran'                 # only OpenITI: the search still takes the Quran from Shamela
     if a.openiti and not a.package: plan={'shamela':plan.get('shamela') or 'all','openiti':'all'}
     demo=plan.get('demo'); parts=[] if demo else [(lib,plan[lib]) for lib in ('shamela','openiti') if plan.get(lib)]; DATA=os.path.join(BASE,'trial') if demo else folder(*parts[0])
-    env=dict(os.environ,SHAMELA_DATA=DATA,HF_HUB_CACHE=os.environ.get('HF_HUB_CACHE') or os.path.join(BASE,'model')); [env.setdefault(*x) for x in (('HF_HUB_DISABLE_SYMLINKS_WARNING','1'),('HF_HUB_VERBOSITY','error'),('TRANSFORMERS_VERBOSITY','error'))]; env['MAKTABATI_BASE']=BASE; env.pop('MAKTABATI_BACK',None); env.pop('PYTHONPATH',None); env.pop('SECOND_DATA',None)
+    env=dict(os.environ,SHAMELA_DATA=DATA,HF_HUB_CACHE=os.environ.get('HF_HUB_CACHE') or os.path.join(BASE,'model')); [env.setdefault(*x) for x in (('TQDM_ASCII',' █'),('HF_HUB_DISABLE_SYMLINKS_WARNING','1'),('HF_HUB_VERBOSITY','error'),('TRANSFORMERS_VERBOSITY','error'))]; env['MAKTABATI_BASE']=BASE; env.pop('MAKTABATI_BACK',None); env.pop('PYTHONPATH',None); env.pop('SECOND_DATA',None)
     env['SHAMELA_PLAN']=json.dumps({'demo':bool(demo),'parts':[[lib,n,folder(lib,n),folder(lib,last[lib]) if last and last.get(lib) not in (None,'all',n) else None] for lib,n in parts]})
     need=(0 if has(DATA,'downloaded.ok') else 1) if demo else sum(cost(*x) for x in parts)
     if need>=.1 or not model: need+=program()
@@ -73,13 +75,13 @@ if not a.inside:
         what=[] if os.environ.get('SHAMELA_PYTHON') or os.path.exists(mark) else [say('program packages')]
         if not model: what.append(say('the embedding model {m} (required)',m=MODEL))
         what+=[say('the demo library')] if demo else [{'shamela':'Shamela','openiti':'OpenITI'}[lib]+('' if n=='all' else f" ({say('only the Quran')})" if n=='quran' else f" ({say('{n} books',n=num(len(package.choose(lib,n,folder(lib,n)))))})") for lib,n in parts]
-        print(f"\nMaktabati · Shamela · OpenITI\n\n{say('Folder')}: {BASE}\n{say('Space needed: about {n} GB (free: {f} GB)',n=f'{need:.0f}',f=f'{free:.0f}')}\n{say('Downloads')}: {', '.join(what)}\n")
+        print(f"\n  {bold(say('Folder'))}: {BASE}\n  {say('Space needed: about {n} GB (free: {f} GB)',n=f'{need:.0f}',f=f'{free:.0f}')}\n  {bold(say('Downloads'))}:"+''.join(f'\n    · {x}' for x in what),flush=True)
         if free<need: sys.exit(say('Not enough free space. Choose another folder with SHAMELA_DATA, or fewer books with --choose.'))
-        if not a.yes and not clicked and input(say('Download and install now? [y/N] ')).strip().lower() not in ('y','yes','j','ja','evet','e'): sys.exit(say('Nothing was changed.'))
+        if not a.yes and not clicked and input('\n  '+say('Download and install now? [y/N] ')).strip().lower() not in ('y','yes','j','ja','evet','e'): sys.exit(say('Nothing was changed.'))
     os.makedirs(BASE,exist_ok=True)
     if not a.trial and not (clicked and k.get('back')): json.dump(plan,open(saved,'w'))
     if not os.environ.get('SHAMELA_PYTHON') and not os.path.exists(mark):
-        print('\n1/4  '+say('Installing program packages. This takes about 5 to 10 minutes ...'),flush=True)
+        step(1,say('Installing program packages. This takes about 5 to 10 minutes ...'))
         try: subprocess.run([sys.executable,'-m','venv',V],check=True)
         except subprocess.CalledProcessError: sys.exit('Python could not create its own environment. On Debian or Ubuntu run: sudo apt install python3-venv')
         pip=[PY,'-m','pip','install','--disable-pip-version-check']
@@ -98,10 +100,11 @@ def running():
     except Exception: return None
 if running():
     if a.choose: sys.exit(say('The search program is still running with the earlier books ({u}). Stop it there with Ctrl+C, then start again. Your choice is saved.',u=url))
-    print('\n'+say('Already running:'),url); a.no_browser or webbrowser.open(url); sys.exit()
+    print('\n  '+green(say('Already running:')),bold(url)); a.no_browser or webbrowser.open(url); sys.exit()
 if any(not has(d,'downloaded.ok') for _,_,d,_ in parts):
-    from huggingface_hub import snapshot_download
-    print('\n2/4  '+say('Downloading what is still missing. Large libraries can take hours. If it stops, just start again, it continues.'),flush=True); snapshot_download(MODEL)
+    def snapshot_download(*a,**k):                             # in a process of its own, so that its progress bars end before the next message
+        if r:=subprocess.run([sys.executable,'-c','import json,sys\nfrom huggingface_hub import snapshot_download as s\na,k=json.loads(sys.argv[1])\ntry: s(*a,**k)\nexcept KeyboardInterrupt: sys.exit(130)',json.dumps([a,k])]).returncode: print('\n'+say('Stopped.')); sys.exit(r)
+    step(2,say('Downloading what is still missing. Large libraries can take hours. If it stops, just start again, it continues.')); snapshot_download(MODEL)
 for lib,name,d,earlier in parts:
     if not has(d,'downloaded.ok'):
         print(f"\n     {'OpenITI' if lib=='openiti' else 'Shamela'} ...",flush=True)
@@ -110,7 +113,7 @@ for lib,name,d,earlier in parts:
         open(os.path.join(d,'downloaded.ok'),'w').close()
 for lib,name,d,_ in parts:
     if not (has(d,'index','vectors_1024.npy') and has(d,'index','keywords.db')):
-        print('\n3/4  '+say('Preparing the search files ...'),flush=True)
+        step(3,say('Preparing the search files ...'))
         if subprocess.run([sys.executable,os.path.join(SC,'prepare.py')],env=dict(os.environ,SHAMELA_DATA=d)).returncode: sys.exit(say('Preparation failed. The message above says why.'))
     if lib=='openiti': env['SECOND_DATA']=d
 import signal; again=False
@@ -121,11 +124,11 @@ def unused():
 def stop(*_): raise KeyboardInterrupt
 for x in ('SIGINT','SIGTERM','SIGHUP','SIGBREAK'):      # closing the window also ends the search program
     if hasattr(signal,x): signal.signal(getattr(signal,x),stop)
-print('\n4/4  '+say('Starting the search program. The first start can take one or two minutes ...'),flush=True); s=subprocess.Popen([sys.executable,os.path.join(SC,'server.py')],env=dict(env,MAKTABATI_START='1'))
+step(4,say('Starting the search program. The first start can take one or two minutes ...')); s=subprocess.Popen([sys.executable,os.path.join(SC,'server.py')],env=dict(env,MAKTABATI_START='1'))
 try:
     while s.poll() is None and not running(): time.sleep(1)
     if s.poll() is None:
-        unused(); print(f"\n{say('The library is open:')}  {url}\n{say('Keep this window open. Stop with Ctrl+C.')}\n\n{say('You can also search with your own AI: click “Connect my AI” on the page.')}",flush=True); a.no_browser or webbrowser.open(url)
+        unused(); print(f"\n  {grey('─'*58)}\n  {green(say('The library is open:'))}  {bold(url)}\n  {say('Keep this window open. Stop with Ctrl+C.')}\n\n  {grey(fit(say('You can also search with your own AI: click “Connect my AI” on the page.')))}",flush=True); a.no_browser or webbrowser.open(url)
     code=s.wait(); again=code==75
     if code==75 and os.name=='posix':                         # "choose other books" was clicked on the search page
         e=dict(os.environ,SHAMELA_DATA=os.environ['MAKTABATI_BASE'],MAKTABATI_BACK=json.dumps({'demo':True} if plan['demo'] else {lib:next((n for l,n,*_ in parts if l==lib),None) for lib in ('shamela','openiti')})); [e.pop(x,None) for x in ('SHAMELA_PLAN','SECOND_DATA')]

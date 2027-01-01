@@ -51,8 +51,6 @@ Nach dem Herunterladen läuft alles **offline auf deinem eigenen Rechner**: kein
 
 ### Nur im Koran suchen
 
-*In der Online-Demo schon enthalten. Im Programm zum Herunterladen ab der Version nach 2.1.3.*
-
 Damit findest du Verse zu einem Thema oder vergleichst Verse miteinander. Durchsucht wird nur der Korantext (6.236 Verse), keine Bücher und keine Tafsire.
 
 - **Auf der Browserseite:** Klicke unter dem Suchfeld auf „Nur im Koran suchen“. Die anderen Filter gelten dann nicht. Mit „Bücher und Koran“ geht es zurück.

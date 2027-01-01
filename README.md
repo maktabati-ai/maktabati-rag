@@ -38,8 +38,6 @@ You ask a question and get the passages that fit, each with author, year of deat
 | **Mac** | `shamela-search.zip` | unpack, double-click `start-mac.command` |
 | **Linux** | `shamela-search.zip` | unpack, `bash start-linux.sh` |
 
-> **Note:** The new look and the button “Search only the Quran” are already in the [online demo](https://huggingface.co/spaces/Maktabati/shamela-search). The program for download (2.1.3) gets them with the next version, once they have been tested on Windows.
-
 A page opens where you choose your books. You see the size before you start, and the program does the rest. [More about choosing](docs/GUIDE.md#choose-your-books-by-clicking)
 
 ![The page for choosing books: ready-made collections on top, the list of books below](docs/choose-books.jpg)

@@ -51,8 +51,6 @@ After downloading, everything runs **offline on your own computer**: no subscrip
 
 ### Search only the Quran
 
-*Already in the online demo. In the program for download from the version after 2.1.3.*
-
 Use this to find verses on a topic or to compare verses with each other. Only the text of the Quran is searched (6,236 verses), no books and no tafsirs.
 
 - **On the web page:** click "Search only the Quran" below the search field. The other filters do not apply then. "Books and Quran" takes you back.

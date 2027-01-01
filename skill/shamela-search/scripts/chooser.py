@@ -1,7 +1,7 @@
 """A page in the browser to choose the books before the download. Only Python itself is needed. Reachable only from this computer."""
 import json,os,secrets,threading,webbrowser
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from gruppen import VON,NAMEN; from words import say
+from gruppen import VON,NAMEN; from words import say,bold,fit
 HERE=os.path.dirname(os.path.abspath(__file__))
 SIZE={'shamela':[42,54],'openiti':[29,37]}      # GB for a complete library with its ready-made index: download, space on the disk
 def choose(free,chosen=None,browser=True,back=False,model=False,program=8.2,demo=False,have=()):
@@ -30,7 +30,7 @@ def choose(free,chosen=None,browser=True,back=False,model=False,program=8.2,demo
             except Exception: return s.out(b'{}',code=400)
             result.update(r); s.out(b'{"ok":true}'); threading.Thread(target=srv.shutdown,daemon=True).start()
     srv=ThreadingHTTPServer(('127.0.0.1',0),H); srv.daemon_threads=True; url=f'http://127.0.0.1:{srv.server_port}/{key}/'
-    print(f"\n{say('Choose your books in the browser. If no page opens, open this address yourself:')}\n\n    {url}\n\n{say('Nothing is downloaded before you press the button there. Stop with Ctrl+C.')}",flush=True)
+    print(f"\n  {fit(say('Choose your books in the browser. If no page opens, open this address yourself:'))}\n\n    {bold(url)}\n\n  {fit(say('Nothing is downloaded before you press the button there. Stop with Ctrl+C.'))}",flush=True)
     if browser: threading.Thread(target=webbrowser.open,args=(url,),daemon=True).start()
     try: srv.serve_forever()
     finally: srv.server_close()

@@ -38,8 +38,6 @@ Du stellst eine Frage und bekommst die passenden Stellen aus den Büchern, jede 
 | **Mac** | `shamela-search.zip` | entpacken, `start-mac.command` doppelklicken |
 | **Linux** | `shamela-search.zip` | entpacken, `bash start-linux.sh` |
 
-> **Hinweis:** Die neue Oberfläche und der Knopf „Nur im Koran suchen“ sind schon in der [Online-Demo](https://huggingface.co/spaces/Maktabati/shamela-search). Im Programm zum Herunterladen (2.1.3) kommen sie mit der nächsten Version, sobald sie unter Windows getestet sind.
-
 Danach öffnet sich eine Seite, auf der du deine Bücher auswählst. Die Größe siehst du vor dem Start, den Rest macht das Programm. [Mehr zur Auswahl](docs/ANLEITUNG.de.md#bücher-per-klick-auswählen)
 
 ![Die Auswahlseite: oben fertige Zusammenstellungen, darunter die Bücherliste](docs/choose-books.de.jpg)

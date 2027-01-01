@@ -66,6 +66,7 @@ python scripts/shamela.py search "شروط العمل بالمصلحة المر�
 python scripts/shamela.py books --author الغزالي
 python scripts/shamela.py search "الاستصلاح" --books 1866 1734
 python scripts/shamela.py search "حكم التأمين" --collection "NAME"
+python scripts/shamela.py search "الصبر عند المصيبة" --quran-only
 python scripts/shamela.py occurrences "المصلحة المرسلة" "الاستصلاح" --books 1866 1734
 python scripts/shamela.py tafsir 77 1 --question "ARABIC QUESTION"
 python scripts/shamela.py chain PASSAGE_ID
@@ -74,7 +75,7 @@ python scripts/shamela.py context PASSAGE_ID
 python scripts/shamela.py check quotes.json
 ```
 
-The tools use other names than the command line. `--books` is `book_ids`, a list of numbers: `search_shamela` with `{"query": "الاستصلاح", "book_ids": [1866, 1734]}`. There is no parameter `books`.
+The tools use other names than the command line. `--books` is `book_ids`, a list of numbers: `search_shamela` with `{"query": "الاستصلاح", "book_ids": [1866, 1734]}`. There is no parameter `books`. `--quran-only` is `"quran_only": true`: only the text of the Quran, no books and no tafsirs.
 
 "In my library" means everything installed here. It is not a collection: use `collection` only when the user names one.
 

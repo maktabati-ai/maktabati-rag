@@ -201,19 +201,42 @@ def facetten():
 PAKET=paket()      # only part of the library, see package.py
 def start(d): return {'paket':PAKET,'llm':verstehen.da_schnell(),'auswahl':len(S.B) if KLEIN else 0,'lokal':'' if os.environ.get('SPACE_ID') else 'app' if os.environ.get('MAKTABATI_APP') else 'zip','bibliotheken':list(ZWEI or []) if S1.B else [],'sammlungen':None if KLEIN else sammeln({})['sammlungen'],'isnad':IS.ok,'ordnen':any(b.get('category_source') not in (None,'openiti') for b in S.B),'gruppen':[{'id':g,'rubriken':[S.rubriken[r] for r in L if r in S.rubriken]} for g,L in G.items() if any(r in S.rubriken for r in L)],'schulen':{k:r for k,r in SCHULE.items() if r in S.rubriken},'epochen':sorted({b['era'] for b in S.B}),'nachladen':NACHLADEN,'teile':teile(),'facetten':facetten(),'eintraege':S.N-(6236 if ZWEI else 0),'buecher':len(S.B)}
 WEGE={'/api/nachladen':nachladen,'/api/verbinden':verbinden,'/api/collections':sammeln,'/api/subjects':fachliste,'/api/subjects/sample':fachprobe,'/api/subjects/set':fachsetzen,'/api/start':start,'/api/suche':suche,'/api/umgebung':umgebung,'/api/zitate':zitate,'/api/buecher':buecherliste,'/api/vorkommen':vorkommen,'/api/tafsir':tafsir,'/api/isnad':isnad,'/api/person':person,'/api/antwort':antwort,'/api/verstehen':lambda d:verstehen.verstehe(d['frage'][:2000])}
+# online connection for AI programs (MCP over HTTP, address /mcp), only where MCP_HTTP=1 is set
+MCP=None
+if os.environ.get('MCP_HTTP')=='1':
+    import mcp_server as MCP; MCP.URL=f'http://127.0.0.1:{PORT}'
+DEMO=f'This is the public online demo: only {len(S.B)} well-known works and the complete Quran are installed, not the whole library. If something is not found, say that it may stand in works that are not installed here.' if KLEIN else ''      # only said where the demo library is installed
+def mcp_antwort(m):
+    r={'jsonrpc':'2.0','id':m['id']}
+    try:
+        e=MCP.antwort(m)
+        if m.get('method')=='initialize' and DEMO: e['instructions']+='\n\nIMPORTANT: '+DEMO
+        if m.get('method')=='tools/list': e={'tools':[{**x,'description':(DEMO+' '+x['description']).strip(),'annotations':{'readOnlyHint':True,'openWorldHint':False}} for x in e['tools']]}
+        r['result']=e
+    except LookupError: r['error']={'code':-32601,'message':'Method not found'}
+    return r
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass                       # questions are never written to a log
     def aus(s,c,b,t='application/json; charset=utf-8'):
-        s.send_response(c); [s.send_header(*x) for x in (('Content-Type',t),('Content-Length',str(len(b))),('Cache-Control','no-store'),('X-Content-Type-Options','nosniff'),('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"))]; s.end_headers(); s.wfile.write(b)
+        s.send_response(c); [s.send_header(*x) for x in (('Content-Type',t),('Content-Length',str(len(b))),('Cache-Control','no-store'),('X-Content-Type-Options','nosniff'),('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"))]; s.end_headers(); s.wfile.write(b)
     def ok(s): return s.headers.get('Host','').lower() in ERLAUBT or s.aus(403,b'{"fehler":"Host nicht erlaubt"}')
     def do_GET(s):
         if s.ok() is not True: return
         if s.path.split('?')[0] in('/','/index.html'): s.aus(200,open(os.path.join(C.HERE,'page.html'),'rb').read(),'text/html; charset=utf-8')
         elif s.path.split('?')[0]=='/subjects': s.aus(200,open(os.path.join(C.HERE,'subjects.html'),'rb').read(),'text/html; charset=utf-8')
         elif s.path.split('?')[0]=='/collections': s.aus(200,open(os.path.join(C.HERE,'collections.html'),'rb').read(),'text/html; charset=utf-8')
-        else: s.aus(404,b'{}')
+        else: s.aus(405 if MCP and s.path.split('?')[0]=='/mcp' else 404,b'{}')
+    def mcp(s):
+        n=int(s.headers.get('Content-Length',0))
+        if not 0<n<=100000: return s.aus(400,b'{}')
+        try: m=json.loads(s.rfile.read(n)); assert isinstance(m,dict)
+        except Exception: return s.aus(400,b'{}')
+        if 'id' not in m or 'method' not in m: return s.aus(202,b'')       # notifications need no answer
+        try: s.aus(200,json.dumps(mcp_antwort(m),ensure_ascii=False).encode())
+        except Exception as e: traceback.print_exc(); s.aus(500,b'{}')
     def do_POST(s):
         if s.ok() is not True: return
+        if MCP and s.path.split('?')[0]=='/mcp': return s.mcp()
         if s.path not in WEGE or 'application/json' not in s.headers.get('Content-Type','') or int(s.headers.get('Content-Length',0))>100000: return s.aus(400,b'{}')
         if s.path in ('/api/nachladen','/api/verbinden') and s.client_address[0]!='127.0.0.1': return s.aus(403,b'{}')      # only from this computer
         try: s.aus(200,json.dumps(WEGE[s.path](json.loads(s.rfile.read(int(s.headers['Content-Length'])))),ensure_ascii=False).encode())
