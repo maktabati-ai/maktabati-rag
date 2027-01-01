@@ -49,6 +49,18 @@ Nach dem Herunterladen läuft alles **offline auf deinem eigenen Rechner**: kein
 6. **Genau fragen, immer nur eine Sache, am besten auf Arabisch**, oder ein Sprachmodell übersetzen lassen. Nenne den Begriff, den Vers oder den Fall, den du meinst. Bei Türkisch ist die Übersetzung unbedingt nötig. Hast du schon auf die Bücher eines Gelehrten eingegrenzt, lass seinen Namen in der Frage weg: Das fand in einem kleinen Test etwas mehr (19 statt 17 von 21 Fragen), das kann Zufall sein.
 7. **Nichts gefunden?** Anders formulieren und noch einmal suchen. „Nicht gefunden“ heißt nie „gibt es nicht“.
 
+### Nur im Koran suchen
+
+*In der Online-Demo schon enthalten. Im Programm zum Herunterladen ab der Version nach 2.1.3.*
+
+Damit findest du Verse zu einem Thema oder vergleichst Verse miteinander. Durchsucht wird nur der Korantext (6.236 Verse), keine Bücher und keine Tafsire.
+
+- **Auf der Browserseite:** Klicke unter dem Suchfeld auf „Nur im Koran suchen“. Die anderen Filter gelten dann nicht. Mit „Bücher und Koran“ geht es zurück.
+- **Mit deiner KI (MCP):** Sag es einfach, zum Beispiel: „Suche nur im Koran nach Versen über Geduld.“ Der Assistent setzt dann im Werkzeug `search_shamela` die Angabe `quran_only` auf `true`. Mit Fachgebiet, Rechtsschule, Epoche, Büchern oder Sammlung lässt sich das nicht verbinden.
+- **In der Befehlszeile:** `python scripts/shamela.py search "الصبر عند المصيبة" --quran-only`
+
+Auch hier auf Arabisch fragen. Willst du wissen, was die Gelehrten zu einem Vers sagen, suche in „Bücher und Koran“ und schreibe Sure und Nummer, zum Beispiel `Baqara 183`. Dann kommen die Tafsire. Die Suche geht nach der Bedeutung und zeigt die nächstliegenden Verse, nicht jeden Vers zu einem Thema.
+
 ## Wie es zusammenhängt
 
 1. **Datenbank:** Texte, Vektoren und Suchindex. Daran stellst du nichts ein.

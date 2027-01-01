@@ -49,6 +49,18 @@ After downloading, everything runs **offline on your own computer**: no subscrip
 6. **Ask precisely, one thing at a time, preferably in Arabic**, or let a language model translate. Name the term, the verse or the case you mean. For Turkish, translation is essential. If you have already limited the search to one scholar's books, leave his name out of the question: this found slightly more in a small test (19 instead of 17 of 21 questions), which can be chance.
 7. **Nothing found?** Rephrase and search again. "Not found" never means "does not exist".
 
+### Search only the Quran
+
+*Already in the online demo. In the program for download from the version after 2.1.3.*
+
+Use this to find verses on a topic or to compare verses with each other. Only the text of the Quran is searched (6,236 verses), no books and no tafsirs.
+
+- **On the web page:** click "Search only the Quran" below the search field. The other filters do not apply then. "Books and Quran" takes you back.
+- **With your AI (MCP):** just say it, for example: "Search only the Quran for verses about patience." The assistant then sets `quran_only` to `true` in the tool `search_shamela`. This cannot be combined with subject, school of law, period, books or collection.
+- **On the command line:** `python scripts/shamela.py search "الصبر عند المصيبة" --quran-only`
+
+Ask in Arabic here too. If you want to know what the scholars say about a verse, search in "Books and Quran" and write surah and number, for example `Baqara 183`. Then you get the tafsirs. The search goes by meaning and shows the closest verses, not every verse on a topic.
+
 ## How the parts fit together
 
 1. **Database:** texts, vectors and search indexes. Nothing to adjust here.
